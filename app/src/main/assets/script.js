@@ -1,0 +1,316 @@
+
+let pages = [];
+
+
+// LOAD TEDIM PAGES
+async function loadPages() {
+    try {
+        const response = await fetch("./data/pages.json");
+
+        if (!response.ok) {
+            throw new Error("Cannot load JSON: " + response.status);
+        }
+
+        const jsonText = await response.text();
+
+        // FIX INVISIBLE SPACES
+        pages = JSON.parse(
+            jsonText.replace(/\u00A0/g, " ")
+        );
+
+        searchPages();
+
+    } catch (error) {
+        console.error("Loading error:", error);
+
+        document.getElementById("results").textContent =
+            "Cannot load pages.json. Check JSON format and file location.";
+    }
+}
+
+// SEARCH BY NUMBER OR WORD
+
+function searchPages() {
+    const q = document.getElementById("search")
+        .value.trim().toLowerCase();
+
+    const searchText = q.replace(/[^a-z0-9]/g, "");
+
+    
+function highlightWord(word) {
+    const chars = [...word];
+    const matched = new Set();
+
+    const normalize = text =>
+        text.toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+
+    const target = normalize(searchText);
+    const source = normalize(word);
+
+    if (!target) return escapeHTML(word);
+
+    // 1. Highlight complete exact matches
+    let pos = 0;
+
+    while ((pos = source.indexOf(target, pos)) !== -1) {
+        // Map normalized positions to original characters
+        let count = 0;
+
+        chars.forEach((char, index) => {
+            const clean = normalize(char);
+            if (clean) {
+                for (let i = 0; i < clean.length; i++) {
+                    if (count >= pos && count < pos + target.length) {
+                        matched.add(index);
+                    }
+                    count++;
+                }
+            }
+        });
+
+        pos++;
+    }
+
+    // 2. Highlight partial spelling matches
+    let searchIndex = 0;
+
+    chars.forEach((char, index) => {
+        const clean = normalize(char);
+
+        if (clean && searchIndex < target.length &&
+            clean === target[searchIndex]) {
+            matched.add(index);
+            searchIndex++;
+        }
+    });
+
+    return chars.map((char, index) =>
+        matched.has(index)
+            ? `<mark>${escapeHTML(char)}</mark>`
+            : escapeHTML(char)
+    ).join("");
+}
+
+function escapeHTML(text) {
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+
+    
+const matches = pages.map(page => {
+    const number = String(page.number).toLowerCase();
+
+    const words = page.words.join(" ")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+    let score = 0;
+
+    if (number.includes(q)) score += 100;
+
+    if (words === searchText) score += 1000;
+    else if (words.includes(searchText)) score += 500;
+
+    let index = 0;
+
+    for (const letter of words) {
+        if (
+            index < searchText.length &&
+            letter === searchText[index]
+        ) {
+            index++;
+        }
+    }
+
+    score += index * 10;
+
+    return { page, score };
+})
+.filter(item => item.score > 0)
+.sort((a, b) => b.score - a.score)
+.map(item => item.page);
+
+
+    document.getElementById("found").textContent =
+        matches.length;
+
+    document.getElementById("results").innerHTML =
+        matches.slice(0, 50).map(page => `
+            <div class="result">
+                <h3>ZBC. ${page.number}</h3>
+                <p>
+                    ${page.words.map(word =>
+                        `<div class="word-line">${highlightWord(word)}</div>`
+                    ).join("")}
+                </p>
+
+                ${page.image ? `
+                    <button
+                        type="button"
+                        class="view-image"
+                        data-image="${encodeURIComponent(page.image)}">
+                        View Image
+                    </button>
+                ` : ""}
+            </div>
+        `).join("") || "No results found";
+
+    document.querySelectorAll(".view-image").forEach(button => {
+        button.addEventListener("click", () => {
+            zoomImage(decodeURIComponent(button.dataset.image));
+        });
+    });
+}
+
+
+
+// IMAGE VIEWER WITH PINCH-TO-ZOOM
+function zoomImage(src) {
+
+    const viewer = document.createElement("div");
+
+    viewer.className = "image-viewer";
+
+    viewer.innerHTML = `
+        <button class="close-image" type="button">✕</button>
+        <img class="zoom-picture" src="${src}" alt="Zoomed image">
+    `;
+
+    document.body.appendChild(viewer);
+
+    const img = viewer.querySelector(".zoom-picture");
+    const closeBtn = viewer.querySelector(".close-image");
+
+    closeBtn.addEventListener("click", () => {
+        viewer.remove();
+    });
+
+    let scale = 1;
+    let startScale = 1;
+    let startDistance = 0;
+
+    let posX = 0;
+    let posY = 0;
+    let startX = 0;
+    let startY = 0;
+
+    function distance(touches) {
+        const dx = touches[0].clientX - touches[1].clientX;
+        const dy = touches[0].clientY - touches[1].clientY;
+
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    // KEEP IMAGE INSIDE ITS VIEWER
+    function updateImage() {
+
+        const maxX = (img.offsetWidth * (scale - 1)) / 2;
+        const maxY = (img.offsetHeight * (scale - 1)) / 2;
+
+        posX = Math.max(-maxX, Math.min(maxX, posX));
+        posY = Math.max(-maxY, Math.min(maxY, posY));
+
+        img.style.transform =
+            `translate(${posX}px, ${posY}px) scale(${scale})`;
+    }
+
+    // TOUCH START
+    viewer.addEventListener("touchstart", function(e) {
+
+        if (e.target !== img) return;
+
+        if (e.touches.length === 2) {
+            e.preventDefault();
+
+            startDistance = distance(e.touches);
+            startScale = scale;
+        }
+
+        if (e.touches.length === 1) {
+            startX = e.touches[0].clientX - posX;
+            startY = e.touches[0].clientY - posY;
+        }
+
+    }, { passive: false });
+
+
+    // PINCH AND MOVE
+    viewer.addEventListener("touchmove", function(e) {
+
+        if (e.target !== img) return;
+
+        e.preventDefault();
+
+        if (e.touches.length === 2 && startDistance > 0) {
+
+            const newDistance = distance(e.touches);
+
+            scale = Math.min(
+                6,
+                Math.max(1, startScale * newDistance / startDistance)
+            );
+
+            updateImage();
+        }
+
+        if (e.touches.length === 1 && scale > 1) {
+
+            posX = e.touches[0].clientX - startX;
+            posY = e.touches[0].clientY - startY;
+
+            updateImage();
+        }
+
+    }, { passive: false });
+
+
+    // RESET AFTER TOUCH
+    viewer.addEventListener("touchend", function() {
+
+        if (scale <= 1) {
+            scale = 1;
+            posX = 0;
+            posY = 0;
+            updateImage();
+        }
+
+        startDistance = 0;
+
+    });
+
+
+    // CLOSE WHEN TAPPING OUTSIDE IMAGE
+    viewer.addEventListener("click", function(e) {
+
+        if (e.target === viewer) {
+            viewer.remove();
+        }
+
+    });
+
+
+    // DOUBLE TAP TO RESET
+    img.addEventListener("dblclick", function() {
+
+        scale = 1;
+        posX = 0;
+        posY = 0;
+
+        updateImage();
+
+    });
+
+}
+
+
+// SEARCH INPUT
+document.getElementById("search")
+    .addEventListener("input", searchPages);
+
+
+// START APP
+loadPages();

@@ -1,0 +1,167 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f3f8;
+    color: #172b46;
+}
+
+header {
+    background: #173b63;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 5px 0;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 18px;
+}
+
+.search {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 17px;
+    background: white;
+    color: #172b46;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.stat {
+    background: white;
+    padding: 18px 10px;
+    border-radius: 10px;
+    flex: 1;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: #1762a0;
+}
+
+.result {
+    background: white;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid #e0e5ed;
+}
+
+.result h3 {
+    margin: 0 0 8px;
+}
+
+.result img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+.result p {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+
+.zoom-image {
+    width: 100%;
+    max-width: 350px;
+    cursor: zoom-in;
+    border-radius: 8px;
+}
+
+
+.image-viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 99999;
+    touch-action: none;
+}
+
+
+.zoom-picture {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    touch-action: none;
+}
+
+
+.image-viewer p {
+    position: absolute;
+    bottom: 15px;
+    color: white;
+    font-size: 13px;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+}
+
+.close-image {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 100000;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: blue;
+    font-size: 25px;
+    font-weight: bold;
+}
+.view-image{background: blue;
+           color:white;
+           border-radius:5px;
+           border:none;
+           font-weight: bold;}
+           
+.word-line {
+    padding: 8px 0;
+    border-bottom: 1px solid #ccc;
+    overflow-wrap: anywhere;
+}mark {
+    background-color: #ffeb3b;
+    color: #000;
+    font-weight: bold;
+    border-radius: 3px;
+}
