@@ -292,6 +292,14 @@ const matches = pages.map(page => {
 
 
 
+document.getElementById("clearSearch").addEventListener("click", function () {
+    const search = document.getElementById("search");
+
+    search.value = "";
+    search.dispatchEvent(new Event("input"));
+    search.focus();
+});
+
 async function zoomImage(src, searchWord = "") {
 
     const viewer = document.createElement("div");
