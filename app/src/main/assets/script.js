@@ -18,7 +18,21 @@ async function loadPages() {
             jsonText.replace(/\u00A0/g, " ")
         );
 
+        // LOAD SAVED OCR TEXT
+        pages.forEach(page => {
+            try {
+                page.ocr = localStorage.getItem(
+                    "ZBC_OCR_CHIN_V2_" + page.number
+                ) || "";
+            } catch (error) {
+                page.ocr = "";
+            }
+        });
+
         searchPages();
+
+        // START OCR IMAGE SCANNING
+        scanImages();
 
     } catch (error) {
         console.error("Loading error:", error);
@@ -28,6 +42,95 @@ async function loadPages() {
     }
 }
 
+
+
+// OCR SCAN ALL IMAGES AND SAVE TEXT
+async function scanImages() {
+
+    if (typeof Tesseract === "undefined") {
+        console.log("OCR library not loaded.");
+        return;
+    }
+
+    let worker;
+
+    try {
+        worker = await Tesseract.createWorker("eng");
+
+        let scanned = 0;
+
+        for (let page of pages) {
+
+            // SKIP ALREADY SCANNED IMAGES
+            if (page.ocr && page.ocr.trim() !== "") {
+                continue;
+            }
+
+            if (!page.image) continue;
+
+            try {
+
+                // LOAD IMAGE USING ITS FULL PATH
+                const image = new Image();
+
+                image.src = new URL(
+                    page.image,
+                    document.baseURI
+                ).href;
+
+                await new Promise((resolve, reject) => {
+                    image.onload = resolve;
+                    image.onerror = reject;
+                });
+
+                // READ TEXT FROM IMAGE
+                const result = await worker.recognize(image);
+
+                page.ocr = result.data.text
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]/g, "");
+
+                // SAVE RECOGNISED TEXT
+                localStorage.setItem(
+                    "ZBC_OCR_CHIN_V2_" + page.number,
+                    page.ocr
+                );
+
+                scanned++;
+
+                console.log(
+                    "OCR completed page:",
+                    page.number
+                );
+
+                searchPages();
+
+            } catch (error) {
+
+                console.log(
+                    "OCR error on page:",
+                    page.number,
+                    error
+                );
+            }
+        }
+
+        console.log("OCR scanning completed!");
+
+    } catch (error) {
+
+        console.error("OCR scanning error:", error);
+
+    } finally {
+
+        if (worker) {
+            await worker.terminate();
+        }
+    }
+}
+
+
+
 // SEARCH BY NUMBER OR WORD
 
 function searchPages() {
@@ -36,7 +139,7 @@ function searchPages() {
 
     const searchText = q.replace(/[^a-z0-9]/g, "");
 
-    
+
 function highlightWord(word) {
     const chars = [...word];
     const matched = new Set();
@@ -46,51 +149,61 @@ function highlightWord(word) {
             .replace(/[^a-z0-9]/g, "");
 
     const target = normalize(searchText);
-    const source = normalize(word);
 
     if (!target) return escapeHTML(word);
 
-    // 1. Highlight complete exact matches
-    let pos = 0;
-
-    while ((pos = source.indexOf(target, pos)) !== -1) {
-        // Map normalized positions to original characters
-        let count = 0;
-
-        chars.forEach((char, index) => {
-            const clean = normalize(char);
-            if (clean) {
-                for (let i = 0; i < clean.length; i++) {
-                    if (count >= pos && count < pos + target.length) {
-                        matched.add(index);
-                    }
-                    count++;
-                }
-            }
-        });
-
-        pos++;
-    }
-
-    // 2. Highlight partial spelling matches
-    let searchIndex = 0;
+    // BUILD NORMALIZED TEXT AND CHARACTER POSITIONS
+    let source = "";
+    let positions = [];
 
     chars.forEach((char, index) => {
         const clean = normalize(char);
 
-        if (clean && searchIndex < target.length &&
-            clean === target[searchIndex]) {
-            matched.add(index);
-            searchIndex++;
+        for (const letter of clean) {
+            source += letter;
+            positions.push(index);
         }
     });
 
+    // 1. HIGHLIGHT ALL COMPLETE MATCHES
+    let pos = 0;
+
+    while ((pos = source.indexOf(target, pos)) !== -1) {
+        for (let i = pos; i < pos + target.length; i++) {
+            matched.add(positions[i]);
+        }
+
+        pos++;
+    }
+
+    // 2. PARTIAL SPELLING MATCH
+    if (matched.size === 0) {
+        let searchIndex = 0;
+        let partial = [];
+
+        for (let i = 0; i < source.length; i++) {
+            if (
+                searchIndex < target.length &&
+                source[i] === target[searchIndex]
+            ) {
+                partial.push(positions[i]);
+                searchIndex++;
+            }
+        }
+
+        if (searchIndex === target.length) {
+            partial.forEach(index => matched.add(index));
+        }
+    }
+
+    // 3. DISPLAY HIGHLIGHT
     return chars.map((char, index) =>
         matched.has(index)
             ? `<mark>${escapeHTML(char)}</mark>`
             : escapeHTML(char)
     ).join("");
 }
+
 
 function escapeHTML(text) {
     return text
@@ -100,11 +213,16 @@ function escapeHTML(text) {
 }
 
 
-    
 const matches = pages.map(page => {
+
     const number = String(page.number).toLowerCase();
 
     const words = page.words.join(" ")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+    // NEW: OCR IMAGE TEXT SEARCH
+    const ocrText = (page.ocr || "")
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "");
 
@@ -114,6 +232,11 @@ const matches = pages.map(page => {
 
     if (words === searchText) score += 1000;
     else if (words.includes(searchText)) score += 500;
+
+    // OCR MATCH FROM PAGE IMAGE
+    if (searchText && ocrText.includes(searchText)) {
+        score += 400;
+    }
 
     let index = 0;
 
