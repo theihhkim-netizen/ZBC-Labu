@@ -83,8 +83,7 @@ async function scanImages() {
                 });
 
                 // READ TEXT FROM IMAGE
-                console.log("OCR RESULT:", result);
-console.log("OCR WORDS:", result.data.words);
+                const result = await worker.recognize(image);
 console.log("SEARCH WORD:", searchWord);
 
                 page.ocr = result.data.text
@@ -132,7 +131,233 @@ console.log("SEARCH WORD:", searchWord);
 
 
 
+/* =====================================
+   COLOURED STAR BOOKMARK SYSTEM
+===================================== */
+
+const starStorageKey = "ZBC_COLOURED_STARS_V1";
+
+const starColours = {
+    Blue: "#2878c8",
+    Green: "#299b68",
+    Red: "#df4545",
+    Yellow: "#d69b32",
+    Purple: "#8756c5",
+    Orange: "#e67e22",
+    Pink: "#df65a6"
+};
+
+let starredPages = {};
+
+try {
+    starredPages = JSON.parse(
+        localStorage.getItem(starStorageKey) || "{}"
+    );
+
+    if (
+        !starredPages ||
+        typeof starredPages !== "object" ||
+        Array.isArray(starredPages)
+    ) {
+        starredPages = {};
+    }
+} catch (error) {
+    starredPages = {};
+}
+
+function saveStarredPages() {
+    localStorage.setItem(
+        starStorageKey,
+        JSON.stringify(starredPages)
+    );
+}
+
+function choosePageStar(pageNumber) {
+
+    const choices =
+        "Choose star colour:\n\n" +
+        "1. Blue\n" +
+        "2. Green\n" +
+        "3. Red\n" +
+        "4. Yellow\n" +
+        "5. Purple\n" +
+        "6. Orange\n" +
+        "7. Pink\n\n" +
+        "0. Remove star";
+
+    const choice = prompt(choices);
+
+    if (choice === null) return;
+
+    const colours = Object.keys(starColours);
+
+    if (choice.trim() === "0") {
+        delete starredPages[String(pageNumber)];
+    } else {
+        const index = Number(choice) - 1;
+
+        if (
+            !Number.isInteger(Number(choice)) ||
+            index < 0 ||
+            index >= colours.length
+        ) {
+            alert("Please choose a number from 0 to 7.");
+            return;
+        }
+
+        starredPages[String(pageNumber)] =
+            colours[index];
+    }
+
+    saveStarredPages();
+
+    if (
+        typeof currentSection !== "undefined" &&
+        currentSection === "Highlighted"
+    ) {
+        renderHighlightedGroups();
+    }
+
+    if (typeof searchPages === "function") {
+        searchPages();
+    }
+}
+
+
+/* AUTOMATIC HIGHLIGHTED COLOUR GROUPS */
+
+function renderHighlightedGroups() {
+
+    const list = document.getElementById(
+        "highlightedCollectionsList"
+    );
+
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    Object.entries(starColours).forEach(([colour, hex]) => {
+
+        const group = document.createElement("div");
+
+        group.className = "collection-item";
+        group.style.borderLeft = "5px solid " + hex;
+
+        const heading = document.createElement("h4");
+        heading.textContent = "★ " + colour;
+        heading.style.color = hex;
+
+        group.appendChild(heading);
+
+        const savedPages = Object.keys(starredPages)
+            .filter(number => starredPages[number] === colour);
+
+        if (savedPages.length === 0) {
+
+            const empty = document.createElement("p");
+            empty.textContent = "No pages yet.";
+            group.appendChild(empty);
+
+        } else {
+
+            savedPages.forEach(number => {
+
+                const page = pages.find(item =>
+                    String(item.number) === String(number)
+                );
+
+                const row = document.createElement("div");
+                row.className = "history-item";
+
+                const title = document.createElement("strong");
+                title.textContent = "Page " + number;
+
+                row.appendChild(title);
+
+                const addButton = document.createElement("button");
+                addButton.type = "button";
+                addButton.textContent = "Add to Noted";
+
+                addButton.addEventListener("click", function () {
+
+                    const notedFiles = collections.filter(file =>
+                        file.section === "Noted"
+                    );
+
+                    if (notedFiles.length === 0) {
+                        alert("Please create a Noted file first.");
+                        return;
+                    }
+
+                    const fileChoices = notedFiles.map(
+                        (file, index) =>
+                            (index + 1) + ". " + file.name
+                    ).join("\n");
+
+                    const answer = prompt(
+                        "Choose a Noted file:\n\n" +
+                        fileChoices +
+                        "\n\nEnter file number:"
+                    );
+
+                    if (answer === null) return;
+
+                    const selectedIndex = Number(answer) - 1;
+
+                    if (
+                        !Number.isInteger(Number(answer)) ||
+                        selectedIndex < 0 ||
+                        selectedIndex >= notedFiles.length
+                    ) {
+                        alert("Invalid file number.");
+                        return;
+                    }
+
+                    const selectedFile = notedFiles[selectedIndex];
+
+                    if (!Array.isArray(selectedFile.pages)) {
+                        selectedFile.pages = [];
+                    }
+
+                    if (!selectedFile.pages.some(saved =>
+                        String(saved) === String(number)
+                    )) {
+                        selectedFile.pages.push(String(number));
+                        saveCollections();
+                    }
+
+                    alert("Page added to " + selectedFile.name);
+                });
+
+                row.appendChild(addButton);
+
+                if (page && page.image) {
+
+                    const viewButton = document.createElement("button");
+                    viewButton.type = "button";
+                    viewButton.textContent = "View Image";
+
+                    viewButton.addEventListener("click", function () {
+                        zoomImage(page.image, "");
+                    });
+
+                    row.appendChild(viewButton);
+                }
+
+                group.appendChild(row);
+            });
+        }
+
+        list.appendChild(group);
+    });
+}
+
+
+
+
+
 // SEARCH BY NUMBER OR WORD
+
 
 function searchPages() {
     const q = document.getElementById("search")
@@ -141,153 +366,260 @@ function searchPages() {
     const searchText = q.replace(/[^a-z0-9]/g, "");
 
 
-function highlightWord(word) {
-    const chars = [...word];
-    const matched = new Set();
+    function highlightWord(word) {
+        const chars = [...word];
+        const matched = new Set();
 
-    const normalize = text =>
-        text.toLowerCase()
-            .replace(/[^a-z0-9]/g, "");
+        const normalize = text =>
+            text.toLowerCase()
+                .replace(/[^a-z0-9]/g, "");
 
-    const target = normalize(searchText);
+        const target = normalize(searchText);
 
-    if (!target) return escapeHTML(word);
+        if (!target) return escapeHTML(word);
 
-    // BUILD NORMALIZED TEXT AND CHARACTER POSITIONS
-    let source = "";
-    let positions = [];
+        // BUILD NORMALIZED TEXT AND CHARACTER POSITIONS
+        let source = "";
+        let positions = [];
 
-    chars.forEach((char, index) => {
-        const clean = normalize(char);
+        chars.forEach((char, index) => {
+            const clean = normalize(char);
 
-        for (const letter of clean) {
-            source += letter;
-            positions.push(index);
+            for (const letter of clean) {
+                source += letter;
+                positions.push(index);
+            }
+        });
+
+        // 1. HIGHLIGHT ALL COMPLETE MATCHES
+        let pos = 0;
+
+        while ((pos = source.indexOf(target, pos)) !== -1) {
+            for (let i = pos; i < pos + target.length; i++) {
+                matched.add(positions[i]);
+            }
+
+            pos++;
         }
-    });
 
-    // 1. HIGHLIGHT ALL COMPLETE MATCHES
-    let pos = 0;
+        // 2. PARTIAL SPELLING MATCH
+        if (matched.size === 0) {
+            let searchIndex = 0;
+            let partial = [];
 
-    while ((pos = source.indexOf(target, pos)) !== -1) {
-        for (let i = pos; i < pos + target.length; i++) {
-            matched.add(positions[i]);
-        }
+            for (let i = 0; i < source.length; i++) {
+                if (
+                    searchIndex < target.length &&
+                    source[i] === target[searchIndex]
+                ) {
+                    partial.push(positions[i]);
+                    searchIndex++;
+                }
+            }
 
-        pos++;
-    }
-
-    // 2. PARTIAL SPELLING MATCH
-    if (matched.size === 0) {
-        let searchIndex = 0;
-        let partial = [];
-
-        for (let i = 0; i < source.length; i++) {
-            if (
-                searchIndex < target.length &&
-                source[i] === target[searchIndex]
-            ) {
-                partial.push(positions[i]);
-                searchIndex++;
+            if (searchIndex === target.length) {
+                partial.forEach(index => matched.add(index));
             }
         }
 
-        if (searchIndex === target.length) {
-            partial.forEach(index => matched.add(index));
+        // 3. DISPLAY HIGHLIGHT
+        return chars.map((char, index) =>
+            matched.has(index)
+                ? `<mark>${escapeHTML(char)}</mark>`
+                : escapeHTML(char)
+        ).join("");
+    }
+
+
+    function escapeHTML(text) {
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
+
+
+    const matches = pages.map(page => {
+
+        const number = String(page.number).toLowerCase();
+
+        const words = page.words.join(" ")
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+
+        // OCR IMAGE TEXT SEARCH
+        const ocrText = (page.ocr || "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
+
+        let score = 0;
+
+        if (number.includes(q)) score += 100;
+
+        if (words === searchText) score += 1000;
+        else if (words.includes(searchText)) score += 500;
+
+        // OCR MATCH FROM PAGE IMAGE
+        if (searchText && ocrText.includes(searchText)) {
+            score += 400;
         }
-    }
 
-    // 3. DISPLAY HIGHLIGHT
-    return chars.map((char, index) =>
-        matched.has(index)
-            ? `<mark>${escapeHTML(char)}</mark>`
-            : escapeHTML(char)
-    ).join("");
-}
+        let index = 0;
 
-
-function escapeHTML(text) {
-    return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-}
-
-
-const matches = pages.map(page => {
-
-    const number = String(page.number).toLowerCase();
-
-    const words = page.words.join(" ")
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
-
-    // NEW: OCR IMAGE TEXT SEARCH
-    const ocrText = (page.ocr || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
-
-    let score = 0;
-
-    if (number.includes(q)) score += 100;
-
-    if (words === searchText) score += 1000;
-    else if (words.includes(searchText)) score += 500;
-
-    // OCR MATCH FROM PAGE IMAGE
-    if (searchText && ocrText.includes(searchText)) {
-        score += 400;
-    }
-
-    let index = 0;
-
-    for (const letter of words) {
-        if (
-            index < searchText.length &&
-            letter === searchText[index]
-        ) {
-            index++;
+        for (const letter of words) {
+            if (
+                index < searchText.length &&
+                letter === searchText[index]
+            ) {
+                index++;
+            }
         }
-    }
 
-    score += index * 10;
+        score += index * 10;
 
-    return { page, score };
-})
-.filter(item => item.score > 0)
-.sort((a, b) => b.score - a.score)
-.map(item => item.page);
+        return { page, score };
+    })
+    .filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(item => item.page);
 
 
     document.getElementById("found").textContent =
         matches.length;
 
-    document.getElementById("results").innerHTML =
-        matches.slice(0, 50).map(page => `
-            <div class="result">
-                <h3>ZBC. ${page.number}</h3>
-                <p>
-                    ${page.words.map(word =>
-                        `<div class="word-line">${highlightWord(word)}</div>`
-                    ).join("")}
-                </p>
 
-                ${page.image ? `
-                    <button
-                        type="button"
-                        class="view-image"
-                        data-image="${encodeURIComponent(page.image)}">
-                        View Image
-                    </button>
-                ` : ""}
-            </div>
-        `).join("") || "No results found";
+    // DISPLAY SEARCH RESULTS WITH COLOURED STARS
+
+    
+    // DISPLAY SEARCH RESULTS WITH COLOURED STARS
+
+    document.getElementById("results").innerHTML =
+        matches.slice(0, 50).map(page => {
+
+            const savedColour =
+                starredPages[String(page.number)];
+
+            const starColour =
+                savedColour && starColours[savedColour]
+                    ? starColours[savedColour]
+                    : "#999999";
+
+            const starSymbol =
+                savedColour ? "★" : "☆";
+
+            return `
+                <div class="result">
+
+                    <h3>
+                        ZBC. ${page.number}
+
+                        <button
+                            type="button"
+                            class="star-page"
+                            data-page="${page.number}"
+                            style="
+                                position: relative;
+                                z-index: 10;
+                                pointer-events: auto;
+                                color: ${starColour};
+                                background: none;
+                                border: none;
+                                font-size: 25px;
+                                cursor: pointer;
+                            ">
+                            ${starSymbol}
+                        </button>
+
+                    </h3>
+
+                    <p>
+                        ${page.words.map(word =>
+                            `<div class="word-line">${highlightWord(word)}</div>`
+                        ).join("")}
+                    </p>
+
+                    ${page.image ? `
+                        <button
+                            type="button"
+                            class="view-image"
+                            data-image="${encodeURIComponent(page.image)}">
+                            View Image
+                        </button>
+                    ` : ""}
+
+                </div>
+            `;
+        }).join("") || "No results found";
+
+
+    // VIEW IMAGE BUTTON
 
     document.querySelectorAll(".view-image").forEach(button => {
+
         button.addEventListener("click", () => {
-            zoomImage(decodeURIComponent(button.dataset.image), q);
+
+            zoomImage(
+                decodeURIComponent(button.dataset.image),
+                q
+            );
+
         });
+
     });
+
+
+    // // COLOURED STAR CLICK HANDLER
+
+const resultsBox = document.getElementById("results");
+
+resultsBox.onclick = function(event) {
+
+    const starButton = event.target.closest(".star-page");
+
+    if (!starButton) return;
+
+    event.preventDefault();
+
+    choosePageStar(starButton.dataset.page);
+};
+
+
+
+    // VIEW IMAGE BUTTON
+
+    document.querySelectorAll(".view-image").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            zoomImage(
+                decodeURIComponent(button.dataset.image),
+                q
+            );
+
+        });
+
+    });
+
+
+    // COLOURED STAR BUTTON
+
+    
+    
+    
+   document.querySelectorAll(".star-page").forEach(button => {
+
+    button.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        alert("Star button clicked!");
+
+        choosePageStar(this.dataset.page);
+
+    });
+
+});
+
 }
 
 
@@ -668,11 +1000,8 @@ function showSection(section) {
     }
 
     if (section === "Highlighted") {
-        renderSectionFiles(
-            "Highlighted",
-            "highlightedCollectionsList"
-        );
-    }
+    renderHighlightedGroups();
+}
 
     if (section === "History") {
         renderHistory();
