@@ -523,6 +523,9 @@ const collectionStorageKey = "ZBC_MY_FILES_V1";
 const historyStorageKey = "ZBC_SEARCH_HISTORY_V1";
 
 let collections = [];
+
+console.log("ALL SAVED FILES:", collections);
+
 let currentSection = "";
 
 
