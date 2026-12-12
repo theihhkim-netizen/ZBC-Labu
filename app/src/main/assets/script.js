@@ -84,7 +84,9 @@ async function scanImages() {
                 });
 
                 // READ TEXT FROM IMAGE
-                const result = await worker.recognize(image);
+                console.log("OCR RESULT:", result);
+console.log("OCR WORDS:", result.data.words);
+console.log("SEARCH WORD:", searchWord);
 
                 page.ocr = result.data.text
                     .toLowerCase()
@@ -205,6 +207,8 @@ function highlightWord(word) {
 }
 
 
+
+
 function escapeHTML(text) {
     return text
         .replace(/&/g, "&amp;")
@@ -284,15 +288,23 @@ const matches = pages.map(page => {
 
     document.querySelectorAll(".view-image").forEach(button => {
         button.addEventListener("click", () => {
-            zoomImage(decodeURIComponent(button.dataset.image));
+            zoomImage(decodeURIComponent(button.dataset.image), q);
         });
     });
 }
 
 
+document.getElementById("clearSearch").addEventListener("click", function () {
+    const search = document.getElementById("search");
 
-// IMAGE VIEWER WITH PINCH-TO-ZOOM
-function zoomImage(src) {
+    search.value = "";
+    search.dispatchEvent(new Event("input"));
+    search.focus();
+});
+
+
+
+async function zoomImage(src, searchWord = "") {
 
     const viewer = document.createElement("div");
 
@@ -300,17 +312,21 @@ function zoomImage(src) {
 
     viewer.innerHTML = `
         <button class="close-image" type="button">✕</button>
-        <img class="zoom-picture" src="${src}" alt="Zoomed image">
+
+        <img class="zoom-picture" src="${src}" alt="Page image">
+
+        <svg class="highlight-overlay"
+             xmlns="http://www.w3.org/2000/svg">
+        </svg>
     `;
 
     document.body.appendChild(viewer);
 
     const img = viewer.querySelector(".zoom-picture");
+    const overlay = viewer.querySelector(".highlight-overlay");
     const closeBtn = viewer.querySelector(".close-image");
 
-    closeBtn.addEventListener("click", () => {
-        viewer.remove();
-    });
+    closeBtn.addEventListener("click", () => viewer.remove());
 
     let scale = 1;
     let startScale = 1;
@@ -321,6 +337,84 @@ function zoomImage(src) {
     let startX = 0;
     let startY = 0;
 
+    function normalize(text) {
+        return text.toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    // OCR AND HIGHLIGHT SEARCH WORD
+    img.onload = async function () {
+
+        if (typeof Tesseract === "undefined") return;
+
+        try {
+            const worker = await Tesseract.createWorker("eng");
+
+            const result = await worker.recognize(img);
+
+            const words = result.data.words || [];
+
+            overlay.setAttribute(
+                "viewBox",
+                `0 0 ${img.naturalWidth} ${img.naturalHeight}`
+            );
+
+            overlay.setAttribute(
+                "preserveAspectRatio",
+                "xMidYMid meet"
+            );
+            
+            const target = normalize(searchWord);
+           console.log("SEARCH:", target);
+console.log("OCR WORD COUNT:", words.length);
+console.log("IMAGE SIZE:", img.naturalWidth, img.naturalHeight);
+console.log("OVERLAY:", overlay);
+
+overlay.innerHTML = "";
+
+words.forEach(word => {
+
+    const text = normalize(word.text);
+
+if (target && text.includes(target)) {
+
+    console.log("MATCH FOUND:", word.text, word.bbox);
+
+    const b = word.bbox;
+
+    const rect = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "rect"
+    );
+
+        rect.setAttribute("x", b.x0);
+        rect.setAttribute("y", b.y0);
+        rect.setAttribute("width", b.x1 - b.x0);
+        rect.setAttribute("height", b.y1 - b.y0);
+
+        rect.setAttribute("fill", "#ffff00");
+        rect.setAttribute("fill-opacity", "0.55");
+        rect.setAttribute("stroke", "orange");
+        rect.setAttribute("stroke-width", "3");
+
+        overlay.appendChild(rect);
+       console.log("RECT ADDED:", rect.outerHTML);
+console.log("TOTAL HIGHLIGHTS:", overlay.children.length);
+    }
+});
+
+            
+
+            await worker.terminate();
+
+        } catch (error) {
+            console.log("Image OCR error:", error);
+        }
+    };
+
+    if (img.complete) {
+        img.onload();
+    }
+
     function distance(touches) {
         const dx = touches[0].clientX - touches[1].clientX;
         const dy = touches[0].clientY - touches[1].clientY;
@@ -328,7 +422,6 @@ function zoomImage(src) {
         return Math.sqrt(dx * dx + dy * dy);
     }
 
-    // KEEP IMAGE INSIDE ITS VIEWER
     function updateImage() {
 
         const maxX = (img.offsetWidth * (scale - 1)) / 2;
@@ -337,11 +430,13 @@ function zoomImage(src) {
         posX = Math.max(-maxX, Math.min(maxX, posX));
         posY = Math.max(-maxY, Math.min(maxY, posY));
 
-        img.style.transform =
+        const transform =
             `translate(${posX}px, ${posY}px) scale(${scale})`;
+
+        img.style.transform = transform;
+        overlay.style.transform = transform;
     }
 
-    // TOUCH START
     viewer.addEventListener("touchstart", function(e) {
 
         if (e.target !== img) return;
@@ -360,8 +455,6 @@ function zoomImage(src) {
 
     }, { passive: false });
 
-
-    // PINCH AND MOVE
     viewer.addEventListener("touchmove", function(e) {
 
         if (e.target !== img) return;
@@ -370,11 +463,9 @@ function zoomImage(src) {
 
         if (e.touches.length === 2 && startDistance > 0) {
 
-            const newDistance = distance(e.touches);
-
             scale = Math.min(
                 6,
-                Math.max(1, startScale * newDistance / startDistance)
+                Math.max(1, startScale * distance(e.touches) / startDistance)
             );
 
             updateImage();
@@ -390,8 +481,6 @@ function zoomImage(src) {
 
     }, { passive: false });
 
-
-    // RESET AFTER TOUCH
     viewer.addEventListener("touchend", function() {
 
         if (scale <= 1) {
@@ -402,21 +491,12 @@ function zoomImage(src) {
         }
 
         startDistance = 0;
-
     });
 
-
-    // CLOSE WHEN TAPPING OUTSIDE IMAGE
     viewer.addEventListener("click", function(e) {
-
-        if (e.target === viewer) {
-            viewer.remove();
-        }
-
+        if (e.target === viewer) viewer.remove();
     });
 
-
-    // DOUBLE TAP TO RESET
     img.addEventListener("dblclick", function() {
 
         scale = 1;
@@ -424,9 +504,7 @@ function zoomImage(src) {
         posY = 0;
 
         updateImage();
-
     });
-
 }
 
 

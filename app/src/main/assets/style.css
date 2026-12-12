@@ -39,8 +39,12 @@ header p {
     font-size: 17px;
     background: white;
     color: #172b46;
-}
 
+    /* Keep search bar at the top */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 .stats {
     display: flex;
     gap: 12px;
@@ -116,24 +120,18 @@ footer {
 }
 
 
-.zoom-picture {
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    transform-origin: center center;
-    touch-action: none;
-}
-
-
-.image-viewer p {
-    position: absolute;
-    bottom: 15px;
-    color: white;
-    font-size: 13px;
-    text-align: center;
-    width: 100%;
     pointer-events: none;
+    z-index: 5;
 }
+
+
+
 
 .close-image {
     position: absolute;
@@ -155,13 +153,45 @@ footer {
            border:none;
            font-weight: bold;}
            
+.image-viewer {
+    /* keep all your existing CSS */
+}
+
+.highlight-overlay {
+    position: absolute;
+}
+           
 .word-line {
     padding: 8px 0;
     border-bottom: 1px solid #ccc;
     overflow-wrap: anywhere;
-}mark {
+}
+.mark {
     background-color: #ffeb3b;
     color: #000;
     font-weight: bold;
     border-radius: 3px;
+}
+
+.zoom-picture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    touch-action: none;
+    z-index: 1;
+}
+
+.highlight-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform-origin: center center;
+    z-index: 2;
 }
