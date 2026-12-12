@@ -1,7 +1,7 @@
 [
      {
     "number": 1,
-    "words": ["PASIAN PHATNA","THU PHA KHEMPEUH",  "DOXOLOGY"],
+    "words": ["PASIAN PHATNA","DOXOLOGY","THU PHA KHEMPEUH"],
     "image": "images/ZBC.1.jpg"
   },
   {
@@ -11,7 +11,7 @@
   },
   {
     "number": 3,
-    "words": ["KUMPIPA BIA UN", "Van tung zah tak huai,kumpipa bia un,nau pang bang in thanem leivui tate,a lamdang tawh a dim leitung in ah" ,   "O, Worship The King"],
+    "words": ["KUMPIPA BIA UN","O, Worship The King","Van tung zah tak huai,kumpipa bia un,nau pang bang in thanem leivui tate,a lamdang tawh a dim leitung in ah" ],
     "image": "images/ZBC.3.jpg"
   },
   {
@@ -21,7 +21,7 @@
   },
  {
     "number": 5,
-    "words": ["PASIAN' TUNG I LUNGDAM HI","NOW THANK WE ALL OUR GOD",  "lungsim khut leh kam tawh, a cing mi-gi Pasian ,Pa Pasian leh Tapa"],
+    "words": ["PASIAN' TUNG I LUNGDAM HI","NOW THANK WE ALL OUR GOD",  "Lungsim khut leh kam tawh, a cing mi-gi Pasian ,Pa Pasian leh Tapa"],
     "image": "images/ZBC.5.jpg"
   },
   {
@@ -61,73 +61,72 @@
   },
 {
     "number": 13,
-    "words": ["T", "M"],
+    "words": ["KUMPI LUKHU","CROWN HIM",  "Kumpi lu khu kumpi lu khu Topa Zeisu khu sak un , Leitung mihing te aw en un dah na thuak Zeisu a hi, vantung a mi hing khempeuh in Topa Zeisu min phat hi, mi gil te'n ling tawh kigan lu khu Zeisu khusak hi"],
     "image": "images/ZBC.13.jpg"
   },
 {
     "number": 14,
-    "words": ["T", "M"],
+    "words": ["A NI A NI IN NUAM SEM SEM","SWEETER AS THE DAYS GO BY",  "Nisim phatna nuamna dim sak lungdamna tawh la i sa ding hi , vantung hong itna la a hi a ni an ni in ngaih sem sem, hong hon pa' hong itna tang thu a ni a ni in ngaih sem sem , a nungta khuavakpan ni hong tang hi a ni a ni in tang sem sem, huihpi sung lamerna sik kip len in a ni a ni in khaeh sem sem"],
     "image": "images/ZBC.14.jpg"
   },
 {
     "number": 15,
-    "words": ["T", "M"],
+    "words": ["A VANG LIAN TOPA PHAT UN","PRAISE TO THE LORD THE ALMIGHTY",  "Topa phat un na khempeuh a piangsak Kumpi pa hi..., Topa phat un na khempeuh a vekpi a ma uk hi..., Topa phat un na sep na bawl na khempeuh hong huh hi"],
     "image": "images/ZBC.15.jpg"
   },
 {
     "number": 16,
-    "words": ["T", "M"],
+    "words": ["TOPA' THUPHA SANG NUAM IN I KIKHAWM HI","WE GATHER TOGETHER TO ASK THE LORD'S BLESSING",  "Eite lam hong lak ding Pasian i kiang hong om a   ma' deih na theih na ding..., eite lam hong lak ding Pasian i kiang hong om a vantung gam puah in a siang tho sak hi..., na min kong phat uh hi galzo ma kai pi pa ko te hong dal hong kem ding kong ngen uh hi"],
     "image": "images/ZBC.16.jpg"
   },
 {
     "number": 17,
-    "words": ["T", "M"],
+    "words": ["PASIAN' NASEM TE AW , NA TOPA'N GENKHIA ZO","YE SERVANTS OF GOD, YOUR MASTER PROCLAIM",  "Pa' nasem te aw gamlapi zeel un Topa'n thang sak hi..., Tha hat Pasian in gum ding van pan uk a mah'n hong zuan hi..., kumpi tokhom tung hong gumpa Pasian vekpi in phat hi"],
     "image": "images/ZBC.17.jpg"
   },
 {
     "number": 18,
-    "words": ["T", "M"],
+    "words": ["ZING NI SUAK SENSAN TA","WHEN MORNING GILDS THE SKIES",  "Zing ni suak sensan ta ka lungsim khanglo to.., lung sung dahna om hiam? hih ah ka dah na kiam..., vantung lungdamna ah la a ngaih pen hih mah..."],
     "image": "images/ZBC.18.jpg"
   },
 {
     "number": 19,
-    "words": ["T", "M"],
+    "words": ["ZEISU NA MIN NGAIH KA IT HI","JUSUS! I LOVE THY CHARMING NAME",  "Zeisu na min ngaih ka it hi bil in tua la ka za..., ka kha aa ding nang na man pha ka lampi leh ka muan..., kha deih teng leh ka ut khempeuh nang sung ah kim tak om..., na hehpihna ka lungsung teeng a namtuina hong bua..."],
     "image": "images/ZBC.19.jpg"
   },
 {
     "number": 20,
-    "words": ["T", "M"],
+    "words": ["KONG PHAT UH HI TOPA","GLORY TO THEE, MY GOD",  "Kong phat uh hi Topa tuzan thu pha khua vaak hong pia in..., Zeisu min in hong maisak in tu ni dong ka mawh na te..., nuntaak na lam kei hong hilh in tua hi kei leh ka si ding..., ka kha nang kiang hong la inla nuam tak hong ihmu sak in..."],
     "image": "images/ZBC.20.jpg"
   },
 {
     "number": 21,
-    "words": ["T", "M"],
+    "words": ["HONG KHIHNA IN A PHA HI","BLEST BE THE TIE THAT BINDS",  "Ei lung hong khih na ding Zeisu itna pha hi..., Ei Pa tokhom mai ah nakpi thu i ngen hi..., Ei te'n dahna thuak khawm van puak na ki pua hi..., Eite kikhen ciang in lungsim dahna piang hi..., Hih lawpna in lampi pailai hong kip sak hi..."],
     "image": "images/ZBC.21.jpg"
   },
- {
-    "number": 22,
-    "words": ["T", "M"],
+{
+    "number":22 ,
+    "words": ["TOPA AW NANGMA THUPHA TAWH","LORD, DISMISS US WITH THY BLESSING",  "Topa aw nangma thupha tawh dim in hong kikhen sak in..., Nang ma lung dam thu hang in ah nang kong phat uh Topa aw..., Leitung pan in nong sap peuh ciang sihna kihta hetlo in..."],
     "image": "images/ZBC.22.jpg"
   },
-  
 {
     "number":23 ,
-    "words": ["T", "M"],
+    "words": ["TOPA AW, IT HUAI NA MIN PHAT NA'NG LA","SAVIOUR, AGAIN TO THY DEAR NAME",  "Topa aw ithuai na min phat na'ng la lungsim kikhat in kong sa lai uh a..., Nangma thupha tawh hong ciah sak inla na min tawh tuni hong khinsak in la..., Tuzan khuavaak lung nop na hong guan in khuamial ki aa ding khuavaak suaksaak in..., Leitung nuntak lai lungnop hong pia in dah hong neem in hong kipsak tawntung in..."],
     "image": "images/ZBC.23.jpg"
   },
 {
     "number":24 ,
-    "words": ["T", "M"],
+    "words": ["TOPA A INN SIANGTHO SUNG AH OM HI","THE LORD IS IN HIS HOLY TEMPLE",  "Dai dide in om ta un a mai ah"],
     "image": "images/ZBC.24.jpg"
   },
 {
     "number":25 ,
-    "words": ["T", "M"],
+    "words": ["NANGMAH TAWH PASIAN OM KHAWM TA HEN","GOD BE WITH YOU",  "Nang mah tawh Pasian om khawm ta hen a hong pi a hong len ding in..., I kimuh kik ma teng Zeisu' kiang kimuh ma teng..."],
     "image": "images/ZBC.25.jpg"
   },
 {
     "number":26 ,
-    "words": ["T", "M"],
+    "words": ["KEI TAWH OM KHAWM IN","ABIDE WITH ME",  "Kei tawh omkhawm in ni a tum zo a khuamial semsem in kei kiang ah om ta..., Leitung nuntak na mengmeng in bei thei Leitung ah nuamna om tawntung thei kei..., Kei tawh om khawm kei ma' tha a pha kei nang mah bek in ze et na na zo thei..., Thupha na hong piak leh kei ka lau lo..., Keimah ka mit si ka sih laitak in na singlamteh ka mai ah hong lak in..."],
     "image": "images/ZBC.26.jpg"
   },
 {
@@ -146,9 +145,14 @@
     "image": "images/ZBC.29.jpg"
   },
 {
-    "number":30 ,
+     "number":"30(A)" ,
     "words": ["T", "M"],
-    "image": "images/ZBC.30.jpg"
+    "image": "images/ZBC.30(A).jpg"
+  },
+{
+    "number":"30(B)",
+    "words": ["T", "M"],
+    "image": "images/ZBC.30(B).jpg"
   },
 {
     "number": 31,
