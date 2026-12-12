@@ -511,3 +511,793 @@ document.getElementById("search")
 
 // START APP
 loadPages();
+
+
+
+
+/* =====================================
+   TEDIM SEARCH APP - SEPARATE SIDEBAR SECTIONS
+===================================== */
+
+const collectionStorageKey = "ZBC_MY_FILES_V1";
+const historyStorageKey = "ZBC_SEARCH_HISTORY_V1";
+
+let collections = [];
+let currentSection = "";
+
+
+/* LOAD EXISTING FILES */
+
+try {
+    collections = JSON.parse(
+        localStorage.getItem(collectionStorageKey) || "[]"
+    );
+
+    if (!Array.isArray(collections)) collections = [];
+
+} catch (error) {
+    collections = [];
+}
+
+
+/* SAVE FILES */
+
+function saveCollections() {
+    localStorage.setItem(
+        collectionStorageKey,
+        JSON.stringify(collections)
+    );
+}
+
+
+/* LOAD SEARCH HISTORY */
+
+let searchHistory = [];
+
+try {
+    searchHistory = JSON.parse(
+        localStorage.getItem(historyStorageKey) || "[]"
+    );
+
+    if (!Array.isArray(searchHistory)) searchHistory = [];
+
+} catch (error) {
+    searchHistory = [];
+}
+
+
+/* SAVE SEARCH HISTORY */
+
+function saveSearchHistory() {
+    localStorage.setItem(
+        historyStorageKey,
+        JSON.stringify(searchHistory)
+    );
+}
+
+
+/* SIDEBAR ELEMENTS */
+
+const sideNav = document.getElementById("sideNav");
+const navOverlay = document.getElementById("navOverlay");
+const openNav = document.getElementById("openNav");
+const closeNav = document.getElementById("closeNav");
+const sidebarMenu = document.getElementById("sidebarMenu");
+const sectionContent = document.getElementById("sectionContent");
+const backToMenu = document.getElementById("backToMenu");
+
+
+/* SECTION PANELS */
+
+const sectionPanels = {
+    "Search": "searchPanel",
+    "History": "historyPanel",
+    "Book Remark": "bookRemarkPanel",
+    "Noted": "notedPanel",
+    "Highlighted": "highlightedPanel",
+    "Setting": "settingPanel",
+    "Text Appearance": "textAppearancePanel",
+    "About": "aboutPanel"
+};
+
+
+/* OPEN AND CLOSE SIDEBAR */
+
+if (openNav) {
+    openNav.addEventListener("click", function () {
+        sideNav.classList.add("active");
+        navOverlay.classList.add("active");
+    });
+}
+
+function closeSidebar() {
+    sideNav.classList.remove("active");
+    navOverlay.classList.remove("active");
+}
+
+if (closeNav) {
+    closeNav.addEventListener("click", closeSidebar);
+}
+
+if (navOverlay) {
+    navOverlay.addEventListener("click", closeSidebar);
+}
+
+
+/* SHOW ONLY THE SELECTED SECTION */
+
+function showSection(section) {
+
+    currentSection = section;
+
+    sidebarMenu.hidden = true;
+    sectionContent.hidden = false;
+
+    Object.values(sectionPanels).forEach(id => {
+        const panel = document.getElementById(id);
+
+        if (panel) panel.hidden = true;
+    });
+
+    const panelId = sectionPanels[section];
+    const selectedPanel = document.getElementById(panelId);
+
+    if (selectedPanel) selectedPanel.hidden = false;
+
+    const sectionTitle = document.getElementById("sectionTitle");
+
+    if (sectionTitle) {
+        sectionTitle.textContent = section;
+    }
+
+    if (section === "Book Remark") {
+        renderSectionFiles(
+            "Book Remark",
+            "bookRemarkCollectionsList"
+        );
+    }
+
+    if (section === "Noted") {
+        renderSectionFiles(
+            "Noted",
+            "notedCollectionsList"
+        );
+    }
+
+    if (section === "Highlighted") {
+        renderSectionFiles(
+            "Highlighted",
+            "highlightedCollectionsList"
+        );
+    }
+
+    if (section === "History") {
+        renderHistory();
+    }
+}
+
+
+/* MENU BUTTONS */
+
+document.querySelectorAll(".nav-item").forEach(button => {
+
+    button.addEventListener("click", function () {
+        showSection(this.dataset.section);
+    });
+
+});
+
+
+/* BACK TO MENU */
+
+if (backToMenu) {
+
+    backToMenu.addEventListener("click", function () {
+
+        Object.values(sectionPanels).forEach(id => {
+            const panel = document.getElementById(id);
+
+            if (panel) panel.hidden = true;
+        });
+
+        sectionContent.hidden = true;
+        sidebarMenu.hidden = false;
+
+    });
+}
+
+
+/* SEARCH SECTION */
+
+const openMainSearch = document.getElementById("openMainSearch");
+
+if (openMainSearch) {
+
+    openMainSearch.addEventListener("click", function () {
+
+        closeSidebar();
+
+        document.getElementById("search").focus();
+
+    });
+}
+
+
+/* CREATE FILE - EACH SECTION HAS ITS OWN BUTTON */
+
+function createFileForSection(section, listId) {
+
+    const list = document.getElementById(listId);
+
+    if (!list) return;
+
+    list.innerHTML = `
+        <div class="file-form">
+
+            <h3>Create New File</h3>
+
+            <input
+                type="text"
+                id="newFileName"
+                placeholder="Enter file name"
+            >
+
+            <select id="newFileColor">
+                <option value="#2878c8">Blue</option>
+                <option value="#299b68">Green</option>
+                <option value="#df4545">Red</option>
+                <option value="#d69b32">Yellow</option>
+                <option value="#8756c5">Purple</option>
+                <option value="#e67e22">Orange</option>
+                <option value="#df65a6">Pink</option>
+            </select>
+
+            <button type="button" id="saveNewFile">
+                Save File
+            </button>
+
+            <button type="button" id="cancelNewFile">
+                Cancel
+            </button>
+
+        </div>
+    `;
+
+    document.getElementById("saveNewFile")
+        .addEventListener("click", function () {
+
+            const name = document
+                .getElementById("newFileName")
+                .value.trim();
+
+            const color = document
+                .getElementById("newFileColor")
+                .value;
+
+            if (!name) {
+                alert("Please enter a file name.");
+                return;
+            }
+
+            collections.push({
+                id: Date.now().toString() +
+                    Math.random().toString(16).slice(2),
+
+                section: section,
+                name: name,
+                color: color,
+                pages: []
+            });
+
+            saveCollections();
+
+            renderSectionFiles(section, listId);
+        });
+
+    document.getElementById("cancelNewFile")
+        .addEventListener("click", function () {
+
+            renderSectionFiles(section, listId);
+
+        });
+}
+
+
+/* CONNECT THE THREE CREATE FILE BUTTONS */
+
+const createCollection = document.getElementById("createCollection");
+const createNotedFile = document.getElementById("createNotedFile");
+const createHighlightedFile = document.getElementById("createHighlightedFile");
+
+if (createCollection) {
+    createCollection.addEventListener("click", function () {
+        createFileForSection(
+            "Book Remark",
+            "bookRemarkCollectionsList"
+        );
+    });
+}
+
+if (createNotedFile) {
+    createNotedFile.addEventListener("click", function () {
+        createFileForSection(
+            "Noted",
+            "notedCollectionsList"
+        );
+    });
+}
+
+if (createHighlightedFile) {
+    createHighlightedFile.addEventListener("click", function () {
+        createFileForSection(
+            "Highlighted",
+            "highlightedCollectionsList"
+        );
+    });
+}
+
+
+/* DISPLAY FILES FOR ONE SECTION ONLY */
+
+function renderSectionFiles(section, listId) {
+
+    const list = document.getElementById(listId);
+
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    const sectionFiles = collections.filter(file =>
+        file.section === section
+    );
+
+    if (sectionFiles.length === 0) {
+
+        list.innerHTML =
+            "<p>No files yet. Create your first file.</p>";
+
+        return;
+    }
+
+    sectionFiles.forEach(file => {
+
+        if (!Array.isArray(file.pages)) {
+            file.pages = [];
+        }
+
+        const item = document.createElement("div");
+
+        item.className = "collection-item";
+
+        item.style.borderLeftColor =
+            file.color || "#2878c8";
+
+        item.innerHTML = `
+            <div class="collection-item-title">
+                ${escapeHTML(file.name)}
+            </div>
+
+            <div class="collection-item-pages">
+                Pages: ${file.pages.length
+                    ? file.pages.join(", ")
+                    : "No pages yet"}
+            </div>
+
+            <div class="collection-actions">
+
+                <button type="button" data-action="view">
+                    View Pages
+                </button>
+
+                <button type="button" data-action="add">
+                    Add Pages
+                </button>
+
+                <button type="button" data-action="rename">
+                    Rename
+                </button>
+
+                <button type="button" data-action="color">
+                    Change Colour
+                </button>
+
+                <button type="button" data-action="delete">
+                    Delete
+                </button>
+
+            </div>
+        `;
+
+        item.querySelectorAll("button").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                handleFileAction(
+                    file.id,
+                    this.dataset.action,
+                    section,
+                    listId
+                );
+
+            });
+
+        });
+
+        list.appendChild(item);
+
+    });
+}
+
+
+/* FILE ACTIONS */
+
+function handleFileAction(id, action, section, listId) {
+
+    const file = collections.find(item => item.id === id);
+
+    if (!file) return;
+
+    if (!Array.isArray(file.pages)) {
+        file.pages = [];
+    }
+
+
+    /* VIEW PAGES */
+
+    if (action === "view") {
+
+        if (!file.pages.length) {
+            alert("This file has no pages yet.");
+            return;
+        }
+
+        const pageList = file.pages.map(number => {
+
+            const page = pages.find(item =>
+                String(item.number) === String(number)
+            );
+
+            return page
+                ? number + " - " + page.words.join(" ")
+                : number;
+
+        });
+
+        const selected = prompt(
+            "Pages in " + file.name +
+            "\n\n" + pageList.join("\n") +
+            "\n\nEnter a page number to remove it, or Cancel to return."
+        );
+
+        if (selected !== null && selected.trim()) {
+
+            file.pages = file.pages.filter(number =>
+                String(number) !== selected.trim()
+            );
+
+            saveCollections();
+
+            renderSectionFiles(section, listId);
+        }
+    }
+
+
+    /* ADD PAGES */
+
+    if (action === "add") {
+
+        const numbers = prompt(
+            "Enter page numbers separated by commas.\nExample: 5, 20, 54"
+        );
+
+        if (!numbers) return;
+
+        const numberList = numbers.split(",")
+            .map(number => number.trim())
+            .filter(number => number !== "");
+
+        numberList.forEach(number => {
+
+            const pageExists = pages.some(page =>
+                String(page.number) === number
+            );
+
+            const alreadySaved = file.pages.some(saved =>
+                String(saved) === number
+            );
+
+            if (pageExists && !alreadySaved) {
+                file.pages.push(number);
+            }
+
+        });
+
+        saveCollections();
+
+        renderSectionFiles(section, listId);
+    }
+
+
+    /* RENAME */
+
+    if (action === "rename") {
+
+        const newName = prompt(
+            "Enter new file name:",
+            file.name
+        );
+
+        if (newName && newName.trim()) {
+
+            file.name = newName.trim();
+
+            saveCollections();
+
+            renderSectionFiles(section, listId);
+        }
+    }
+
+
+    /* CHANGE COLOUR */
+
+    if (action === "color") {
+
+        const newColor = prompt(
+            "Enter colour:\nblue, green, red, yellow, purple, orange, pink, gray",
+            file.color
+        );
+
+        if (newColor && newColor.trim()) {
+
+            const colorMap = {
+                blue: "#2878c8",
+                green: "#299b68",
+                red: "#df4545",
+                yellow: "#d69b32",
+                purple: "#8756c5",
+                orange: "#e67e22",
+                pink: "#df65a6",
+                gray: "#777777"
+            };
+
+            file.color =
+                colorMap[newColor.trim().toLowerCase()] ||
+                newColor.trim();
+
+            saveCollections();
+
+            renderSectionFiles(section, listId);
+        }
+    }
+
+
+    /* DELETE FILE */
+
+    if (action === "delete") {
+
+        if (confirm("Delete file '" + file.name + "'?")) {
+
+            collections = collections.filter(item =>
+                item.id !== id
+            );
+
+            saveCollections();
+
+            renderSectionFiles(section, listId);
+        }
+    }
+}
+
+
+/* SEARCH HISTORY */
+
+function addSearchHistory(value) {
+
+    const query = value.trim();
+
+    if (!query) return;
+
+    searchHistory = searchHistory.filter(item =>
+        item.toLowerCase() !== query.toLowerCase()
+    );
+
+    searchHistory.unshift(query);
+
+    searchHistory = searchHistory.slice(0, 100);
+
+    saveSearchHistory();
+}
+
+
+/* SAVE SEARCH WHEN ENTER IS PRESSED */
+
+const searchInput = document.getElementById("search");
+
+if (searchInput) {
+
+    searchInput.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter") {
+            addSearchHistory(this.value);
+        }
+
+    });
+}
+
+
+/* DISPLAY HISTORY */
+
+function renderHistory() {
+
+    const list = document.getElementById("historyList");
+
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    if (searchHistory.length === 0) {
+
+        list.innerHTML = "<p>No search history yet.</p>";
+
+        return;
+    }
+
+    searchHistory.forEach(query => {
+
+        const item = document.createElement("div");
+
+        item.className = "history-item";
+        item.textContent = query;
+
+        item.addEventListener("click", function () {
+
+            const search = document.getElementById("search");
+
+            search.value = query;
+
+            search.dispatchEvent(new Event("input"));
+
+            closeSidebar();
+        });
+
+        list.appendChild(item);
+
+    });
+}
+
+
+/* CLEAR HISTORY */
+
+const clearHistory = document.getElementById("clearHistory");
+
+if (clearHistory) {
+
+    clearHistory.addEventListener("click", function () {
+
+        if (confirm("Clear all search history?")) {
+
+            searchHistory = [];
+
+            saveSearchHistory();
+
+            renderHistory();
+        }
+
+    });
+}
+
+
+/* DARK MODE SETTING */
+
+const darkModeToggle =
+    document.getElementById("darkModeToggle");
+
+if (darkModeToggle) {
+
+    darkModeToggle.checked =
+        localStorage.getItem("ZBC_DARK_MODE") === "true";
+
+    function applyDarkMode(enabled) {
+
+        document.body.style.background =
+            enabled ? "#17212e" : "#f0f3f8";
+
+        document.body.style.color =
+            enabled ? "#ffffff" : "#172b46";
+
+        document.querySelectorAll(
+            ".result, .stat, .side-nav, .collection-item"
+        ).forEach(element => {
+
+            element.style.background =
+                enabled ? "#263648" : "";
+
+            element.style.color =
+                enabled ? "#ffffff" : "";
+
+        });
+
+        localStorage.setItem(
+            "ZBC_DARK_MODE",
+            enabled
+        );
+    }
+
+    applyDarkMode(darkModeToggle.checked);
+
+    darkModeToggle.addEventListener("change", function () {
+
+        applyDarkMode(this.checked);
+
+    });
+}
+
+
+/* TEXT APPEARANCE SETTINGS */
+
+const fontSizeControl =
+    document.getElementById("fontSizeControl");
+
+const fontStyleControl =
+    document.getElementById("fontStyleControl");
+
+
+/* FONT SIZE */
+
+if (fontSizeControl) {
+
+    fontSizeControl.value =
+        localStorage.getItem("ZBC_FONT_SIZE") || "16px";
+
+    document.querySelector(".container").style.fontSize =
+        fontSizeControl.value;
+
+    fontSizeControl.addEventListener("change", function () {
+
+        document.querySelector(".container").style.fontSize =
+            this.value;
+
+        localStorage.setItem(
+            "ZBC_FONT_SIZE",
+            this.value
+        );
+
+    });
+}
+
+
+/* FONT STYLE */
+
+if (fontStyleControl) {
+
+    fontStyleControl.value =
+        localStorage.getItem("ZBC_FONT_STYLE") || "Arial";
+
+    document.querySelector(".container").style.fontFamily =
+        fontStyleControl.value;
+
+    fontStyleControl.addEventListener("change", function () {
+
+        document.querySelector(".container").style.fontFamily =
+            this.value;
+
+        localStorage.setItem(
+            "ZBC_FONT_STYLE",
+            this.value
+        );
+
+    });
+}
+
+
+/* HTML ESCAPE */
+
+function escapeHTML(text) {
+
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}

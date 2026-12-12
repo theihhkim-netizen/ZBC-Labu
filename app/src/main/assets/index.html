@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,14 +10,229 @@
 
 <body>
 
+<!-- MENU BUTTON -->
+<button type="button" class="menu-btn" id="openNav">
+    ☰
+</button>
+
 <header>
     <h1>ZBC LABU</h1>
     <p>Search 550 No</p>
 </header>
 
+<!-- SIDEBAR OVERLAY -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- LEFT SIDEBAR -->
+<nav class="side-nav" id="sideNav">
+
+    <div class="nav-header">
+        <h3>ZBC LABU MENU</h3>
+        <button type="button" id="closeNav">×</button>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="sidebarMenu">
+
+        <button class="nav-item" data-section="Search">
+            🔍 Search
+        </button>
+
+        <button class="nav-item" data-section="History">
+            🕘 History
+        </button>
+
+        <button class="nav-item" data-section="Book Remark">
+            📖 Book Remark
+        </button>
+
+        <button class="nav-item" data-section="Noted">
+            📝 Noted
+        </button>
+
+        <button class="nav-item" data-section="Highlighted">
+            🖍️ Highlighted
+        </button>
+
+        <button class="nav-item" data-section="Setting">
+            ⚙️ Setting
+        </button>
+
+        <button class="nav-item" data-section="Text Appearance">
+            🔤 Text Appearance
+        </button>
+
+        <button class="nav-item" data-section="About">
+            ℹ️ About
+        </button>
+
+    </div>
+
+
+    <!-- SECTION CONTENT -->
+    <div id="sectionContent" hidden>
+
+        <button type="button" id="backToMenu">
+            ← Back to Menu
+        </button>
+
+        <h3 id="sectionTitle"></h3>
+
+
+        <!-- SEARCH SECTION -->
+        <div id="searchPanel" class="section-panel" hidden>
+
+            <p>Search Tedim words and page numbers.</p>
+
+            <button type="button" id="openMainSearch">
+                Go to Search
+            </button>
+
+        </div>
+
+
+        <!-- HISTORY SECTION -->
+        <div id="historyPanel" class="section-panel" hidden>
+
+            <h4>Search History</h4>
+
+            <p>Your previous searches will appear here.</p>
+
+            <div id="historyList"></div>
+
+            <button type="button" id="clearHistory">
+                Clear History
+            </button>
+
+        </div>
+
+
+        <!-- BOOK REMARK SECTION -->
+        <div id="bookRemarkPanel" class="section-panel" hidden>
+
+            <h4>My Book Remark Files</h4>
+
+            <button type="button" id="createCollection">
+                + Create New File
+            </button>
+
+           <div id="bookRemarkCollectionsList"></div>
+
+        </div>
+
+
+        <!-- NOTED SECTION -->
+        <div id="notedPanel" class="section-panel" hidden>
+
+            <h4>My Noted Files</h4>
+
+            <button type="button" id="createNotedFile">
+                + Create New File
+            </button>
+
+            <div id="notedCollectionsList"></div>
+
+        </div>
+
+
+        <!-- HIGHLIGHTED SECTION -->
+        <div id="highlightedPanel" class="section-panel" hidden>
+
+            <h4>My Highlighted Files</h4>
+
+            <button type="button" id="createHighlightedFile">
+                + Create New File
+            </button>
+
+            <div id="highlightedCollectionsList"></div>
+
+        </div>
+
+
+        <!-- SETTING SECTION -->
+        <div id="settingPanel" class="section-panel" hidden>
+
+            <h4>App Settings</h4>
+
+            <div class="setting-item">
+                <label for="darkModeToggle">
+                    Dark Mode
+                </label>
+
+                <input
+                    type="checkbox"
+                    id="darkModeToggle"
+                >
+            </div>
+
+        </div>
+
+
+        <!-- TEXT APPEARANCE SECTION -->
+        <div id="textAppearancePanel" class="section-panel" hidden>
+
+            <h4>Text Appearance</h4>
+
+            <label for="fontSizeControl">
+                Text Size
+            </label>
+
+            <select id="fontSizeControl">
+                <option value="14px">Small</option>
+                <option value="16px" selected>Normal</option>
+                <option value="18px">Large</option>
+                <option value="22px">Extra Large</option>
+                <option value="26px">Very Large</option>
+            </select>
+
+            <label for="fontStyleControl">
+                Font Style
+            </label>
+
+            <select id="fontStyleControl">
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="Verdana, sans-serif">Verdana</option>
+                <option value="Times New Roman, serif">
+                    Times New Roman
+                </option>
+            </select>
+
+        </div>
+
+
+        <!-- ABOUT SECTION -->
+        <div id="aboutPanel" class="section-panel" hidden>
+
+            <h4>Tedim Chin Search App</h4>
+
+            <p><strong>App Name:</strong> ZBC LABU</p>
+
+            <p><strong>Language:</strong> Tedim Chin</p>
+
+            <p><strong>Collection:</strong> 550 Pages</p>
+
+            <p>
+                Search and organize Tedim words and page images.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-footer">
+        Tedim Chin Search App
+    </div>
+
+</nav>
+
+
+<!-- MAIN APP -->
 <div class="container">
 
     <div class="search-box">
+
         <input
             type="text"
             id="search"
@@ -24,10 +240,14 @@
             placeholder="Search word or No..."
         >
 
-        <button type="button" id="clearSearch">×</button>
+        <button type="button" id="clearSearch">
+            ×
+        </button>
+
     </div>
 
     <div class="stats">
+
         <div class="stat">
             <strong>550</strong>
             Total No.
@@ -37,6 +257,7 @@
             <strong id="found">550</strong>
             Results
         </div>
+
     </div>
 
     <h3>Search Results</h3>
@@ -45,12 +266,17 @@
 
 </div>
 
+
 <footer>
     ZBC LABU
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script src="./script.js"></script>
 
+
+<!-- OCR LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<!-- MAIN JAVASCRIPT -->
+<script src="./script.js"></script>
 
 </body>
 </html>
