@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -39,12 +38,8 @@ header p {
     font-size: 17px;
     background: white;
     color: #172b46;
-
-    /* Keep search bar at the top */
-    position: sticky;
-    top: 0;
-    z-index: 1000;
 }
+
 .stats {
     display: flex;
     gap: 12px;
