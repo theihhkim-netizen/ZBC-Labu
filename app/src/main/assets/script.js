@@ -172,6 +172,8 @@ function saveStarredPages() {
     );
 }
 
+
+
 function choosePageStar(pageNumber) {
 
     const choices =
@@ -221,7 +223,12 @@ function choosePageStar(pageNumber) {
     if (typeof searchPages === "function") {
         searchPages();
     }
-}
+};
+
+
+
+
+
 
 
 /* AUTOMATIC HIGHLIGHTED COLOUR GROUPS */
@@ -356,263 +363,220 @@ function renderHighlightedGroups() {
 
 
 
-// SEARCH BY NUMBER OR WORD
-
-
 function searchPages() {
-    const q = document.getElementById("search")
-        .value.trim().toLowerCase();
 
-    const searchText = q.replace(/[^a-z0-9]/g, "");
+const q = document.getElementById("search")  
+    .value.trim().toLowerCase();  
 
+const searchText = q.replace(/[^a-z0-9]/g, "");  
 
-    function highlightWord(word) {
-        const chars = [...word];
-        const matched = new Set();
+function highlightWord(word) {  
 
-        const normalize = text =>
-            text.toLowerCase()
-                .replace(/[^a-z0-9]/g, "");
+    const chars = [...word];  
+    const matched = new Set();  
 
-        const target = normalize(searchText);
+    const normalize = text =>  
+        text.toLowerCase().replace(/[^a-z0-9]/g, "");  
 
-        if (!target) return escapeHTML(word);
+    const target = normalize(searchText);  
 
-        // BUILD NORMALIZED TEXT AND CHARACTER POSITIONS
-        let source = "";
-        let positions = [];
+    if (!target) return escapeHTML(word);  
 
-        chars.forEach((char, index) => {
-            const clean = normalize(char);
+    let source = "";  
+    let positions = [];  
 
-            for (const letter of clean) {
-                source += letter;
-                positions.push(index);
-            }
-        });
+    chars.forEach((char, index) => {  
+        const clean = normalize(char);  
 
-        // 1. HIGHLIGHT ALL COMPLETE MATCHES
-        let pos = 0;
+        for (const letter of clean) {  
+            source += letter;  
+            positions.push(index);  
+        }  
+    });  
 
-        while ((pos = source.indexOf(target, pos)) !== -1) {
-            for (let i = pos; i < pos + target.length; i++) {
-                matched.add(positions[i]);
-            }
+    let pos = 0;  
 
-            pos++;
-        }
+    while ((pos = source.indexOf(target, pos)) !== -1) {  
+        for (let i = pos; i < pos + target.length; i++) {  
+            matched.add(positions[i]);  
+        }  
+        pos++;  
+    }  
 
-        // 2. PARTIAL SPELLING MATCH
-        if (matched.size === 0) {
-            let searchIndex = 0;
-            let partial = [];
+    if (matched.size === 0) {  
 
-            for (let i = 0; i < source.length; i++) {
-                if (
-                    searchIndex < target.length &&
-                    source[i] === target[searchIndex]
-                ) {
-                    partial.push(positions[i]);
-                    searchIndex++;
-                }
-            }
+        let searchIndex = 0;  
+        let partial = [];  
 
-            if (searchIndex === target.length) {
-                partial.forEach(index => matched.add(index));
-            }
-        }
+        for (let i = 0; i < source.length; i++) {  
+            if (  
+                searchIndex < target.length &&  
+                source[i] === target[searchIndex]  
+            ) {  
+                partial.push(positions[i]);  
+                searchIndex++;  
+            }  
+        }  
 
-        // 3. DISPLAY HIGHLIGHT
-        return chars.map((char, index) =>
-            matched.has(index)
-                ? `<mark>${escapeHTML(char)}</mark>`
-                : escapeHTML(char)
-        ).join("");
-    }
+        if (searchIndex === target.length) {  
+            partial.forEach(index => matched.add(index));  
+        }  
+    }  
 
+    return chars.map((char, index) =>  
+        matched.has(index)  
+            ? `<mark>${escapeHTML(char)}</mark>`  
+            : escapeHTML(char)  
+    ).join("");  
+}  
 
-    function escapeHTML(text) {
-        return text
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-    }
+const matches = pages.map(page => {  
 
+    const number = String(page.number).toLowerCase();  
 
-    const matches = pages.map(page => {
+    const words = page.words.join(" ")  
+        .toLowerCase()  
+        .replace(/[^a-z0-9]/g, "");  
 
-        const number = String(page.number).toLowerCase();
+    const ocrText = (page.ocr || "")  
+        .toLowerCase()  
+        .replace(/[^a-z0-9]/g, "");  
 
-        const words = page.words.join(" ")
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, "");
+    let score = 0;  
 
-        // OCR IMAGE TEXT SEARCH
-        const ocrText = (page.ocr || "")
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, "");
+    if (number.includes(q)) score += 100;  
 
-        let score = 0;
+    if (words === searchText) score += 1000;  
+    else if (words.includes(searchText)) score += 500;  
 
-        if (number.includes(q)) score += 100;
+    if (searchText && ocrText.includes(searchText)) {  
+        score += 400;  
+    }  
 
-        if (words === searchText) score += 1000;
-        else if (words.includes(searchText)) score += 500;
+    let index = 0;  
 
-        // OCR MATCH FROM PAGE IMAGE
-        if (searchText && ocrText.includes(searchText)) {
-            score += 400;
-        }
+    for (const letter of words) {  
+        if (  
+            index < searchText.length &&  
+            letter === searchText[index]  
+        ) {  
+            index++;  
+        }  
+    }  
 
-        let index = 0;
+    score += index * 10;  
 
-        for (const letter of words) {
-            if (
-                index < searchText.length &&
-                letter === searchText[index]
-            ) {
-                index++;
-            }
-        }
+    return { page, score };  
 
-        score += index * 10;
+})  
+.filter(item => item.score > 0)  
+.sort((a, b) => b.score - a.score)  
+.map(item => item.page);  
 
-        return { page, score };
-    })
-    .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .map(item => item.page);
+document.getElementById("found").textContent =  
+    matches.length;  
 
+const resultsBox = document.getElementById("results");  
 
-    document.getElementById("found").textContent =
-        matches.length;
+resultsBox.innerHTML =  
+    matches.slice(0, 50).map(page => {  
 
+        const savedColour =  
+            starredPages[String(page.number)];  
 
-    // DISPLAY SEARCH RESULTS WITH COLOURED STARS
+        const starColour =  
+            savedColour && starColours[savedColour]  
+                ? starColours[savedColour]  
+                : "#999999";  
 
+        const starSymbol = savedColour ? "★" : "☆";  
+
+        return `  
+            <div class="result">  
+
+                <h3>  
+                    ZBC. ${page.number}  
+
+                    <button  
+                        type="button"  
+                        class="star-page"  
+                        data-page="${page.number}"  
+                        style="  
+                            color: ${starColour};  
+                            background: none;  
+                            border: none;  
+                            font-size: 25px;  
+                            cursor: pointer;  
+                            padding: 5px;  
+                            touch-action: manipulation;  
+                        ">  
+                        ${starSymbol}  
+                    </button>  
+
+                </h3>  
+
+                <p>  
+                    ${page.words.map(word =>  
+                        `<div class="word-line">${highlightWord(word)}</div>`  
+                    ).join("")}  
+                </p>  
+
+                ${page.image ? `  
+                    <button  
+                        type="button"  
+                        class="view-image"  
+                        data-image="${encodeURIComponent(page.image)}">  
+                        View Image  
+                    </button>  
+                ` : ""}  
+
+            </div>  
+        `;  
+
+    }).join("") || "No results found";  
     
-    // DISPLAY SEARCH RESULTS WITH COLOURED STARS
+    
+   
+resultsBox.querySelectorAll(".view-image").forEach(button => {
 
-    document.getElementById("results").innerHTML =
-        matches.slice(0, 50).map(page => {
+    button.addEventListener("click", function() {
 
-            const savedColour =
-                starredPages[String(page.number)];
+        const imagePath = decodeURIComponent(
+            this.getAttribute("data-image")
+        );
 
-            const starColour =
-                savedColour && starColours[savedColour]
-                    ? starColours[savedColour]
-                    : "#999999";
-
-            const starSymbol =
-                savedColour ? "★" : "☆";
-
-            return `
-                <div class="result">
-
-                    <h3>
-                        ZBC. ${page.number}
-
-                        <button
-                            type="button"
-                            class="star-page"
-                            data-page="${page.number}"
-                            style="
-                                position: relative;
-                                z-index: 10;
-                                pointer-events: auto;
-                                color: ${starColour};
-                                background: none;
-                                border: none;
-                                font-size: 25px;
-                                cursor: pointer;
-                            ">
-                            ${starSymbol}
-                        </button>
-
-                    </h3>
-
-                    <p>
-                        ${page.words.map(word =>
-                            `<div class="word-line">${highlightWord(word)}</div>`
-                        ).join("")}
-                    </p>
-
-                    ${page.image ? `
-                        <button
-                            type="button"
-                            class="view-image"
-                            data-image="${encodeURIComponent(page.image)}">
-                            View Image
-                        </button>
-                    ` : ""}
-
-                </div>
-            `;
-        }).join("") || "No results found";
-
-
-    // VIEW IMAGE BUTTON
-
-    document.querySelectorAll(".view-image").forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            zoomImage(
-                decodeURIComponent(button.dataset.image),
-                q
-            );
-
-        });
+        zoomImage(imagePath, q);
 
     });
 
+});
 
-    // // COLOURED STAR CLICK HANDLER
+      
+   resultsBox.querySelectorAll(".star-page").forEach(button => {  
 
-const resultsBox = document.getElementById("results");
+button.onclick = function() {  
 
-resultsBox.onclick = function(event) {
+    alert("STAR IS CLICKED");  
 
-    const starButton = event.target.closest(".star-page");
+    choosePageStar(this.getAttribute("data-page"));  
 
-    if (!starButton) return;
-
-    event.preventDefault();
-
-    choosePageStar(starButton.dataset.page);
 };
 
+});
 
 
-    // VIEW IMAGE BUTTON
-
-    document.querySelectorAll(".view-image").forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            zoomImage(
-                decodeURIComponent(button.dataset.image),
-                q
-            );
-
-        });
-
-    });
 
 
-    // COLOURED STAR BUTTON
+
+
 
     
     
-    
-   document.querySelectorAll(".star-page").forEach(button => {
+resultsBox.querySelectorAll(".star-page").forEach(button => {
 
-    button.addEventListener("click", function (event) {
+    button.addEventListener("click", function() {
 
-        event.preventDefault();
-
-        alert("Star button clicked!");
+        alert("STAR WORKS");
 
         choosePageStar(this.dataset.page);
 
@@ -621,6 +585,12 @@ resultsBox.onclick = function(event) {
 });
 
 }
+
+
+
+
+
+
 
 
 
