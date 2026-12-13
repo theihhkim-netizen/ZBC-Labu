@@ -472,12 +472,14 @@ row.style.backgroundColor = hex + "18";
 
             // ADD TO NOTED
             const addButton = document.createElement("button");
-
             addButton.type = "button";
             addButton.textContent = "Add to Noted";
 
-            addButton.addEventListener("click", function () {
+            addButton.style.background = "white";
+            addButton.style.color = hex;
+            addButton.style.border = "1px solid " + hex;
 
+            addButton.addEventListener("click", function () {
                 const notedFiles = collections.filter(file =>
                     file.section === "Noted"
                 );
@@ -528,21 +530,108 @@ row.style.backgroundColor = hex + "18";
             });
 
             row.appendChild(addButton);
+            
+            
+            
+            
+            
+            
+            // IMAGE BUTTONS ROW
+const imageButtonsRow = document.createElement("div");
+
+imageButtonsRow.style.display = "flex";
+imageButtonsRow.style.alignItems = "center";
+imageButtonsRow.style.gap = "10px";
+imageButtonsRow.style.width = "100%";
+imageButtonsRow.style.flexWrap = "nowrap";
+
+
+
+
 
             // VIEW IMAGE
             if (page && page.image) {
-
                 const viewButton = document.createElement("button");
-
                 viewButton.type = "button";
                 viewButton.textContent = "View Image";
+
+                viewButton.style.background = hex;
+                viewButton.style.color = "white";
+                viewButton.style.border = "1px solid " + hex;
 
                 viewButton.addEventListener("click", function () {
                     zoomImage(page.image, "");
                 });
 
-                row.appendChild(viewButton);
+                imageButtonsRow.appendChild(viewButton);
             }
+
+
+            // ADD TO BOOK REMARK
+            const bookRemarkButton = document.createElement("button");
+            bookRemarkButton.type = "button";
+            bookRemarkButton.textContent = "Add to Book Remark";
+
+            bookRemarkButton.style.background = "white";
+            bookRemarkButton.style.color = hex;
+            bookRemarkButton.style.border = "1px solid " + hex;
+
+            bookRemarkButton.addEventListener("click", function () {
+                const bookRemarkFiles = collections.filter(file =>
+                    file.section === "Book Remark"
+                );
+
+                if (bookRemarkFiles.length === 0) {
+                    alert("Please create a Book Remark file first.");
+                    return;
+                }
+
+                const fileChoices = bookRemarkFiles.map(
+                    (file, index) =>
+                        (index + 1) + ". " + file.name
+                ).join("\n");
+
+                const answer = prompt(
+                    "Choose a Book Remark file:\n\n" +
+                    fileChoices +
+                    "\n\nEnter file number:"
+                );
+
+                if (answer === null) return;
+
+                const selectedIndex = Number(answer) - 1;
+
+                if (
+                    !Number.isInteger(Number(answer)) ||
+                    selectedIndex < 0 ||
+                    selectedIndex >= bookRemarkFiles.length
+                ) {
+                    alert("Invalid file number.");
+                    return;
+                }
+
+                const selectedFile = bookRemarkFiles[selectedIndex];
+
+                if (!Array.isArray(selectedFile.pages)) {
+                    selectedFile.pages = [];
+                }
+
+                if (!selectedFile.pages.some(saved =>
+                    String(saved) === String(number)
+                )) {
+                    selectedFile.pages.push(String(number));
+                    saveCollections();
+                }
+
+                alert("Page added to " + selectedFile.name);
+            });
+            
+            
+            
+           row.appendChild(imageButtonsRow);
+            
+
+            imageButtonsRow.appendChild(bookRemarkButton);
 
             list.appendChild(row);
 

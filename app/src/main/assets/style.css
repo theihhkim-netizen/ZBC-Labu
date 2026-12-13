@@ -555,15 +555,24 @@ mark {
     cursor: pointer;
 }
 
-.highlighted-page-item button:first-of-type {
+/* ADD TO NOTED */
+.highlighted-page-item button:nth-of-type(1) {
+    background: var(--highlight-colour);
+    color: white;
+    border: 1px solid var(--highlight-colour);
+}
+
+/* VIEW IMAGE */
+.highlighted-page-item button:nth-of-type(2) {
     background: white;
     color: var(--highlight-colour);
     border: 1px solid var(--highlight-colour);
 }
 
-.highlighted-page-item button:last-of-type {
-    background: var(--highlight-colour);
-    color: white;
+/* ADD TO BOOK REMARK */
+.highlighted-page-item button:nth-of-type(3) {
+    background: white;
+    color: var(--highlight-colour);
     border: 1px solid var(--highlight-colour);
 }
 
@@ -642,4 +651,14 @@ mark {
     position: static;
     padding: 8px 12px;
     background: #f0f3f8;
+}
+/* LOCK BACKGROUND SCROLL WHEN SIDEBAR IS OPEN */
+body.nav-open {
+    overflow: hidden;
+    height: 100vh;
+}
+/* PREVENT BACKGROUND PAGE SCROLL */
+body:has(.side-nav.active) {
+    overflow: hidden;
+    height: 100vh;
 }
