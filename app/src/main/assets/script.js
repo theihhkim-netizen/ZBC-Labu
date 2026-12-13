@@ -1573,20 +1573,43 @@ function renderSectionFiles(section, listId) {
 
         const item = document.createElement("div");
 
-        item.className = "collection-item";
+        item.className = section === "Book Remark"
+            ? "collection-item book-remark-card"
+            : "collection-item";
 
         item.style.borderLeftColor =
             file.color || "#2878c8";
 
-        item.innerHTML = `
-            <div class="collection-item-title">
-                ${escapeHTML(file.name)}
-            </div>
+        if (section === "Book Remark") {
+            item.style.backgroundColor =
+                (file.color || "#2878c8") + "20";
+        }
 
-            <div class="collection-item-pages">
-                Pages: ${file.pages.length
-                    ? file.pages.join(", ")
-                    : "No pages yet"}
+        item.innerHTML = `
+            <div class="book-remark-card-main">
+
+                <div class="book-remark-folder-icon">
+                    📁
+                </div>
+
+                <div class="book-remark-card-info">
+
+                    <div class="collection-item-title">
+                        ${escapeHTML(file.name)}
+                    </div>
+
+                    <div class="collection-item-pages">
+                        ${file.pages.length} pages
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="book-remark-open"
+                        data-action="view">
+                    ❯
+                </button>
+
             </div>
 
             <div class="collection-actions">
@@ -1616,7 +1639,9 @@ function renderSectionFiles(section, listId) {
 
         item.querySelectorAll("button").forEach(button => {
 
-            button.addEventListener("click", function () {
+            button.addEventListener("click", function (event) {
+
+                event.stopPropagation();
 
                 handleFileAction(
                     file.id,

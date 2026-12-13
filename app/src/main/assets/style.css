@@ -726,3 +726,60 @@ body:has(.side-nav.active) {
     margin-bottom: 5px;
 }
 
+
+
+/* BOOK REMARK COMPACT FOLDER CARDS ONLY */
+
+.book-remark-card {
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 14px;
+    border-left: 6px solid #2878c8;
+    cursor: default;
+}
+
+.book-remark-card-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 70px;
+}
+
+.book-remark-folder-icon {
+    font-size: 42px;
+    flex-shrink: 0;
+}
+
+.book-remark-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.book-remark-card .collection-item-title {
+    font-size: 18px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.book-remark-card .collection-item-pages {
+    font-size: 14px;
+    margin-top: 3px;
+    color: #666;
+}
+
+.book-remark-open {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #dce9ff;
+    color: #1764ce;
+    font-size: 25px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.book-remark-card .collection-actions {
+    margin-top: 8px;
+}
+
