@@ -1696,7 +1696,11 @@ function renderSectionFiles(section, listId) {
                 </div>
             `;
             
-            
+           const moreOptions = item.querySelector(".book-remark-more");
+
+moreOptions.addEventListener("click", function(event) {
+    event.stopPropagation();
+});
         }
 
         item.querySelectorAll("button").forEach(button => {
