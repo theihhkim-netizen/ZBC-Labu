@@ -401,7 +401,7 @@ function choosePageStar(pageNumber) {
 
 /* AUTOMATIC HIGHLIGHTED COLOUR GROUPS */
 
-function renderHighlightedGroups() {
+function renderHighlightedGroups(selectedColour = null) {
 
     const list = document.getElementById(
         "highlightedCollectionsList"
@@ -411,122 +411,194 @@ function renderHighlightedGroups() {
 
     list.innerHTML = "";
 
-    Object.entries(starColours).forEach(([colour, hex]) => {
+    // =================================
+    // SHOW PAGES INSIDE SELECTED COLOUR
+    // =================================
 
-        const group = document.createElement("div");
+    if (selectedColour) {
 
-        group.className = "collection-item";
-        group.style.borderLeft = "5px solid " + hex;
+        const hex = starColours[selectedColour];
 
-        const heading = document.createElement("h4");
-        heading.textContent = "★ " + colour;
+        // BACK BUTTON
+        const backButton = document.createElement("button");
+
+        backButton.type = "button";
+        backButton.textContent = "← Back to Highlighted";
+
+        backButton.addEventListener("click", function () {
+            renderHighlightedGroups();
+        });
+
+        list.appendChild(backButton);
+
+        // COLOUR TITLE
+        const heading = document.createElement("h3");
+
+        heading.textContent = "★ " + selectedColour;
         heading.style.color = hex;
 
-        group.appendChild(heading);
+        list.appendChild(heading);
 
+        // GET PAGES OF THIS COLOUR
         const savedPages = Object.keys(starredPages)
-            .filter(number => starredPages[number] === colour);
+            .filter(number => starredPages[number] === selectedColour);
 
         if (savedPages.length === 0) {
 
             const empty = document.createElement("p");
             empty.textContent = "No pages yet.";
-            group.appendChild(empty);
 
-        } else {
+            list.appendChild(empty);
 
-            savedPages.forEach(number => {
-
-                const page = pages.find(item =>
-                    String(item.number) === String(number)
-                );
-
-                const row = document.createElement("div");
-                row.className = "history-item";
-
-                const title = document.createElement("strong");
-                title.textContent = "Page " + number;
-
-                row.appendChild(title);
-
-                const addButton = document.createElement("button");
-                addButton.type = "button";
-                addButton.textContent = "Add to Noted";
-
-                addButton.addEventListener("click", function () {
-
-                    const notedFiles = collections.filter(file =>
-                        file.section === "Noted"
-                    );
-
-                    if (notedFiles.length === 0) {
-                        alert("Please create a Noted file first.");
-                        return;
-                    }
-
-                    const fileChoices = notedFiles.map(
-                        (file, index) =>
-                            (index + 1) + ". " + file.name
-                    ).join("\n");
-
-                    const answer = prompt(
-                        "Choose a Noted file:\n\n" +
-                        fileChoices +
-                        "\n\nEnter file number:"
-                    );
-
-                    if (answer === null) return;
-
-                    const selectedIndex = Number(answer) - 1;
-
-                    if (
-                        !Number.isInteger(Number(answer)) ||
-                        selectedIndex < 0 ||
-                        selectedIndex >= notedFiles.length
-                    ) {
-                        alert("Invalid file number.");
-                        return;
-                    }
-
-                    const selectedFile = notedFiles[selectedIndex];
-
-                    if (!Array.isArray(selectedFile.pages)) {
-                        selectedFile.pages = [];
-                    }
-
-                    if (!selectedFile.pages.some(saved =>
-                        String(saved) === String(number)
-                    )) {
-                        selectedFile.pages.push(String(number));
-                        saveCollections();
-                    }
-
-                    alert("Page added to " + selectedFile.name);
-                });
-
-                row.appendChild(addButton);
-
-                if (page && page.image) {
-
-                    const viewButton = document.createElement("button");
-                    viewButton.type = "button";
-                    viewButton.textContent = "View Image";
-
-                    viewButton.addEventListener("click", function () {
-                        zoomImage(page.image, "");
-                    });
-
-                    row.appendChild(viewButton);
-                }
-
-                group.appendChild(row);
-            });
+            return;
         }
 
+        // DISPLAY SELECTED COLOUR PAGES
+        savedPages.forEach(number => {
+
+            const page = pages.find(item =>
+                String(item.number) === String(number)
+            );
+
+            const row = document.createElement("div");
+row.className = "history-item highlighted-page-item";
+row.style.setProperty("--highlight-colour", hex);
+row.style.backgroundColor = hex + "18";
+
+            const title = document.createElement("strong");
+            title.textContent = "No. " + number;
+
+            row.appendChild(title);
+
+            // ADD TO NOTED
+            const addButton = document.createElement("button");
+
+            addButton.type = "button";
+            addButton.textContent = "Add to Noted";
+
+            addButton.addEventListener("click", function () {
+
+                const notedFiles = collections.filter(file =>
+                    file.section === "Noted"
+                );
+
+                if (notedFiles.length === 0) {
+                    alert("Please create a Noted file first.");
+                    return;
+                }
+
+                const fileChoices = notedFiles.map(
+                    (file, index) =>
+                        (index + 1) + ". " + file.name
+                ).join("\n");
+
+                const answer = prompt(
+                    "Choose a Noted file:\n\n" +
+                    fileChoices +
+                    "\n\nEnter file number:"
+                );
+
+                if (answer === null) return;
+
+                const selectedIndex = Number(answer) - 1;
+
+                if (
+                    !Number.isInteger(Number(answer)) ||
+                    selectedIndex < 0 ||
+                    selectedIndex >= notedFiles.length
+                ) {
+                    alert("Invalid file number.");
+                    return;
+                }
+
+                const selectedFile = notedFiles[selectedIndex];
+
+                if (!Array.isArray(selectedFile.pages)) {
+                    selectedFile.pages = [];
+                }
+
+                if (!selectedFile.pages.some(saved =>
+                    String(saved) === String(number)
+                )) {
+                    selectedFile.pages.push(String(number));
+                    saveCollections();
+                }
+
+                alert("Page added to " + selectedFile.name);
+            });
+
+            row.appendChild(addButton);
+
+            // VIEW IMAGE
+            if (page && page.image) {
+
+                const viewButton = document.createElement("button");
+
+                viewButton.type = "button";
+                viewButton.textContent = "View Image";
+
+                viewButton.addEventListener("click", function () {
+                    zoomImage(page.image, "");
+                });
+
+                row.appendChild(viewButton);
+            }
+
+            list.appendChild(row);
+
+        });
+
+        return;
+    }
+
+
+    // =================================
+    // SHOW SEVEN COLOUR GROUPS
+    // =================================
+
+    Object.entries(starColours).forEach(([colour, hex]) => {
+
+        const savedPages = Object.keys(starredPages)
+            .filter(number => starredPages[number] === colour);
+
+        const group = document.createElement("div");
+
+        group.className = "collection-item";
+        group.style.borderLeft = "5px solid " + hex;
+        group.style.cursor = "pointer";
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.style.width = "100%";
+        button.style.textAlign = "left";
+        button.style.background = "transparent";
+        button.style.border = "none";
+        button.style.cursor = "pointer";
+        button.style.padding = "8px";
+
+        const heading = document.createElement("strong");
+
+        heading.textContent = "★ " + colour;
+        heading.style.color = hex;
+
+        const count = document.createElement("span");
+
+        count.textContent = savedPages.length + " pages";
+        count.style.float = "right";
+
+        button.appendChild(heading);
+        button.appendChild(count);
+
+        button.addEventListener("click", function () {
+            renderHighlightedGroups(colour);
+        });
+
+        group.appendChild(button);
         list.appendChild(group);
+
     });
 }
-
 
 
 

@@ -497,3 +497,45 @@ mark {
     }
 
 }
+
+
+
+/* HIGHLIGHTED INDIVIDUAL PAGE DESIGN */
+
+.highlighted-page-item {
+    border: 1px solid var(--highlight-colour);
+    border-left: 5px solid var(--highlight-colour);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.highlighted-page-item strong {
+    font-size: 16px;
+    color: var(--highlight-colour);
+    margin-right: auto;
+}
+
+.highlighted-page-item button {
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.highlighted-page-item button:first-of-type {
+    background: white;
+    color: var(--highlight-colour);
+    border: 1px solid var(--highlight-colour);
+}
+
+.highlighted-page-item button:last-of-type {
+    background: var(--highlight-colour);
+    color: white;
+    border: 1px solid var(--highlight-colour);
+}
