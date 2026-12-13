@@ -1,3 +1,8 @@
+
+// =====================================
+// TEDIM SEARCH APP
+// =====================================
+
 let pages = [];
 
 
@@ -42,7 +47,6 @@ async function loadPages() {
 }
 
 
-
 // OCR SCAN ALL IMAGES AND SAVE TEXT
 async function scanImages() {
 
@@ -84,7 +88,6 @@ async function scanImages() {
 
                 // READ TEXT FROM IMAGE
                 const result = await worker.recognize(image);
-console.log("SEARCH WORD:", searchWord);
 
                 page.ocr = result.data.text
                     .toLowerCase()
@@ -165,6 +168,8 @@ try {
     starredPages = {};
 }
 
+
+// SAVE STAR COLOURS
 function saveStarredPages() {
     localStorage.setItem(
         starStorageKey,
@@ -173,61 +178,224 @@ function saveStarredPages() {
 }
 
 
-
+// OPEN STAR COLOUR POPUP
 function choosePageStar(pageNumber) {
 
-    const choices =
-        "Choose star colour:\n\n" +
-        "1. Blue\n" +
-        "2. Green\n" +
-        "3. Red\n" +
-        "4. Yellow\n" +
-        "5. Purple\n" +
-        "6. Orange\n" +
-        "7. Pink\n\n" +
-        "0. Remove star";
+    // Remove an old popup if one exists
+    const oldPopup = document.getElementById("starColourPopup");
 
-    const choice = prompt(choices);
+    if (oldPopup) {
+        oldPopup.remove();
+    }
 
-    if (choice === null) return;
+    // Create popup overlay
+    const popup = document.createElement("div");
 
-    const colours = Object.keys(starColours);
+    popup.id = "starColourPopup";
 
-    if (choice.trim() === "0") {
-        delete starredPages[String(pageNumber)];
-    } else {
-        const index = Number(choice) - 1;
+    popup.style.position = "fixed";
+    popup.style.inset = "0";
+    popup.style.background = "rgba(0, 0, 0, 0.55)";
+    popup.style.zIndex = "999999";
+    popup.style.display = "flex";
+    popup.style.justifyContent = "center";
+    popup.style.alignItems = "center";
+    popup.style.padding = "20px";
 
-        if (
-            !Number.isInteger(Number(choice)) ||
-            index < 0 ||
-            index >= colours.length
-        ) {
-            alert("Please choose a number from 0 to 7.");
-            return;
+    // Create popup card
+    const card = document.createElement("div");
+
+    card.style.background = "#ffffff";
+    card.style.color = "#172b46";
+    card.style.width = "100%";
+    card.style.maxWidth = "340px";
+    card.style.padding = "22px";
+    card.style.borderRadius = "15px";
+    card.style.boxShadow = "0 5px 25px rgba(0,0,0,0.3)";
+    card.style.boxSizing = "border-box";
+    card.style.textAlign = "center";
+
+    // Popup title
+    const title = document.createElement("h3");
+
+    title.textContent = "Choose Star Colour";
+    title.style.margin = "0 0 8px";
+
+    card.appendChild(title);
+
+    // Popup description
+    const description = document.createElement("p");
+
+    description.textContent = "Select one colour for this page.";
+    description.style.margin = "0 0 18px";
+    description.style.fontSize = "14px";
+
+    card.appendChild(description);
+
+    // Colour options container
+    const options = document.createElement("div");
+
+    options.style.display = "grid";
+    options.style.gridTemplateColumns = "1fr 1fr";
+    options.style.gap = "10px";
+    options.style.marginBottom = "18px";
+
+    card.appendChild(options);
+
+    // Current saved colour
+    const currentColour = starredPages[String(pageNumber)];
+
+    // Create seven colour buttons
+    Object.entries(starColours).forEach(([colour, hex]) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.style.display = "flex";
+        button.style.alignItems = "center";
+        button.style.gap = "9px";
+        button.style.width = "100%";
+        button.style.padding = "10px";
+        button.style.border =
+            currentColour === colour
+                ? "2px solid " + hex
+                : "1px solid #dddddd";
+        button.style.borderRadius = "9px";
+        button.style.background = "#f0f3f8";
+        button.style.color = "#172b46";
+        button.style.fontSize = "15px";
+        button.style.cursor = "pointer";
+        button.style.boxSizing = "border-box";
+
+        // Star symbol
+        const star = document.createElement("span");
+
+        star.textContent = "★";
+        star.style.color = hex;
+        star.style.fontSize = "25px";
+
+        button.appendChild(star);
+
+        // Colour name
+        const name = document.createElement("span");
+
+        name.textContent = colour;
+
+        button.appendChild(name);
+
+        // Selected indicator
+        if (currentColour === colour) {
+
+            const check = document.createElement("span");
+
+            check.textContent = "✓";
+            check.style.marginLeft = "auto";
+            check.style.color = hex;
+            check.style.fontWeight = "bold";
+
+            button.appendChild(check);
         }
 
-        starredPages[String(pageNumber)] =
-            colours[index];
-    }
+        // Select colour
+        button.addEventListener("click", function () {
 
-    saveStarredPages();
+            starredPages[String(pageNumber)] = colour;
 
-    if (
-        typeof currentSection !== "undefined" &&
-        currentSection === "Highlighted"
-    ) {
-        renderHighlightedGroups();
-    }
+            saveStarredPages();
 
-    if (typeof searchPages === "function") {
+            popup.remove();
+
+            if (
+                typeof currentSection !== "undefined" &&
+                currentSection === "Highlighted"
+            ) {
+                renderHighlightedGroups();
+            }
+
+            searchPages();
+
+        });
+
+        options.appendChild(button);
+
+    });
+
+
+    // REMOVE STAR BUTTON
+    const removeButton = document.createElement("button");
+
+    removeButton.type = "button";
+    removeButton.textContent = "Remove Star";
+
+    removeButton.style.width = "100%";
+    removeButton.style.padding = "12px";
+    removeButton.style.marginBottom = "8px";
+    removeButton.style.border = "none";
+    removeButton.style.borderRadius = "8px";
+    removeButton.style.background = "#ffe8e8";
+    removeButton.style.color = "#c62828";
+    removeButton.style.fontSize = "15px";
+    removeButton.style.cursor = "pointer";
+
+    removeButton.addEventListener("click", function () {
+
+        delete starredPages[String(pageNumber)];
+
+        saveStarredPages();
+
+        popup.remove();
+
+        if (
+            typeof currentSection !== "undefined" &&
+            currentSection === "Highlighted"
+        ) {
+            renderHighlightedGroups();
+        }
+
         searchPages();
-    }
-};
+
+    });
+
+    card.appendChild(removeButton);
 
 
+    // CANCEL BUTTON
+    const cancelButton = document.createElement("button");
+
+    cancelButton.type = "button";
+    cancelButton.textContent = "Cancel";
+
+    cancelButton.style.width = "100%";
+    cancelButton.style.padding = "12px";
+    cancelButton.style.border = "none";
+    cancelButton.style.borderRadius = "8px";
+    cancelButton.style.background = "#e8eef5";
+    cancelButton.style.color = "#173b63";
+    cancelButton.style.fontSize = "15px";
+    cancelButton.style.cursor = "pointer";
+
+    cancelButton.addEventListener("click", function () {
+        popup.remove();
+    });
+
+    card.appendChild(cancelButton);
 
 
+    // Add card to popup
+    popup.appendChild(card);
+
+    // Close when tapping outside the card
+    popup.addEventListener("click", function(event) {
+
+        if (event.target === popup) {
+            popup.remove();
+        }
+
+    });
+
+    // Show popup
+    document.body.appendChild(popup);
+}
 
 
 
@@ -365,230 +533,210 @@ function renderHighlightedGroups() {
 
 function searchPages() {
 
-const q = document.getElementById("search")  
-    .value.trim().toLowerCase();  
+    const q = document.getElementById("search")
+        .value.trim().toLowerCase();
 
-const searchText = q.replace(/[^a-z0-9]/g, "");  
+    const searchText = q.replace(/[^a-z0-9]/g, "");
 
-function highlightWord(word) {  
+    function highlightWord(word) {
 
-    const chars = [...word];  
-    const matched = new Set();  
+        const chars = [...word];
+        const matched = new Set();
 
-    const normalize = text =>  
-        text.toLowerCase().replace(/[^a-z0-9]/g, "");  
+        const normalize = text =>
+            text.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-    const target = normalize(searchText);  
+        const target = normalize(searchText);
 
-    if (!target) return escapeHTML(word);  
+        if (!target) return escapeHTML(word);
 
-    let source = "";  
-    let positions = [];  
+        let source = "";
+        let positions = [];
 
-    chars.forEach((char, index) => {  
-        const clean = normalize(char);  
+        chars.forEach((char, index) => {
+            const clean = normalize(char);
 
-        for (const letter of clean) {  
-            source += letter;  
-            positions.push(index);  
-        }  
-    });  
+            for (const letter of clean) {
+                source += letter;
+                positions.push(index);
+            }
+        });
 
-    let pos = 0;  
+        let pos = 0;
 
-    while ((pos = source.indexOf(target, pos)) !== -1) {  
-        for (let i = pos; i < pos + target.length; i++) {  
-            matched.add(positions[i]);  
-        }  
-        pos++;  
-    }  
+        while ((pos = source.indexOf(target, pos)) !== -1) {
+            for (let i = pos; i < pos + target.length; i++) {
+                matched.add(positions[i]);
+            }
+            pos++;
+        }
 
-    if (matched.size === 0) {  
+        if (matched.size === 0) {
 
-        let searchIndex = 0;  
-        let partial = [];  
+            let searchIndex = 0;
+            let partial = [];
 
-        for (let i = 0; i < source.length; i++) {  
-            if (  
-                searchIndex < target.length &&  
-                source[i] === target[searchIndex]  
-            ) {  
-                partial.push(positions[i]);  
-                searchIndex++;  
-            }  
-        }  
+            for (let i = 0; i < source.length; i++) {
+                if (
+                    searchIndex < target.length &&
+                    source[i] === target[searchIndex]
+                ) {
+                    partial.push(positions[i]);
+                    searchIndex++;
+                }
+            }
 
-        if (searchIndex === target.length) {  
-            partial.forEach(index => matched.add(index));  
-        }  
-    }  
+            if (searchIndex === target.length) {
+                partial.forEach(index => matched.add(index));
+            }
+        }
 
-    return chars.map((char, index) =>  
-        matched.has(index)  
-            ? `<mark>${escapeHTML(char)}</mark>`  
-            : escapeHTML(char)  
-    ).join("");  
-}  
+        return chars.map((char, index) =>
+            matched.has(index)
+                ? `<mark>${escapeHTML(char)}</mark>`
+                : escapeHTML(char)
+        ).join("");
+    }
 
-const matches = pages.map(page => {  
+    const matches = pages.map(page => {
 
-    const number = String(page.number).toLowerCase();  
+        const number = String(page.number).toLowerCase();
 
-    const words = page.words.join(" ")  
-        .toLowerCase()  
-        .replace(/[^a-z0-9]/g, "");  
+        const words = page.words.join(" ")
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
 
-    const ocrText = (page.ocr || "")  
-        .toLowerCase()  
-        .replace(/[^a-z0-9]/g, "");  
+        const ocrText = (page.ocr || "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "");
 
-    let score = 0;  
+        let score = 0;
 
-    if (number.includes(q)) score += 100;  
+        if (number.includes(q)) score += 100;
 
-    if (words === searchText) score += 1000;  
-    else if (words.includes(searchText)) score += 500;  
+        if (words === searchText) score += 1000;
+        else if (words.includes(searchText)) score += 500;
 
-    if (searchText && ocrText.includes(searchText)) {  
-        score += 400;  
-    }  
+        if (searchText && ocrText.includes(searchText)) {
+            score += 400;
+        }
 
-    let index = 0;  
+        let index = 0;
 
-    for (const letter of words) {  
-        if (  
-            index < searchText.length &&  
-            letter === searchText[index]  
-        ) {  
-            index++;  
-        }  
-    }  
+        for (const letter of words) {
+            if (
+                index < searchText.length &&
+                letter === searchText[index]
+            ) {
+                index++;
+            }
+        }
 
-    score += index * 10;  
+        score += index * 10;
 
-    return { page, score };  
+        return { page, score };
 
-})  
-.filter(item => item.score > 0)  
-.sort((a, b) => b.score - a.score)  
-.map(item => item.page);  
+    })
+    .filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(item => item.page);
 
-document.getElementById("found").textContent =  
-    matches.length;  
+    document.getElementById("found").textContent =
+        matches.length;
 
-const resultsBox = document.getElementById("results");  
+    const resultsBox = document.getElementById("results");
 
-resultsBox.innerHTML =  
-    matches.slice(0, 50).map(page => {  
+    resultsBox.innerHTML =
+        matches.slice(0, 50).map(page => {
 
-        const savedColour =  
-            starredPages[String(page.number)];  
+            const savedColour =
+                starredPages[String(page.number)];
 
-        const starColour =  
-            savedColour && starColours[savedColour]  
-                ? starColours[savedColour]  
-                : "#999999";  
+            const starColour =
+                savedColour && starColours[savedColour]
+                    ? starColours[savedColour]
+                    : "#999999";
 
-        const starSymbol = savedColour ? "★" : "☆";  
+            const starSymbol = savedColour ? "★" : "☆";
 
-        return `  
-            <div class="result">  
+            return `
+                <div class="result">
 
-                <h3>  
-                    ZBC. ${page.number}  
+                    <h3>
+                        ZBC. ${page.number}
 
-                    <button  
-                        type="button"  
-                        class="star-page"  
-                        data-page="${page.number}"  
-                        style="  
-                            color: ${starColour};  
-                            background: none;  
-                            border: none;  
-                            font-size: 25px;  
-                            cursor: pointer;  
-                            padding: 5px;  
-                            touch-action: manipulation;  
-                        ">  
-                        ${starSymbol}  
-                    </button>  
+                        <button
+                            type="button"
+                            class="star-page"
+                            data-page="${page.number}"
+                            style="
+                                color: ${starColour};
+                                background: none;
+                                border: none;
+                                font-size: 25px;
+                                cursor: pointer;
+                                padding: 5px;
+                                touch-action: manipulation;
+                            ">
+                            ${starSymbol}
+                        </button>
 
-                </h3>  
+                    </h3>
 
-                <p>  
-                    ${page.words.map(word =>  
-                        `<div class="word-line">${highlightWord(word)}</div>`  
-                    ).join("")}  
-                </p>  
+                    <p>
+                        ${page.words.map(word =>
+                            `<div class="word-line">${highlightWord(word)}</div>`
+                        ).join("")}
+                    </p>
 
-                ${page.image ? `  
-                    <button  
-                        type="button"  
-                        class="view-image"  
-                        data-image="${encodeURIComponent(page.image)}">  
-                        View Image  
-                    </button>  
-                ` : ""}  
+                    ${page.image ? `
+                        <button
+                            type="button"
+                            class="view-image"
+                            data-image="${encodeURIComponent(page.image)}">
+                            View Image
+                        </button>
+                    ` : ""}
 
-            </div>  
-        `;  
+                </div>
+            `;
 
-    }).join("") || "No results found";  
-    
-    
-   
-resultsBox.querySelectorAll(".view-image").forEach(button => {
+        }).join("") || "No results found";
 
-    button.addEventListener("click", function() {
 
-        const imagePath = decodeURIComponent(
-            this.getAttribute("data-image")
-        );
+    // VIEW IMAGE BUTTON
+    resultsBox.querySelectorAll(".view-image").forEach(button => {
 
-        zoomImage(imagePath, q);
+        button.addEventListener("click", function() {
+
+            const imagePath = decodeURIComponent(
+                this.getAttribute("data-image")
+            );
+
+            zoomImage(imagePath, q);
+
+        });
 
     });
 
-});
 
-      
-   resultsBox.querySelectorAll(".star-page").forEach(button => {  
+    // STAR BUTTON - ONLY ONE CLICK LISTENER
+    resultsBox.querySelectorAll(".star-page").forEach(button => {
 
-button.onclick = function() {  
+        button.addEventListener("click", function(event) {
 
-    alert("STAR IS CLICKED");  
+            event.preventDefault();
+            event.stopPropagation();
 
-    choosePageStar(this.getAttribute("data-page"));  
+            choosePageStar(
+                this.getAttribute("data-page")
+            );
 
-};
-
-});
-
-
-
-
-
-
-
-    
-    
-resultsBox.querySelectorAll(".star-page").forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        alert("STAR WORKS");
-
-        choosePageStar(this.dataset.page);
+        });
 
     });
-
-});
 
 }
-
-
-
-
 
 
 
@@ -601,6 +749,7 @@ document.getElementById("clearSearch").addEventListener("click", function () {
     search.dispatchEvent(new Event("input"));
     search.focus();
 });
+
 
 async function zoomImage(src, searchWord = "") {
 
@@ -660,47 +809,47 @@ async function zoomImage(src, searchWord = "") {
                 "preserveAspectRatio",
                 "xMidYMid meet"
             );
-            
+
             const target = normalize(searchWord);
-           console.log("SEARCH:", target);
-console.log("OCR WORD COUNT:", words.length);
-console.log("IMAGE SIZE:", img.naturalWidth, img.naturalHeight);
-console.log("OVERLAY:", overlay);
 
-overlay.innerHTML = "";
+            console.log("SEARCH:", target);
+            console.log("OCR WORD COUNT:", words.length);
+            console.log("IMAGE SIZE:", img.naturalWidth, img.naturalHeight);
+            console.log("OVERLAY:", overlay);
 
-words.forEach(word => {
+            overlay.innerHTML = "";
 
-    const text = normalize(word.text);
+            words.forEach(word => {
 
-if (target && text.includes(target)) {
+                const text = normalize(word.text);
 
-    console.log("MATCH FOUND:", word.text, word.bbox);
+                if (target && text.includes(target)) {
 
-    const b = word.bbox;
+                    console.log("MATCH FOUND:", word.text, word.bbox);
 
-    const rect = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "rect"
-    );
+                    const b = word.bbox;
 
-        rect.setAttribute("x", b.x0);
-        rect.setAttribute("y", b.y0);
-        rect.setAttribute("width", b.x1 - b.x0);
-        rect.setAttribute("height", b.y1 - b.y0);
+                    const rect = document.createElementNS(
+                        "http://www.w3.org/2000/svg",
+                        "rect"
+                    );
 
-        rect.setAttribute("fill", "#ffff00");
-        rect.setAttribute("fill-opacity", "0.55");
-        rect.setAttribute("stroke", "orange");
-        rect.setAttribute("stroke-width", "3");
+                    rect.setAttribute("x", b.x0);
+                    rect.setAttribute("y", b.y0);
+                    rect.setAttribute("width", b.x1 - b.x0);
+                    rect.setAttribute("height", b.y1 - b.y0);
 
-        overlay.appendChild(rect);
-       console.log("RECT ADDED:", rect.outerHTML);
-console.log("TOTAL HIGHLIGHTS:", overlay.children.length);
-    }
-});
+                    rect.setAttribute("fill", "#ffff00");
+                    rect.setAttribute("fill-opacity", "0.55");
+                    rect.setAttribute("stroke", "orange");
+                    rect.setAttribute("stroke-width", "3");
 
-            
+                    overlay.appendChild(rect);
+
+                    console.log("RECT ADDED:", rect.outerHTML);
+                    console.log("TOTAL HIGHLIGHTS:", overlay.children.length);
+                }
+            });
 
             await worker.terminate();
 
@@ -970,8 +1119,8 @@ function showSection(section) {
     }
 
     if (section === "Highlighted") {
-    renderHighlightedGroups();
-}
+        renderHighlightedGroups();
+    }
 
     if (section === "History") {
         renderHistory();
