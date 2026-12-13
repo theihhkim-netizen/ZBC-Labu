@@ -1545,6 +1545,12 @@ if (createHighlightedFile) {
 
 /* DISPLAY FILES FOR ONE SECTION ONLY */
 
+
+
+
+
+
+
 function renderSectionFiles(section, listId) {
 
     const list = document.getElementById(listId);
@@ -1581,61 +1587,117 @@ function renderSectionFiles(section, listId) {
             file.color || "#2878c8";
 
         if (section === "Book Remark") {
+
             item.style.backgroundColor =
                 (file.color || "#2878c8") + "20";
+
+            item.innerHTML = `
+                <div class="book-remark-card-main">
+
+                    <div class="book-remark-folder-icon">
+                        📁
+                    </div>
+
+                    <div class="book-remark-card-info">
+
+                        <div class="collection-item-title">
+                            ${escapeHTML(file.name)}
+                        </div>
+
+                        <div class="collection-item-pages">
+                            ${file.pages.length} pages
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            class="book-remark-open"
+                            data-action="view">
+                        ❯
+                    </button>
+
+                </div>
+
+              <div class="collection-actions">
+
+    <div class="book-remark-management-row">
+
+        <button type="button" data-action="rename">
+            Rename
+        </button>
+
+        <button type="button" data-action="color">
+            Change Colour
+        </button>
+
+    </div>
+
+    <details class="book-remark-more">
+
+        <summary>⋯ More options</summary>
+
+        <button type="button" data-action="delete">
+            Delete Folder
+        </button>
+
+    </details>
+
+</div>
+            `;
+
+            // Tap the folder card to open its pages
+            item.addEventListener("click", function () {
+
+                handleFileAction(
+                    file.id,
+                    "view",
+                    section,
+                    listId
+                );
+
+            });
+
+        } else {
+
+            // Keep Noted and other sections unchanged
+            item.innerHTML = `
+                <div class="collection-item-title">
+                    ${escapeHTML(file.name)}
+                </div>
+
+                <div class="collection-item-pages">
+                    Pages: ${file.pages.length
+                        ? file.pages.join(", ")
+                        : "No pages yet"}
+                </div>
+
+                <div class="collection-actions">
+
+                    <button type="button" data-action="view">
+                        View Pages
+                    </button>
+
+                    <button type="button" data-action="add">
+                        Add Pages
+                    </button>
+
+                    <button type="button" data-action="rename">
+                        Rename
+                    </button>
+
+                    <button type="button" data-action="color">
+                        Change Colour
+                    </button>
+
+                    <button type="button" data-action="delete">
+                        Delete
+                    </button>
+
+                </div>
+            `;
+            
+            
         }
-
-        item.innerHTML = `
-            <div class="book-remark-card-main">
-
-                <div class="book-remark-folder-icon">
-                    📁
-                </div>
-
-                <div class="book-remark-card-info">
-
-                    <div class="collection-item-title">
-                        ${escapeHTML(file.name)}
-                    </div>
-
-                    <div class="collection-item-pages">
-                        ${file.pages.length} pages
-                    </div>
-
-                </div>
-
-                <button type="button"
-                        class="book-remark-open"
-                        data-action="view">
-                    ❯
-                </button>
-
-            </div>
-
-            <div class="collection-actions">
-
-                <button type="button" data-action="view">
-                    View Pages
-                </button>
-
-                <button type="button" data-action="add">
-                    Add Pages
-                </button>
-
-                <button type="button" data-action="rename">
-                    Rename
-                </button>
-
-                <button type="button" data-action="color">
-                    Change Colour
-                </button>
-
-                <button type="button" data-action="delete">
-                    Delete
-                </button>
-
-            </div>
-        `;
 
         item.querySelectorAll("button").forEach(button => {
 
@@ -1658,6 +1720,12 @@ function renderSectionFiles(section, listId) {
 
     });
 }
+
+
+
+
+
+
 
 
 /* FILE ACTIONS */
@@ -1802,20 +1870,27 @@ function handleFileAction(id, action, section, listId) {
     }
 
 
-    /* DELETE FILE */
+        /* DELETE FILE - CONFIRMATION */
 
     if (action === "delete") {
 
-        if (confirm("Delete file '" + file.name + "'?")) {
+        const confirmDelete = confirm(
+            "Delete this folder?\n\n" +
+            "Are you sure you want to delete '" +
+            file.name +
+            "'?\n\n" +
+            "This action cannot be undone."
+        );
 
-            collections = collections.filter(item =>
-                item.id !== id
-            );
+        if (!confirmDelete) return;
 
-            saveCollections();
+        collections = collections.filter(item =>
+            item.id !== id
+        );
 
-            renderSectionFiles(section, listId);
-        }
+        saveCollections();
+
+        renderSectionFiles(section, listId);
     }
 }
 
