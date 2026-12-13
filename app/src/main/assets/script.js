@@ -950,8 +950,9 @@ async function zoomImage(src, searchWord = "") {
         posY = Math.max(-maxY, Math.min(maxY, posY));
 
         const transform =
-            `translate(${posX}px, ${posY}px) scale(${scale})`;
-
+    `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
+    
+    
         img.style.transform = transform;
         overlay.style.transform = transform;
     }
