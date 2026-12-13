@@ -1551,6 +1551,14 @@ if (createHighlightedFile) {
 
 
 
+
+
+
+
+
+
+
+
 function renderSectionFiles(section, listId) {
 
     const list = document.getElementById(listId);
@@ -1571,6 +1579,64 @@ function renderSectionFiles(section, listId) {
         return;
     }
 
+    // EVENT DELEGATION
+    list.onclick = function(event) {
+
+        const target = event.target;
+
+        const button = target.closest
+            ? target.closest("button[data-action]")
+            : null;
+
+        const card = target.closest
+            ? target.closest(".collection-item")
+            : null;
+
+        if (!card) return;
+
+        const fileId = card.dataset.fileId;
+
+        const file = collections.find(item =>
+            String(item.id) === String(fileId)
+        );
+
+        if (!file) return;
+
+        // BUTTON ACTIONS
+        if (button) {
+
+            event.stopPropagation();
+
+            handleFileAction(
+                file.id,
+                button.dataset.action,
+                section,
+                listId
+            );
+
+            return;
+        }
+
+        // BOOK REMARK FOLDER OPENING
+        if (section === "Book Remark") {
+
+            if (target.closest(".book-remark-more")) {
+                return;
+            }
+
+            if (target.closest(".book-remark-card-main")) {
+
+                handleFileAction(
+                    file.id,
+                    "view",
+                    section,
+                    listId
+                );
+            }
+        }
+    };
+
+
     sectionFiles.forEach(file => {
 
         if (!Array.isArray(file.pages)) {
@@ -1579,12 +1645,15 @@ function renderSectionFiles(section, listId) {
 
         const item = document.createElement("div");
 
+        item.dataset.fileId = file.id;
+
         item.className = section === "Book Remark"
             ? "collection-item book-remark-card"
             : "collection-item";
 
         item.style.borderLeftColor =
             file.color || "#2878c8";
+
 
         if (section === "Book Remark") {
 
@@ -1618,48 +1687,36 @@ function renderSectionFiles(section, listId) {
 
                 </div>
 
-              <div class="collection-actions">
+                <div class="collection-actions">
 
-    <div class="book-remark-management-row">
+                    <div class="book-remark-management-row">
 
-        <button type="button" data-action="rename">
-            Rename
-        </button>
+                        <button type="button" data-action="rename">
+                            Rename
+                        </button>
 
-        <button type="button" data-action="color">
-            Change Colour
-        </button>
+                        <button type="button" data-action="color">
+                            Change Colour
+                        </button>
 
-    </div>
+                    </div>
 
-    <details class="book-remark-more">
+                    <details class="book-remark-more">
 
-        <summary>⋯ More options</summary>
+                        <summary>⋯ More options</summary>
 
-        <button type="button" data-action="delete">
-            Delete Folder
-        </button>
+                        <button type="button" data-action="delete">
+                            Delete Folder
+                        </button>
 
-    </details>
+                    </details>
 
-</div>
+                </div>
             `;
-
-            // Tap the folder card to open its pages
-            item.addEventListener("click", function () {
-
-                handleFileAction(
-                    file.id,
-                    "view",
-                    section,
-                    listId
-                );
-
-            });
 
         } else {
 
-            // Keep Noted and other sections unchanged
+            // KEEP OTHER SECTIONS UNCHANGED
             item.innerHTML = `
                 <div class="collection-item-title">
                     ${escapeHTML(file.name)}
@@ -1695,35 +1752,14 @@ function renderSectionFiles(section, listId) {
 
                 </div>
             `;
-            
-           const moreOptions = item.querySelector(".book-remark-more");
-
-moreOptions.addEventListener("click", function(event) {
-    event.stopPropagation();
-});
         }
-
-        item.querySelectorAll("button").forEach(button => {
-
-            button.addEventListener("click", function (event) {
-
-                event.stopPropagation();
-
-                handleFileAction(
-                    file.id,
-                    this.dataset.action,
-                    section,
-                    listId
-                );
-
-            });
-
-        });
 
         list.appendChild(item);
 
     });
 }
+
+
 
 
 
@@ -1944,6 +1980,9 @@ function renderHistory() {
     if (!list) return;
 
     list.innerHTML = "";
+    
+   alert("renderSectionFiles is running!");
+    
 
     if (searchHistory.length === 0) {
 
