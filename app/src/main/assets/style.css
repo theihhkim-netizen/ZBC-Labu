@@ -662,3 +662,67 @@ body:has(.side-nav.active) {
     overflow: hidden;
     height: 100vh;
 }
+
+
+/* BOOK REMARK COLOUR PICKER DESIGN */
+
+.colour-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 18px 0;
+}
+
+.colour-picker-button {
+    background: #173b63;
+    color: white;
+    padding: 15px 18px;
+    border-radius: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.colour-picker-control {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 64px;
+    border: 3px solid #d5dce5;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #2878c8;
+}
+
+.colour-picker-control input[type="color"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.colour-picker-hint {
+    color: #53627a;
+    font-size: 15px;
+    margin: 12px 5px 18px;
+}
+
+
+/* BOOK REMARK - REDUCE VERTICAL GAPS */
+
+.file-form input[type="text"] {
+    margin-bottom: 5px;
+}
+
+.colour-picker-row {
+    margin: 5px 0;
+}
+
+#folderPreview {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+

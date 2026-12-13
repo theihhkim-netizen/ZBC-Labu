@@ -1336,6 +1336,13 @@ if (openMainSearch) {
 }
 
 
+
+
+
+
+
+
+
 /* CREATE FILE - EACH SECTION HAS ITS OWN BUTTON */
 
 function createFileForSection(section, listId) {
@@ -1343,6 +1350,40 @@ function createFileForSection(section, listId) {
     const list = document.getElementById(listId);
 
     if (!list) return;
+
+    const isBookRemark = section === "Book Remark";
+
+    const colourInput = isBookRemark
+        ? `<div class="colour-picker-row">
+
+                <label for="newFileColor" class="colour-picker-button">
+                    🎨 Colour
+                </label>
+
+                <div class="colour-picker-control"
+                     id="colourPickerDisplay">
+
+                    <input
+                        type="color"
+                        id="newFileColor"
+                        value="#2878c8"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="colour-picker-divider"></div>`
+        : `<select id="newFileColor">
+                <option value="#2878c8">Blue</option>
+                <option value="#299b68">Green</option>
+                <option value="#df4545">Red</option>
+                <option value="#d69b32">Yellow</option>
+                <option value="#8756c5">Purple</option>
+                <option value="#e67e22">Orange</option>
+                <option value="#df65a6">Pink</option>
+            </select>`;
 
     list.innerHTML = `
         <div class="file-form">
@@ -1355,15 +1396,24 @@ function createFileForSection(section, listId) {
                 placeholder="Enter file name"
             >
 
-            <select id="newFileColor">
-                <option value="#2878c8">Blue</option>
-                <option value="#299b68">Green</option>
-                <option value="#df4545">Red</option>
-                <option value="#d69b32">Yellow</option>
-                <option value="#8756c5">Purple</option>
-                <option value="#e67e22">Orange</option>
-                <option value="#df65a6">Pink</option>
-            </select>
+            ${colourInput}
+
+            ${isBookRemark ? `
+                <div id="folderPreview"
+                     class="collection-item"
+                     style="border-left:5px solid #2878c8;
+                            background:#2878c818;">
+
+                    <div class="collection-item-title">
+                        <span id="previewFolderName">New Folder</span>
+                    </div>
+
+                    <div class="collection-item-pages">
+                        Pages: No pages yet
+                    </div>
+
+                </div>
+            ` : ""}
 
             <button type="button" id="saveNewFile">
                 Save File
@@ -1376,19 +1426,55 @@ function createFileForSection(section, listId) {
         </div>
     `;
 
+    const nameInput = document.getElementById("newFileName");
+    const colorInput = document.getElementById("newFileColor");
+
+    if (isBookRemark) {
+
+        const preview = document.getElementById("folderPreview");
+        const previewName = document.getElementById("previewFolderName");
+        const colourDisplay = document.getElementById("colourPickerDisplay");
+
+        function updatePreview() {
+
+            const color = colorInput.value;
+
+            // Update colour picker display
+            colourDisplay.style.backgroundColor = color;
+
+            // Update folder preview
+            preview.style.borderLeft = "5px solid " + color;
+            preview.style.backgroundColor = color + "18";
+
+            previewName.style.color = color;
+
+            previewName.textContent =
+                nameInput.value.trim() || "New Folder";
+        }
+
+        colorInput.addEventListener("input", updatePreview);
+        nameInput.addEventListener("input", updatePreview);
+
+        updatePreview();
+    }
+
     document.getElementById("saveNewFile")
         .addEventListener("click", function () {
 
-            const name = document
-                .getElementById("newFileName")
-                .value.trim();
-
-            const color = document
-                .getElementById("newFileColor")
-                .value;
+            const name = nameInput.value.trim();
+            const color = colorInput.value;
 
             if (!name) {
-                alert("Please enter a file name.");
+
+                alert(
+                    "Cannot save this folder!\n\n" +
+                    "You forgot to enter a file name.\n" +
+                    "Please write a file name first, then press Save File again."
+                );
+
+                nameInput.focus();
+                nameInput.style.border = "2px solid red";
+
                 return;
             }
 
@@ -1414,6 +1500,13 @@ function createFileForSection(section, listId) {
 
         });
 }
+
+
+
+
+
+
+
 
 
 /* CONNECT THE THREE CREATE FILE BUTTONS */
