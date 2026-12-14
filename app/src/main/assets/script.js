@@ -1863,17 +1863,19 @@ function renderSectionFiles(section, listId) {
 
 
 
+
 function handleFileAction(id, action, section, listId, pageNumber) {
 
     const file = collections.find(item => item.id === id);
-
     if (!file) return;
 
     if (!Array.isArray(file.pages)) {
         file.pages = [];
     }
 
-    // IN-APP POPUP
+    // =================================
+    // FOLDER ACTION POPUP
+    // =================================
 
     function showFolderDialog(title, message, inputType, initialValue, onConfirm) {
 
@@ -1918,7 +1920,6 @@ function handleFileAction(id, action, section, listId, pageNumber) {
         let input = null;
 
         if (inputType) {
-
             input = document.createElement("input");
             input.type = inputType;
             input.value = initialValue || "";
@@ -1950,13 +1951,9 @@ function handleFileAction(id, action, section, listId, pageNumber) {
         `;
 
         confirmButton.addEventListener("click", function() {
-
             const value = input ? input.value : true;
-
             onConfirm(value);
-
             popup.remove();
-
         });
 
         const cancelButton = document.createElement("button");
@@ -1984,238 +1981,331 @@ function handleFileAction(id, action, section, listId, pageNumber) {
     }
 
 
-    // VIEW BOOK REMARK FOLDER
+    // =================================
+    // VIEW BOOK REMARK FOLDER FULL SCREEN
+    // =================================
 
     if (action === "view") {
 
-        const list = document.getElementById(listId);
+        const oldScreen = document.getElementById("bookRemarkFullScreen");
+        if (oldScreen) oldScreen.remove();
 
-        if (!list) return;
+        const screen = document.createElement("div");
+        screen.id = "bookRemarkFullScreen";
 
-        list.innerHTML = "";
+        screen.style.cssText = `
+            position:fixed;
+            inset:0;
+            width:100%;
+            height:100%;
+            height:100dvh;
+            background:#f1f5f9;
+            color:#172b46;
+            z-index:999990;
+            overflow-y:auto;
+            box-sizing:border-box;
+        `;
 
-        // BACK BUTTON
+        // TOP HEADER
+
+        const header = document.createElement("div");
+
+        header.style.cssText = `
+            position:sticky;
+            top:0;
+            z-index:10;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:15px;
+            background:#24558b;
+            color:white;
+            box-shadow:0 2px 6px rgba(0,0,0,0.15);
+        `;
 
         const backButton = document.createElement("button");
-
         backButton.type = "button";
-        backButton.textContent = "‹ Back to Book Remark";
+        backButton.textContent = "←";
 
         backButton.style.cssText = `
-            padding:10px 15px;
-            margin-bottom:15px;
-            background:#e8eef8;
-            color:#24558b;
+            background:transparent;
+            color:white;
             border:none;
-            border-radius:9px;
-            font-size:14px;
-            font-weight:bold;
+            font-size:25px;
+            padding:3px 8px;
         `;
 
         backButton.addEventListener("click", function() {
+            screen.remove();
             renderSectionFiles(section, listId);
         });
 
-        list.appendChild(backButton);
+        const folderTitle = document.createElement("strong");
+        folderTitle.textContent = file.name;
 
-        // FOLDER TITLE
+        folderTitle.style.cssText = `
+            font-size:17px;
+            flex:1;
+            overflow-wrap:anywhere;
+        `;
 
-        const heading = document.createElement("h3");
-        heading.textContent = "📁 " + file.name;
+        const pageCount = document.createElement("span");
+        pageCount.textContent = file.pages.length + " Pages";
+        pageCount.style.fontSize = "12px";
 
-        list.appendChild(heading);
+        header.appendChild(backButton);
+        header.appendChild(folderTitle);
+        header.appendChild(pageCount);
 
-        const count = document.createElement("p");
-        count.textContent = file.pages.length + " saved pages";
-        count.style.color = "#777";
+        screen.appendChild(header);
 
-        list.appendChild(count);
+        // PAGE LIST
 
-        // EMPTY FOLDER
+        const content = document.createElement("div");
 
-        if (!file.pages.length) {
+        content.style.cssText = `
+            padding:14px;
+            box-sizing:border-box;
+            width:100%;
+        `;
+
+        if (file.pages.length === 0) {
 
             const empty = document.createElement("p");
             empty.textContent = "No pages saved in this folder yet.";
-
-            list.appendChild(empty);
-
-            return;
-        }
-
-        // DISPLAY SAVED PAGES
-
-        file.pages.forEach(number => {
-
-            const page = pages.find(item =>
-                String(item.number) === String(number)
-            );
-
-            const card = document.createElement("div");
-
-            card.style.cssText = `
-                padding:15px;
-                margin:12px 0;
-                border:1px solid #dce3ed;
-                border-radius:12px;
-                background:white;
-                color:#172b46;
+            empty.style.cssText = `
+                text-align:center;
+                margin-top:40px;
+                color:#777;
             `;
 
-            // PAGE NUMBER
+            content.appendChild(empty);
 
-            const pageTitle = document.createElement("h3");
+        } else {
 
-            pageTitle.textContent = "No. " + number;
+            file.pages.forEach(number => {
 
-            pageTitle.style.margin = "0 0 8px";
-
-            card.appendChild(pageTitle);
-
-            // PAGE WORDS
-
-            const words = document.createElement("p");
-
-            if (page) {
-                words.textContent = Array.isArray(page.words)
-                    ? page.words.join(" ")
-                    : (page.words || "");
-            } else {
-                words.textContent = "Page information not found.";
-            }
-
-            words.style.cssText = `
-                font-size:14px;
-                line-height:1.6;
-                margin:5px 0 12px;
-            `;
-
-            card.appendChild(words);
-
-            // VIEW IMAGE
-
-            if (page && page.image) {
-
-                const viewButton = document.createElement("button");
-
-                viewButton.type = "button";
-                viewButton.textContent = "View Image";
-
-                viewButton.style.cssText = `
-                    width:100%;
-                    padding:11px;
-                    background:#2878c8;
-                    color:white;
-                    border:none;
-                    border-radius:9px;
-                    font-weight:bold;
-                    margin-top:5px;
-                `;
-
-                viewButton.addEventListener("click", function() {
-                    zoomImage(page.image, "");
-                });
-
-                card.appendChild(viewButton);
-
-            } else {
-
-                const noImage = document.createElement("p");
-                noImage.textContent = "Image not available.";
-
-                noImage.style.color = "#999";
-
-                card.appendChild(noImage);
-            }
-
-            // MORE OPTIONS
-
-            const more = document.createElement("details");
-
-            more.style.cssText = `
-                margin-top:10px;
-                text-align:right;
-            `;
-
-            const summary = document.createElement("summary");
-
-            summary.textContent = "⋯ More options";
-
-            summary.style.cssText = `
-                display:inline-block;
-                padding:8px 12px;
-                background:#f0f3f8;
-                color:#173b63;
-                border-radius:8px;
-                font-size:13px;
-                font-weight:bold;
-                cursor:pointer;
-                list-style:none;
-            `;
-
-            more.appendChild(summary);
-
-            // REMOVE BUTTON
-
-            const removeButton = document.createElement("button");
-
-            removeButton.type = "button";
-            removeButton.textContent = "Remove Page";
-
-            removeButton.style.cssText = `
-                display:block;
-                width:100%;
-                padding:10px;
-                margin-top:8px;
-                background:#c43d3d;
-                color:white;
-                border:none;
-                border-radius:8px;
-                font-weight:bold;
-            `;
-
-            removeButton.addEventListener("click", function(event) {
-
-                event.preventDefault();
-
-                showFolderDialog(
-                    "Remove Page?",
-                    "Are you sure you want to remove No. " +
-                        number + " from this folder?",
-                    null,
-                    null,
-                    function() {
-
-                        file.pages = file.pages.filter(saved =>
-                            String(saved) !== String(number)
-                        );
-
-                        saveCollections();
-
-                        handleFileAction(
-                            file.id,
-                            "view",
-                            section,
-                            listId
-                        );
-                    }
+                const page = pages.find(item =>
+                    String(item.number) === String(number)
                 );
 
+                const card = document.createElement("div");
+
+                card.style.cssText = `
+                    width:100%;
+                    padding:15px;
+                    margin-bottom:14px;
+                    border:1px solid #dce3ed;
+                    border-radius:12px;
+                    background:white;
+                    color:#172b46;
+                    box-sizing:border-box;
+                    box-shadow:0 2px 5px rgba(0,0,0,0.04);
+                `;
+
+                // PAGE TITLE AND HIGHLIGHT COLOUR
+
+                const titleRow = document.createElement("div");
+
+                titleRow.style.cssText = `
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    gap:8px;
+                    flex-wrap:wrap;
+                    margin-bottom:10px;
+                `;
+
+                const pageTitle = document.createElement("strong");
+                pageTitle.textContent = "No. " + number;
+
+                titleRow.appendChild(pageTitle);
+
+                // READ CURRENT HIGHLIGHT COLOUR
+
+                const colourName = starredPages[String(number)];
+                const highlightHex = starColours[colourName];
+
+                const colourBadge = document.createElement("span");
+
+                if (colourName && highlightHex) {
+
+                    colourBadge.textContent = "★ " + colourName;
+
+                    colourBadge.style.cssText = `
+                        padding:5px 10px;
+                        border-radius:20px;
+                        background:${highlightHex}22;
+                        color:${highlightHex};
+                        border:1px solid ${highlightHex};
+                        font-size:12px;
+                        font-weight:bold;
+                    `;
+
+                } else {
+
+                    colourBadge.textContent = "No highlight";
+
+                    colourBadge.style.cssText = `
+                        padding:5px 10px;
+                        border-radius:20px;
+                        background:#f0f2f5;
+                        color:#777;
+                        font-size:12px;
+                    `;
+                }
+
+                titleRow.appendChild(colourBadge);
+                card.appendChild(titleRow);
+
+                // PAGE WORDS
+
+                const words = document.createElement("p");
+
+                if (page) {
+                    words.textContent = Array.isArray(page.words)
+                        ? page.words.join(" ")
+                        : (page.words || "");
+                } else {
+                    words.textContent = "Page information not found.";
+                }
+
+                words.style.cssText = `
+                    font-size:14px;
+                    line-height:1.6;
+                    margin:5px 0 12px;
+                `;
+
+                card.appendChild(words);
+
+                // VIEW IMAGE
+
+                if (page && page.image) {
+
+                    const viewButton = document.createElement("button");
+
+                    viewButton.type = "button";
+                    viewButton.textContent = "View Image";
+
+                    viewButton.style.cssText = `
+                        width:100%;
+                        padding:11px;
+                        background:#2878c8;
+                        color:white;
+                        border:none;
+                        border-radius:9px;
+                        font-weight:bold;
+                    `;
+
+                    viewButton.addEventListener("click", function() {
+                        zoomImage(page.image, "");
+                    });
+
+                    card.appendChild(viewButton);
+
+                } else {
+
+                    const noImage = document.createElement("p");
+                    noImage.textContent = "Image not available.";
+                    noImage.style.color = "#999";
+
+                    card.appendChild(noImage);
+                }
+
+                // MORE OPTIONS
+
+                const more = document.createElement("details");
+
+                more.style.cssText = `
+                    margin-top:12px;
+                    text-align:right;
+                `;
+
+                const summary = document.createElement("summary");
+
+                summary.textContent = "⋯ More options";
+
+                summary.style.cssText = `
+                    display:inline-block;
+                    padding:8px 12px;
+                    background:#f0f3f8;
+                    color:#173b63;
+                    border-radius:8px;
+                    font-size:13px;
+                    font-weight:bold;
+                    cursor:pointer;
+                    list-style:none;
+                `;
+
+                more.appendChild(summary);
+
+                // REMOVE PAGE
+
+                const removeButton = document.createElement("button");
+
+                removeButton.type = "button";
+                removeButton.textContent = "Remove Page";
+
+                removeButton.style.cssText = `
+                    display:block;
+                    width:100%;
+                    padding:11px;
+                    margin-top:8px;
+                    background:#c43d3d;
+                    color:white;
+                    border:none;
+                    border-radius:8px;
+                    font-weight:bold;
+                `;
+
+                removeButton.addEventListener("click", function(event) {
+
+                    event.preventDefault();
+
+                    showFolderDialog(
+                        "Remove Page?",
+                        "Remove No. " + number +
+                            " from this folder?",
+                        null,
+                        null,
+                        function() {
+
+                            file.pages = file.pages.filter(saved =>
+                                String(saved) !== String(number)
+                            );
+
+                            saveCollections();
+
+                            screen.remove();
+
+                            handleFileAction(
+                                file.id,
+                                "view",
+                                section,
+                                listId
+                            );
+                        }
+                    );
+                });
+
+                more.appendChild(removeButton);
+                card.appendChild(more);
+
+                content.appendChild(card);
+
             });
+        }
 
-            more.appendChild(removeButton);
-
-            card.appendChild(more);
-
-            list.appendChild(card);
-
-        });
+        screen.appendChild(content);
+        document.body.appendChild(screen);
 
         return;
     }
 
 
+    // =================================
     // REMOVE PAGE
+    // =================================
 
     if (action === "remove-page") {
 
@@ -2239,7 +2329,9 @@ function handleFileAction(id, action, section, listId, pageNumber) {
     }
 
 
+    // =================================
     // ADD PAGES
+    // =================================
 
     if (action === "add") {
 
@@ -2275,7 +2367,9 @@ function handleFileAction(id, action, section, listId, pageNumber) {
     }
 
 
+    // =================================
     // RENAME
+    // =================================
 
     if (action === "rename") {
 
@@ -2299,7 +2393,9 @@ function handleFileAction(id, action, section, listId, pageNumber) {
     }
 
 
+    // =================================
     // CHANGE COLOUR
+    // =================================
 
     if (action === "color") {
 
@@ -2323,7 +2419,9 @@ function handleFileAction(id, action, section, listId, pageNumber) {
     }
 
 
+    // =================================
     // DELETE FOLDER
+    // =================================
 
     if (action === "delete") {
 
@@ -2348,6 +2446,7 @@ function handleFileAction(id, action, section, listId, pageNumber) {
         return;
     }
 }
+
 
 
 
