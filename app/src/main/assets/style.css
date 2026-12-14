@@ -793,3 +793,95 @@ body:has(.side-nav.active) {
 .nav-overlay {
     z-index: 999998 !important;
 }
+
+
+
+/* =================================
+   BOOK REMARK - ACTION BUTTON STYLE
+================================= */
+
+/* Action area */
+.book-remark-card .collection-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Rename and Change Colour row */
+.book-remark-management-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Both buttons */
+.book-remark-management-row button {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Rename - Blue */
+.book-remark-management-row button[data-action="rename"] {
+    background: #315f9c;
+}
+
+/* Change Colour - Green */
+.book-remark-management-row button[data-action="color"] {
+    background: #39866a;
+}
+
+/* Button touch effect */
+.book-remark-management-row button:active {
+    transform: scale(0.97);
+    opacity: 0.85;
+}
+
+/* More options */
+.book-remark-more {
+    width: 100%;
+    background: transparent;
+}
+
+.book-remark-more summary {
+    padding: 11px 12px;
+    border-radius: 8px;
+    background: rgba(23, 59, 99, 0.08);
+    color: #173b63;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.book-remark-more summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Delete Folder - Red */
+.book-remark-more button[data-action="delete"] {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #c43d3d;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.book-remark-more button[data-action="delete"]:active {
+    transform: scale(0.98);
+    opacity: 0.85;
+}
+
