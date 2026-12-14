@@ -567,64 +567,163 @@ imageButtonsRow.style.flexWrap = "nowrap";
             }
 
 
-            // ADD TO BOOK REMARK
-            const bookRemarkButton = document.createElement("button");
-            bookRemarkButton.type = "button";
-            bookRemarkButton.textContent = "Add to Book Remark";
+            
+// ADD TO BOOK REMARK
+const bookRemarkButton = document.createElement("button");
+bookRemarkButton.type = "button";
+bookRemarkButton.textContent = "Add to Book Remark";
 
-            bookRemarkButton.style.background = "white";
-            bookRemarkButton.style.color = hex;
-            bookRemarkButton.style.border = "1px solid " + hex;
+bookRemarkButton.style.background = "white";
+bookRemarkButton.style.color = hex;
+bookRemarkButton.style.border = "1px solid " + hex;
 
-            bookRemarkButton.addEventListener("click", function () {
-                const bookRemarkFiles = collections.filter(file =>
-                    file.section === "Book Remark"
-                );
+bookRemarkButton.addEventListener("click", function () {
 
-                if (bookRemarkFiles.length === 0) {
-                    alert("Please create a Book Remark file first.");
-                    return;
-                }
+    const bookRemarkFiles = collections.filter(file =>
+        file.section === "Book Remark"
+    );
 
-                const fileChoices = bookRemarkFiles.map(
-                    (file, index) =>
-                        (index + 1) + ". " + file.name
-                ).join("\n");
+    if (bookRemarkFiles.length === 0) {
+        alert("Please create a Book Remark file first.");
+        return;
+    }
 
-                const answer = prompt(
-                    "Choose a Book Remark file:\n\n" +
-                    fileChoices +
-                    "\n\nEnter file number:"
-                );
+    // CREATE POPUP
+    const oldPopup = document.getElementById("bookRemarkSelectPopup");
+    if (oldPopup) oldPopup.remove();
 
-                if (answer === null) return;
+    const popup = document.createElement("div");
+    popup.id = "bookRemarkSelectPopup";
 
-                const selectedIndex = Number(answer) - 1;
+    popup.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:999999;
+        background:rgba(0,0,0,0.6);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+    `;
 
-                if (
-                    !Number.isInteger(Number(answer)) ||
-                    selectedIndex < 0 ||
-                    selectedIndex >= bookRemarkFiles.length
-                ) {
-                    alert("Invalid file number.");
-                    return;
-                }
+    const box = document.createElement("div");
 
-                const selectedFile = bookRemarkFiles[selectedIndex];
+    box.style.cssText = `
+        background:white;
+        color:#172b46;
+        width:100%;
+        max-width:340px;
+        padding:20px;
+        border-radius:14px;
+        box-sizing:border-box;
+    `;
 
-                if (!Array.isArray(selectedFile.pages)) {
-                    selectedFile.pages = [];
-                }
+    const heading = document.createElement("h3");
+    heading.textContent = "Add to Book Remark";
 
-                if (!selectedFile.pages.some(saved =>
-                    String(saved) === String(number)
-                )) {
-                    selectedFile.pages.push(String(number));
-                    saveCollections();
-                }
+    const description = document.createElement("p");
+    description.textContent = "Choose a folder:";
 
-                alert("Page added to " + selectedFile.name);
-            });
+    const select = document.createElement("select");
+
+    select.style.cssText = `
+        width:100%;
+        padding:12px;
+        margin:10px 0 18px;
+        border:1px solid #ccc;
+        border-radius:8px;
+        box-sizing:border-box;
+        background:white;
+        color:#172b46;
+    `;
+
+    bookRemarkFiles.forEach(file => {
+        const option = document.createElement("option");
+        option.value = file.id;
+        option.textContent = file.name;
+        select.appendChild(option);
+    });
+
+    const addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.textContent = "Add Page";
+
+    addButton.style.cssText = `
+        width:100%;
+        padding:12px;
+        background:#2878c8;
+        color:white;
+        border:none;
+        border-radius:8px;
+        margin-bottom:8px;
+        font-weight:bold;
+    `;
+
+    addButton.addEventListener("click", function () {
+
+        const selectedFile = collections.find(file =>
+            file.id === select.value &&
+            file.section === "Book Remark"
+        );
+
+        if (!selectedFile) {
+            alert("Folder not found.");
+            return;
+        }
+
+        if (!Array.isArray(selectedFile.pages)) {
+            selectedFile.pages = [];
+        }
+
+        const pageNumber = String(number);
+
+        if (!selectedFile.pages.some(saved =>
+            String(saved) === pageNumber
+        )) {
+            selectedFile.pages.push(pageNumber);
+        }
+
+        saveCollections();
+
+        popup.remove();
+
+        renderSectionFiles(
+            "Book Remark",
+            "bookRemarkCollectionsList"
+        );
+
+        alert("Page added to " + selectedFile.name);
+    });
+
+    const cancelButton = document.createElement("button");
+    cancelButton.type = "button";
+    cancelButton.textContent = "Cancel";
+
+    cancelButton.style.cssText = `
+        width:100%;
+        padding:12px;
+        background:#e8eef5;
+        color:#173b63;
+        border:none;
+        border-radius:8px;
+    `;
+
+    cancelButton.addEventListener("click", function () {
+        popup.remove();
+    });
+
+    box.appendChild(heading);
+    box.appendChild(description);
+    box.appendChild(select);
+    box.appendChild(addButton);
+    box.appendChild(cancelButton);
+
+    popup.appendChild(box);
+    document.body.appendChild(popup);
+});
+
+imageButtonsRow.appendChild(bookRemarkButton);
+
             
             
             
