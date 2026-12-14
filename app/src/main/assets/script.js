@@ -1985,6 +1985,11 @@ function handleFileAction(id, action, section, listId, pageNumber) {
     // =================================
     
 
+
+
+
+
+
 function showSelectDialog(title, message, options, onConfirm) {
 
     const oldPopup = document.getElementById("folderSelectPopup");
@@ -2030,6 +2035,8 @@ function showSelectDialog(title, message, options, onConfirm) {
         margin:0 0 14px;
     `;
 
+    const singleSelect = title === "Give Star";
+
     const list = document.createElement("div");
 
     list.style.cssText = `
@@ -2043,12 +2050,27 @@ function showSelectDialog(title, message, options, onConfirm) {
     `;
 
     let selected = new Set(
-        options
-            .filter(option => option.alreadyAdded)
-            .map(option => String(option.value))
-    );
+    options
+        .filter(option =>
+            option.alreadyAdded ||
+            (singleSelect && option.isCurrent)
+        )
+        .map(option => String(option.value))
+);
 
     const buttons = [];
+
+    const selectedDisplay = document.createElement("div");
+
+    selectedDisplay.style.cssText = `
+        padding:9px;
+        margin-top:8px;
+        border-radius:8px;
+        background:#f1f5f9;
+        font-size:13px;
+        font-weight:bold;
+        color:#334155;
+    `;
 
     function updateSelection() {
 
@@ -2080,6 +2102,21 @@ function showSelectDialog(title, message, options, onConfirm) {
 
             item.check.style.color = item.option.color;
         });
+
+        if (singleSelect) {
+
+            const chosen = options.find(option =>
+                selected.has(String(option.value))
+            );
+
+            selectedDisplay.textContent = chosen
+                ? "Selected colour: " + chosen.label
+                : "Selected colour: None";
+
+            selectedDisplay.style.color = chosen
+                ? chosen.color
+                : "#64748b";
+        }
     }
 
     options.forEach(option => {
@@ -2107,16 +2144,9 @@ function showSelectDialog(title, message, options, onConfirm) {
             cursor:pointer;
         `;
 
-        // FOLDER ICON
-
         const icon = document.createElement("span");
         icon.textContent = option.icon || "📁";
-
-        icon.style.cssText = `
-            font-size:27px;
-        `;
-
-        // ACTUAL COLOUR DISPLAY
+        icon.style.fontSize = "27px";
 
         const colourBox = document.createElement("span");
 
@@ -2128,8 +2158,6 @@ function showSelectDialog(title, message, options, onConfirm) {
             background:${folderColour};
             border-radius:5px;
         `;
-
-        // FOLDER DETAILS
 
         const details = document.createElement("div");
 
@@ -2175,12 +2203,20 @@ function showSelectDialog(title, message, options, onConfirm) {
 
             const value = String(option.value);
 
-            if (option.alreadyAdded) return;
+            if (option.alreadyAdded && !singleSelect) return;
 
-            if (selected.has(value)) {
-                selected.delete(value);
-            } else {
+            if (singleSelect) {
+
+                selected.clear();
                 selected.add(value);
+
+            } else {
+
+                if (selected.has(value)) {
+                    selected.delete(value);
+                } else {
+                    selected.add(value);
+                }
             }
 
             updateSelection();
@@ -2206,6 +2242,21 @@ function showSelectDialog(title, message, options, onConfirm) {
         background:white;
     `;
 
+    if (singleSelect) {
+
+    const chosen = options.find(option =>
+        selected.has(String(option.value))
+    );
+
+    selectedDisplay.textContent = chosen
+        ? "Selected colour: " + chosen.label
+        : "Selected colour: None";
+
+    selectedDisplay.style.color = chosen
+        ? chosen.color
+        : "#64748b";
+}
+
     const confirmButton = document.createElement("button");
     confirmButton.type = "button";
     confirmButton.textContent = "Confirm";
@@ -2213,6 +2264,7 @@ function showSelectDialog(title, message, options, onConfirm) {
     confirmButton.style.cssText = `
         width:100%;
         padding:13px;
+        margin-top:8px;
         background:#238b57;
         color:white;
         border:none;
@@ -2224,7 +2276,10 @@ function showSelectDialog(title, message, options, onConfirm) {
     confirmButton.addEventListener("click", function() {
 
         if (selected.size === 0) {
-            alert("Please select at least one option.");
+            alert(singleSelect
+                ? "Please choose a colour."
+                : "Please select at least one folder."
+            );
             return;
         }
 
@@ -2267,6 +2322,14 @@ function showSelectDialog(title, message, options, onConfirm) {
     popup.appendChild(card);
     document.body.appendChild(popup);
 }
+
+
+
+
+
+
+
+
 
 
 
@@ -2615,14 +2678,23 @@ function showSelectDialog(title, message, options, onConfirm) {
             );
 
             
+
+
+
+
+
+
 starButton.addEventListener("click", function() {
+
+    const currentColour = starredPages[String(number)];
 
     const options = Object.entries(starColours).map(
         ([colour, hex]) => ({
             value: colour,
             label: colour,
             color: hex,
-            icon: "★"
+            icon: "★",
+            isCurrent: colour === currentColour
         })
     );
 
@@ -2632,33 +2704,73 @@ starButton.addEventListener("click", function() {
         options,
         function(selectedOptions) {
 
+            if (!selectedOptions || !selectedOptions.length) return;
+
             const selectedColour = selectedOptions[0];
+            const colour = selectedColour.value;
+
+            if (!starColours[colour]) return;
 
             const confirmChoice = confirm(
                 "Confirm your choice?\n\n" +
                 "Page: No. " + number +
-                "\nColour: " + selectedColour.label
+                "\nColour: " + colour
             );
 
             if (!confirmChoice) return;
+            
+            
+            
+            
+            
+            
 
-            starredPages[String(number)] = selectedColour.value;
+            // SAVE GLOBALLY BY PAGE NUMBER
+            
+           starredPages[String(number)] = colour;
+saveStarredPages();
 
-            localStorage.setItem(
-                "ZBC_COLOURED_STARS_V1",
-                JSON.stringify(starredPages)
-            );
 
-            alert(
-                "Star saved successfully!\n\n" +
-                "Page: No. " + number +
-                "\nColour: " + selectedColour.label
-            );
 
+alert(
+    "Star colour updated!\n\n" +
+    "Page: No. " + number +
+    "\nColour: " + colour
+);
+
+
+searchPages();
+
+if (
+    typeof currentSection !== "undefined" &&
+    currentSection === "Highlighted"
+) {
+    renderHighlightedGroups();
+}
+            
+            
+            
+            
+            
+           
+
+
+
+
+
+
+            // REFRESH THE OPENED FOLDER
             refreshFolder();
         }
     );
 });
+
+
+
+
+
+
+
 
 
             buttonsRow.appendChild(starButton);
@@ -3193,4 +3305,6 @@ function escapeHTML(text) {
 
 
 }
+
+
 
