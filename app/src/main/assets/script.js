@@ -1864,6 +1864,7 @@ function renderSectionFiles(section, listId) {
 
 
 
+
 function handleFileAction(id, action, section, listId, pageNumber) {
 
     const file = collections.find(item => item.id === id);
@@ -1874,7 +1875,7 @@ function handleFileAction(id, action, section, listId, pageNumber) {
     }
 
     // =================================
-    // FOLDER ACTION POPUP
+    // GENERAL POPUP
     // =================================
 
     function showFolderDialog(title, message, inputType, initialValue, onConfirm) {
@@ -1889,7 +1890,7 @@ function handleFileAction(id, action, section, listId, pageNumber) {
             position:fixed;
             inset:0;
             background:rgba(0,0,0,0.55);
-            z-index:999999;
+            z-index:1000005;
             display:flex;
             align-items:center;
             justify-content:center;
@@ -1982,7 +1983,333 @@ function handleFileAction(id, action, section, listId, pageNumber) {
 
 
     // =================================
-    // VIEW BOOK REMARK FOLDER FULL SCREEN
+    
+
+function showSelectDialog(title, message, options, onConfirm) {
+
+    const oldPopup = document.getElementById("folderSelectPopup");
+    if (oldPopup) oldPopup.remove();
+
+    const popup = document.createElement("div");
+    popup.id = "folderSelectPopup";
+
+    popup.style.cssText = `
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.6);
+        z-index:1000005;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+    `;
+
+    const card = document.createElement("div");
+
+    card.style.cssText = `
+        background:white;
+        color:#172b46;
+        width:100%;
+        max-width:360px;
+        max-height:80vh;
+        display:flex;
+        flex-direction:column;
+        padding:20px;
+        border-radius:16px;
+        box-sizing:border-box;
+    `;
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const description = document.createElement("p");
+    description.textContent = message;
+    description.style.cssText = `
+        font-size:13px;
+        color:#64748b;
+        margin:0 0 14px;
+    `;
+
+    const list = document.createElement("div");
+
+    list.style.cssText = `
+        display:flex;
+        flex-direction:column;
+        gap:9px;
+        overflow-y:auto;
+        min-height:0;
+        flex:1;
+        padding:2px 4px 8px 2px;
+    `;
+
+    let selected = new Set(
+        options
+            .filter(option => option.alreadyAdded)
+            .map(option => String(option.value))
+    );
+
+    const buttons = [];
+
+    function updateSelection() {
+
+        buttons.forEach(item => {
+
+            const isSelected = selected.has(
+                String(item.option.value)
+            );
+
+            item.button.style.background =
+                item.option.color + "22";
+
+            item.button.style.border = isSelected
+                ? "2px solid " + item.option.color
+                : "1px solid " + item.option.color;
+
+            item.button.style.borderLeft =
+                "5px solid " + item.option.color;
+
+            item.status.textContent = item.option.alreadyAdded
+                ? "✓ Already added"
+                : isSelected
+                    ? "✓ Selected"
+                    : "Tap to select";
+
+            item.status.style.color = item.option.color;
+
+            item.check.textContent = isSelected ? "✓" : "";
+
+            item.check.style.color = item.option.color;
+        });
+    }
+
+    options.forEach(option => {
+
+        const folderColour =
+            /^#[0-9a-f]{6}$/i.test(option.color)
+                ? option.color
+                : "#2878c8";
+
+        const button = document.createElement("button");
+        button.type = "button";
+
+        button.style.cssText = `
+            width:100%;
+            min-height:68px;
+            padding:10px 12px;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            background:${folderColour}22;
+            border:1px solid ${folderColour};
+            border-left:5px solid ${folderColour};
+            border-radius:11px;
+            text-align:left;
+            cursor:pointer;
+        `;
+
+        // FOLDER ICON
+
+        const icon = document.createElement("span");
+        icon.textContent = option.icon || "📁";
+
+        icon.style.cssText = `
+            font-size:27px;
+        `;
+
+        // ACTUAL COLOUR DISPLAY
+
+        const colourBox = document.createElement("span");
+
+        colourBox.style.cssText = `
+            display:block;
+            width:13px;
+            height:35px;
+            flex-shrink:0;
+            background:${folderColour};
+            border-radius:5px;
+        `;
+
+        // FOLDER DETAILS
+
+        const details = document.createElement("div");
+
+        details.style.cssText = `
+            flex:1;
+            min-width:0;
+        `;
+
+        const label = document.createElement("div");
+        label.textContent = option.label;
+
+        label.style.cssText = `
+            font-size:14px;
+            font-weight:bold;
+            color:#172b46;
+            overflow-wrap:anywhere;
+        `;
+
+        const status = document.createElement("div");
+
+        status.style.cssText = `
+            font-size:11px;
+            margin-top:4px;
+        `;
+
+        details.appendChild(label);
+        details.appendChild(status);
+
+        const check = document.createElement("span");
+
+        check.style.cssText = `
+            font-size:21px;
+            font-weight:bold;
+            min-width:20px;
+        `;
+
+        button.appendChild(icon);
+        button.appendChild(colourBox);
+        button.appendChild(details);
+        button.appendChild(check);
+
+        button.addEventListener("click", function() {
+
+            const value = String(option.value);
+
+            if (option.alreadyAdded) return;
+
+            if (selected.has(value)) {
+                selected.delete(value);
+            } else {
+                selected.add(value);
+            }
+
+            updateSelection();
+        });
+
+        buttons.push({
+            button,
+            status,
+            check,
+            option
+        });
+
+        list.appendChild(button);
+    });
+
+    updateSelection();
+
+    const footer = document.createElement("div");
+
+    footer.style.cssText = `
+        flex-shrink:0;
+        padding-top:12px;
+        background:white;
+    `;
+
+    const confirmButton = document.createElement("button");
+    confirmButton.type = "button";
+    confirmButton.textContent = "Confirm";
+
+    confirmButton.style.cssText = `
+        width:100%;
+        padding:13px;
+        background:#238b57;
+        color:white;
+        border:none;
+        border-radius:9px;
+        font-weight:bold;
+        font-size:14px;
+    `;
+
+    confirmButton.addEventListener("click", function() {
+
+        if (selected.size === 0) {
+            alert("Please select at least one option.");
+            return;
+        }
+
+        popup.remove();
+
+        onConfirm(
+            options.filter(option =>
+                selected.has(String(option.value))
+            )
+        );
+    });
+
+    const cancelButton = document.createElement("button");
+    cancelButton.type = "button";
+    cancelButton.textContent = "Cancel";
+
+    cancelButton.style.cssText = `
+        width:100%;
+        padding:11px;
+        margin-top:8px;
+        background:#e8eef5;
+        color:#173b63;
+        border:none;
+        border-radius:9px;
+        font-weight:bold;
+    `;
+
+    cancelButton.addEventListener("click", function() {
+        popup.remove();
+    });
+
+    footer.appendChild(confirmButton);
+    footer.appendChild(cancelButton);
+
+    card.appendChild(heading);
+    card.appendChild(description);
+    card.appendChild(list);
+    card.appendChild(footer);
+
+    popup.appendChild(card);
+    document.body.appendChild(popup);
+}
+
+
+
+
+    // =================================
+    // BUTTON STYLE
+    // =================================
+
+    function styleFolderButton(button, background, color, borderColor) {
+
+        button.type = "button";
+
+        button.style.cssText = `
+            flex:1;
+            min-width:0;
+            padding:11px 7px;
+            background:${background};
+            color:${color};
+            border:1px solid ${borderColor || background};
+            border-radius:9px;
+            font-size:12px;
+            font-weight:bold;
+            cursor:pointer;
+        `;
+    }
+
+
+    // =================================
+    // REFRESH CURRENT FOLDER
+    // =================================
+
+    function refreshFolder() {
+
+        const screen = document.getElementById("bookRemarkFullScreen");
+
+        if (screen) screen.remove();
+
+        handleFileAction(file.id, "view", section, listId);
+    }
+
+
+    // =================================
+    // VIEW BOOK REMARK FOLDER
     // =================================
 
     if (action === "view") {
@@ -2006,7 +2333,8 @@ function handleFileAction(id, action, section, listId, pageNumber) {
             box-sizing:border-box;
         `;
 
-        // TOP HEADER
+
+        // HEADER
 
         const header = document.createElement("div");
 
@@ -2059,7 +2387,8 @@ function handleFileAction(id, action, section, listId, pageNumber) {
 
         screen.appendChild(header);
 
-        // PAGE LIST
+
+        // CONTENT
 
         const content = document.createElement("div");
 
@@ -2069,10 +2398,82 @@ function handleFileAction(id, action, section, listId, pageNumber) {
             width:100%;
         `;
 
+
+        // =================================
+        // ADD MORE PAGES BUTTON
+        // =================================
+
+        const addMoreButton = document.createElement("button");
+
+        addMoreButton.textContent = "＋ Add More Pages";
+
+        addMoreButton.style.cssText = `
+            width:100%;
+            padding:13px;
+            margin-bottom:16px;
+            background:#238b57;
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-size:14px;
+            font-weight:bold;
+        `;
+
+        addMoreButton.addEventListener("click", function() {
+
+            showFolderDialog(
+                "Add More Pages",
+                "Enter page numbers separated by commas. Example: 5, 20, 54",
+                "text",
+                "",
+                function(numbers) {
+
+                    if (!numbers || !numbers.trim()) return;
+
+                    const numberList = numbers.split(",")
+                        .map(number => number.trim())
+                        .filter(number => number !== "");
+
+                    let added = 0;
+
+                    numberList.forEach(number => {
+
+                        const pageExists = pages.some(page =>
+                            String(page.number) === number
+                        );
+
+                        const alreadySaved = file.pages.some(saved =>
+                            String(saved) === number
+                        );
+
+                        if (pageExists && !alreadySaved) {
+                            file.pages.push(number);
+                            added++;
+                        }
+                    });
+
+                    saveCollections();
+
+                    refreshFolder();
+
+                    alert(added + " page(s) added.");
+                }
+            );
+        });
+
+        content.appendChild(addMoreButton);
+
+
+        // =================================
+        // EMPTY FOLDER
+        // =================================
+
         if (file.pages.length === 0) {
 
             const empty = document.createElement("p");
+
             empty.textContent = "No pages saved in this folder yet.";
+
             empty.style.cssText = `
                 text-align:center;
                 margin-top:40px;
@@ -2080,221 +2481,409 @@ function handleFileAction(id, action, section, listId, pageNumber) {
             `;
 
             content.appendChild(empty);
+        }
 
-        } else {
 
-            file.pages.forEach(number => {
+        // =================================
+        // DISPLAY PAGES
+        // =================================
 
-                const page = pages.find(item =>
-                    String(item.number) === String(number)
+        file.pages.forEach(number => {
+
+            const page = pages.find(item =>
+                String(item.number) === String(number)
+            );
+
+            const card = document.createElement("div");
+
+            card.style.cssText = `
+                width:100%;
+                padding:15px;
+                margin-bottom:14px;
+                border:1px solid #dce3ed;
+                border-radius:12px;
+                background:white;
+                color:#172b46;
+                box-sizing:border-box;
+                box-shadow:0 2px 5px rgba(0,0,0,0.04);
+            `;
+
+
+            // PAGE TITLE AND STAR BADGE
+
+            const titleRow = document.createElement("div");
+
+            titleRow.style.cssText = `
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:8px;
+                flex-wrap:wrap;
+                margin-bottom:10px;
+            `;
+
+            const pageTitle = document.createElement("strong");
+            pageTitle.textContent = "No. " + number;
+
+            titleRow.appendChild(pageTitle);
+
+            const colourName = starredPages[String(number)];
+            const highlightHex = starColours[colourName];
+
+            const colourBadge = document.createElement("span");
+
+            if (colourName && highlightHex) {
+
+                colourBadge.textContent = "★ " + colourName;
+
+                colourBadge.style.cssText = `
+                    padding:5px 10px;
+                    border-radius:20px;
+                    background:${highlightHex}22;
+                    color:${highlightHex};
+                    border:1px solid ${highlightHex};
+                    font-size:12px;
+                    font-weight:bold;
+                `;
+
+            } else {
+
+                colourBadge.textContent = "No highlight";
+
+                colourBadge.style.cssText = `
+                    padding:5px 10px;
+                    border-radius:20px;
+                    background:#f0f2f5;
+                    color:#777;
+                    font-size:12px;
+                `;
+            }
+
+            titleRow.appendChild(colourBadge);
+            card.appendChild(titleRow);
+
+
+            // PAGE WORDS
+
+            const words = document.createElement("p");
+
+            if (page) {
+                words.textContent = Array.isArray(page.words)
+                    ? page.words.join(" ")
+                    : (page.words || "");
+            } else {
+                words.textContent = "Page information not found.";
+            }
+
+            words.style.cssText = `
+                font-size:14px;
+                line-height:1.6;
+                margin:5px 0 12px;
+            `;
+
+            card.appendChild(words);
+
+
+            // =================================
+            // ACTION BUTTONS ROW
+            // =================================
+
+            const buttonsRow = document.createElement("div");
+
+            buttonsRow.style.cssText = `
+                display:flex;
+                flex-wrap:wrap;
+                gap:8px;
+                width:100%;
+                margin-top:10px;
+            `;
+
+
+            // =================================
+            // GIVE STAR
+            // =================================
+
+            const starButton = document.createElement("button");
+
+            starButton.textContent = "★ Give Star";
+
+            styleFolderButton(
+                starButton,
+                "#fff8df",
+                "#a87900",
+                "#e4c45e"
+            );
+
+            
+starButton.addEventListener("click", function() {
+
+    const options = Object.entries(starColours).map(
+        ([colour, hex]) => ({
+            value: colour,
+            label: colour,
+            color: hex,
+            icon: "★"
+        })
+    );
+
+    showSelectDialog(
+        "Give Star",
+        "Choose a highlight colour for No. " + number,
+        options,
+        function(selectedOptions) {
+
+            const selectedColour = selectedOptions[0];
+
+            const confirmChoice = confirm(
+                "Confirm your choice?\n\n" +
+                "Page: No. " + number +
+                "\nColour: " + selectedColour.label
+            );
+
+            if (!confirmChoice) return;
+
+            starredPages[String(number)] = selectedColour.value;
+
+            localStorage.setItem(
+                "ZBC_COLOURED_STARS_V1",
+                JSON.stringify(starredPages)
+            );
+
+            alert(
+                "Star saved successfully!\n\n" +
+                "Page: No. " + number +
+                "\nColour: " + selectedColour.label
+            );
+
+            refreshFolder();
+        }
+    );
+});
+
+
+            buttonsRow.appendChild(starButton);
+
+
+            // =================================
+            // ADD TO NOTED
+            // =================================
+
+            const notedButton = document.createElement("button");
+
+            notedButton.textContent = "＋ Add to Noted";
+
+            styleFolderButton(
+                notedButton,
+                "#e8f7ed",
+                "#237b46",
+                "#9bd4ad"
+            );
+
+            
+notedButton.addEventListener("click", function() {
+
+    const notedFiles = collections.filter(item =>
+        item.section === "Noted"
+    );
+
+    if (notedFiles.length === 0) {
+        alert("Please create a Noted file first.");
+        return;
+    }
+
+    const pageNumber = String(number);
+
+    const options = notedFiles.map(item => ({
+        value: String(item.id),
+        label: item.name,
+        color: /^#[0-9a-f]{6}$/i.test(item.color)
+            ? item.color
+            : "#2878c8",
+        icon: "📁",
+        alreadyAdded: Array.isArray(item.pages) &&
+            item.pages.some(saved =>
+                String(saved) === pageNumber
+            )
+    }));
+
+    showSelectDialog(
+        "Add to Noted",
+        "Choose one or more folders for No. " + number,
+        options,
+        function(selectedOptions) {
+
+            const selectedFiles = [];
+            let addedCount = 0;
+
+            selectedOptions.forEach(option => {
+
+                const selectedFile = collections.find(item =>
+                    String(item.id) === String(option.value) &&
+                    item.section === "Noted"
                 );
 
-                const card = document.createElement("div");
+                if (!selectedFile) return;
 
-                card.style.cssText = `
-                    width:100%;
-                    padding:15px;
-                    margin-bottom:14px;
-                    border:1px solid #dce3ed;
-                    border-radius:12px;
-                    background:white;
-                    color:#172b46;
-                    box-sizing:border-box;
-                    box-shadow:0 2px 5px rgba(0,0,0,0.04);
-                `;
-
-                // PAGE TITLE AND HIGHLIGHT COLOUR
-
-                const titleRow = document.createElement("div");
-
-                titleRow.style.cssText = `
-                    display:flex;
-                    justify-content:space-between;
-                    align-items:center;
-                    gap:8px;
-                    flex-wrap:wrap;
-                    margin-bottom:10px;
-                `;
-
-                const pageTitle = document.createElement("strong");
-                pageTitle.textContent = "No. " + number;
-
-                titleRow.appendChild(pageTitle);
-
-                // READ CURRENT HIGHLIGHT COLOUR
-
-                const colourName = starredPages[String(number)];
-                const highlightHex = starColours[colourName];
-
-                const colourBadge = document.createElement("span");
-
-                if (colourName && highlightHex) {
-
-                    colourBadge.textContent = "★ " + colourName;
-
-                    colourBadge.style.cssText = `
-                        padding:5px 10px;
-                        border-radius:20px;
-                        background:${highlightHex}22;
-                        color:${highlightHex};
-                        border:1px solid ${highlightHex};
-                        font-size:12px;
-                        font-weight:bold;
-                    `;
-
-                } else {
-
-                    colourBadge.textContent = "No highlight";
-
-                    colourBadge.style.cssText = `
-                        padding:5px 10px;
-                        border-radius:20px;
-                        background:#f0f2f5;
-                        color:#777;
-                        font-size:12px;
-                    `;
+                if (!Array.isArray(selectedFile.pages)) {
+                    selectedFile.pages = [];
                 }
 
-                titleRow.appendChild(colourBadge);
-                card.appendChild(titleRow);
+                const alreadySaved = selectedFile.pages.some(
+                    saved => String(saved) === pageNumber
+                );
 
-                // PAGE WORDS
-
-                const words = document.createElement("p");
-
-                if (page) {
-                    words.textContent = Array.isArray(page.words)
-                        ? page.words.join(" ")
-                        : (page.words || "");
-                } else {
-                    words.textContent = "Page information not found.";
+                if (!alreadySaved) {
+                    selectedFile.pages.push(pageNumber);
+                    addedCount++;
                 }
 
-                words.style.cssText = `
-                    font-size:14px;
-                    line-height:1.6;
-                    margin:5px 0 12px;
-                `;
+                selectedFiles.push({
+                    name: selectedFile.name,
+                    color: option.color,
+                    alreadyAdded: alreadySaved
+                });
+            });
 
-                card.appendChild(words);
+            if (addedCount > 0) {
+                saveCollections();
+            }
 
-                // VIEW IMAGE
+            const folderNames = selectedFiles.map(item =>
+                (item.alreadyAdded ? "✓ Already added: " : "✓ Added: ") +
+                item.name
+            ).join("\n");
 
-                if (page && page.image) {
+            alert(
+                "Page No. " + number +
+                "\n\nSuccessfully added to " +
+                addedCount + " new folder(s)." +
+                "\n\nSaved locations:\n" +
+                folderNames
+            );
+        }
+    );
+});
 
-                    const viewButton = document.createElement("button");
 
-                    viewButton.type = "button";
-                    viewButton.textContent = "View Image";
+            buttonsRow.appendChild(notedButton);
 
-                    viewButton.style.cssText = `
-                        width:100%;
-                        padding:11px;
-                        background:#2878c8;
-                        color:white;
-                        border:none;
-                        border-radius:9px;
-                        font-weight:bold;
-                    `;
 
-                    viewButton.addEventListener("click", function() {
-                        zoomImage(page.image, "");
-                    });
+            // =================================
+            // VIEW IMAGE
+            // =================================
 
-                    card.appendChild(viewButton);
+            if (page && page.image) {
 
-                } else {
+                const viewButton = document.createElement("button");
 
-                    const noImage = document.createElement("p");
-                    noImage.textContent = "Image not available.";
-                    noImage.style.color = "#999";
+                viewButton.textContent = "View Image";
 
-                    card.appendChild(noImage);
-                }
+                styleFolderButton(
+                    viewButton,
+                    "#2878c8",
+                    "white",
+                    "#2878c8"
+                );
 
-                // MORE OPTIONS
+                viewButton.addEventListener("click", function() {
 
-                const more = document.createElement("details");
+                    zoomImage(page.image, "");
 
-                more.style.cssText = `
-                    margin-top:12px;
-                    text-align:right;
-                `;
+                    // Keep image viewer above the folder screen
+                    const viewers = document.querySelectorAll(".image-viewer");
 
-                const summary = document.createElement("summary");
+                    const viewer = viewers[viewers.length - 1];
 
-                summary.textContent = "⋯ More options";
-
-                summary.style.cssText = `
-                    display:inline-block;
-                    padding:8px 12px;
-                    background:#f0f3f8;
-                    color:#173b63;
-                    border-radius:8px;
-                    font-size:13px;
-                    font-weight:bold;
-                    cursor:pointer;
-                    list-style:none;
-                `;
-
-                more.appendChild(summary);
-
-                // REMOVE PAGE
-
-                const removeButton = document.createElement("button");
-
-                removeButton.type = "button";
-                removeButton.textContent = "Remove Page";
-
-                removeButton.style.cssText = `
-                    display:block;
-                    width:100%;
-                    padding:11px;
-                    margin-top:8px;
-                    background:#c43d3d;
-                    color:white;
-                    border:none;
-                    border-radius:8px;
-                    font-weight:bold;
-                `;
-
-                removeButton.addEventListener("click", function(event) {
-
-                    event.preventDefault();
-
-                    showFolderDialog(
-                        "Remove Page?",
-                        "Remove No. " + number +
-                            " from this folder?",
-                        null,
-                        null,
-                        function() {
-
-                            file.pages = file.pages.filter(saved =>
-                                String(saved) !== String(number)
-                            );
-
-                            saveCollections();
-
-                            screen.remove();
-
-                            handleFileAction(
-                                file.id,
-                                "view",
-                                section,
-                                listId
-                            );
-                        }
-                    );
+                    if (viewer) {
+                        viewer.style.zIndex = "1000001";
+                    }
                 });
 
-                more.appendChild(removeButton);
-                card.appendChild(more);
+                buttonsRow.appendChild(viewButton);
+            }
 
-                content.appendChild(card);
 
+            card.appendChild(buttonsRow);
+
+
+            // =================================
+            // MORE OPTIONS
+            // =================================
+
+            const more = document.createElement("details");
+
+            more.style.cssText = `
+                margin-top:12px;
+                text-align:right;
+            `;
+
+            const summary = document.createElement("summary");
+
+            summary.textContent = "⋯ More Options";
+
+            summary.style.cssText = `
+                display:inline-block;
+                padding:8px 12px;
+                background:#f0f3f8;
+                color:#173b63;
+                border-radius:8px;
+                font-size:13px;
+                font-weight:bold;
+                cursor:pointer;
+                list-style:none;
+            `;
+
+            more.appendChild(summary);
+
+
+            // REMOVE PAGE
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+            removeButton.textContent = "Remove Page";
+
+            removeButton.style.cssText = `
+                display:block;
+                width:100%;
+                padding:11px;
+                margin-top:8px;
+                background:#c43d3d;
+                color:white;
+                border:none;
+                border-radius:8px;
+                font-weight:bold;
+            `;
+
+            removeButton.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                showFolderDialog(
+                    "Remove Page?",
+                    "Remove No. " + number + " from this folder?",
+                    null,
+                    null,
+                    function() {
+
+                        file.pages = file.pages.filter(saved =>
+                            String(saved) !== String(number)
+                        );
+
+                        saveCollections();
+
+                        refreshFolder();
+                    }
+                );
             });
-        }
+
+            more.appendChild(removeButton);
+
+            card.appendChild(more);
+
+            content.appendChild(card);
+
+        });
 
         screen.appendChild(content);
         document.body.appendChild(screen);
@@ -2321,6 +2910,7 @@ function handleFileAction(id, action, section, listId, pageNumber) {
                 );
 
                 saveCollections();
+
                 handleFileAction(file.id, "view", section, listId);
             }
         );
