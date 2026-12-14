@@ -1559,6 +1559,10 @@ if (createHighlightedFile) {
 
 
 
+
+
+
+
 function renderSectionFiles(section, listId) {
 
     const list = document.getElementById(listId);
@@ -1578,64 +1582,6 @@ function renderSectionFiles(section, listId) {
 
         return;
     }
-
-    // EVENT DELEGATION
-    list.onclick = function(event) {
-
-        const target = event.target;
-
-        const button = target.closest
-            ? target.closest("button[data-action]")
-            : null;
-
-        const card = target.closest
-            ? target.closest(".collection-item")
-            : null;
-
-        if (!card) return;
-
-        const fileId = card.dataset.fileId;
-
-        const file = collections.find(item =>
-            String(item.id) === String(fileId)
-        );
-
-        if (!file) return;
-
-        // BUTTON ACTIONS
-        if (button) {
-
-            event.stopPropagation();
-
-            handleFileAction(
-                file.id,
-                button.dataset.action,
-                section,
-                listId
-            );
-
-            return;
-        }
-
-        // BOOK REMARK FOLDER OPENING
-        if (section === "Book Remark") {
-
-            if (target.closest(".book-remark-more")) {
-                return;
-            }
-
-            if (target.closest(".book-remark-card-main")) {
-
-                handleFileAction(
-                    file.id,
-                    "view",
-                    section,
-                    listId
-                );
-            }
-        }
-    };
-
 
     sectionFiles.forEach(file => {
 
@@ -1716,7 +1662,8 @@ function renderSectionFiles(section, listId) {
 
         } else {
 
-            // KEEP OTHER SECTIONS UNCHANGED
+            // KEEP OTHER SECTIONS DESIGN UNCHANGED
+
             item.innerHTML = `
                 <div class="collection-item-title">
                     ${escapeHTML(file.name)}
@@ -1754,6 +1701,55 @@ function renderSectionFiles(section, listId) {
             `;
         }
 
+
+        // CONNECT BUTTONS TO REAL ACTIONS
+
+        const actionButtons = item.querySelectorAll(
+            "button[data-action]"
+        );
+
+        actionButtons.forEach(button => {
+
+    button.onclick = function(event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        handleFileAction(
+            file.id,
+            button.dataset.action,
+            section,
+            listId
+        );
+    };
+
+});
+
+
+        // BOOK REMARK FOLDER OPENING
+
+        if (section === "Book Remark") {
+
+            const main = item.querySelector(
+                ".book-remark-card-main"
+            );
+
+            main.addEventListener("click", function(event) {
+
+                if (event.target.closest("button")) {
+                    return;
+                }
+
+                handleFileAction(
+                    file.id,
+                    "view",
+                    section,
+                    listId
+                );
+
+            });
+
+        }
+
         list.appendChild(item);
 
     });
@@ -1768,7 +1764,9 @@ function renderSectionFiles(section, listId) {
 
 
 
-/* FILE ACTIONS */
+
+
+
 
 function handleFileAction(id, action, section, listId) {
 
@@ -1780,9 +1778,117 @@ function handleFileAction(id, action, section, listId) {
         file.pages = [];
     }
 
+    // CREATE IN-APP POPUP
+    function showFolderDialog(title, message, inputType, initialValue, onConfirm) {
 
-    /* VIEW PAGES */
+        const oldPopup = document.getElementById("folderActionPopup");
+        if (oldPopup) oldPopup.remove();
 
+        const popup = document.createElement("div");
+        popup.id = "folderActionPopup";
+
+        popup.style.cssText = `
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.55);
+            z-index:999999;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+        `;
+
+        const card = document.createElement("div");
+
+        card.style.cssText = `
+            background:white;
+            color:#172b46;
+            width:100%;
+            max-width:340px;
+            padding:20px;
+            border-radius:14px;
+            box-sizing:border-box;
+        `;
+
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+
+        const description = document.createElement("p");
+        description.textContent = message;
+
+        card.appendChild(heading);
+        card.appendChild(description);
+
+        let input = null;
+
+        if (inputType) {
+
+            input = document.createElement("input");
+            input.type = inputType;
+            input.value = initialValue || "";
+
+            input.style.cssText = `
+                width:100%;
+                padding:12px;
+                margin:10px 0 18px;
+                box-sizing:border-box;
+                border:1px solid #ccc;
+                border-radius:8px;
+            `;
+
+            card.appendChild(input);
+        }
+
+        const confirmButton = document.createElement("button");
+        confirmButton.type = "button";
+        confirmButton.textContent = "Confirm";
+
+        confirmButton.style.cssText = `
+            width:100%;
+            padding:12px;
+            margin-bottom:8px;
+            background:#2878c8;
+            color:white;
+            border:none;
+            border-radius:8px;
+        `;
+
+        confirmButton.addEventListener("click", function() {
+
+            const value = input ? input.value : true;
+
+            onConfirm(value);
+
+            popup.remove();
+
+        });
+
+        const cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.textContent = "Cancel";
+
+        cancelButton.style.cssText = `
+            width:100%;
+            padding:12px;
+            background:#e8eef5;
+            color:#173b63;
+            border:none;
+            border-radius:8px;
+        `;
+
+        cancelButton.addEventListener("click", function() {
+            popup.remove();
+        });
+
+        card.appendChild(confirmButton);
+        card.appendChild(cancelButton);
+
+        popup.appendChild(card);
+        document.body.appendChild(popup);
+    }
+
+
+    // VIEW PAGES - EXISTING FUNCTION
     if (action === "view") {
 
         if (!file.pages.length) {
@@ -1815,14 +1921,14 @@ function handleFileAction(id, action, section, listId) {
             );
 
             saveCollections();
-
             renderSectionFiles(section, listId);
         }
+
+        return;
     }
 
 
-    /* ADD PAGES */
-
+    // ADD PAGES - EXISTING FUNCTION
     if (action === "add") {
 
         const numbers = prompt(
@@ -1848,171 +1954,99 @@ function handleFileAction(id, action, section, listId) {
             if (pageExists && !alreadySaved) {
                 file.pages.push(number);
             }
-
         });
 
         saveCollections();
-
         renderSectionFiles(section, listId);
-    }
-
-
-    /* RENAME */
-
-    if (action === "rename") {
-
-        const newName = prompt(
-            "Enter new file name:",
-            file.name
-        );
-
-        if (newName && newName.trim()) {
-
-            file.name = newName.trim();
-
-            saveCollections();
-
-            renderSectionFiles(section, listId);
-        }
-    }
-
-
-    /* CHANGE COLOUR */
-
-    if (action === "color") {
-
-        const newColor = prompt(
-            "Enter colour:\nblue, green, red, yellow, purple, orange, pink, gray",
-            file.color
-        );
-
-        if (newColor && newColor.trim()) {
-
-            const colorMap = {
-                blue: "#2878c8",
-                green: "#299b68",
-                red: "#df4545",
-                yellow: "#d69b32",
-                purple: "#8756c5",
-                orange: "#e67e22",
-                pink: "#df65a6",
-                gray: "#777777"
-            };
-
-            file.color =
-                colorMap[newColor.trim().toLowerCase()] ||
-                newColor.trim();
-
-            saveCollections();
-
-            renderSectionFiles(section, listId);
-        }
-    }
-
-
-        /* DELETE FILE - CONFIRMATION */
-
-    if (action === "delete") {
-
-        const confirmDelete = confirm(
-            "Delete this folder?\n\n" +
-            "Are you sure you want to delete '" +
-            file.name +
-            "'?\n\n" +
-            "This action cannot be undone."
-        );
-
-        if (!confirmDelete) return;
-
-        collections = collections.filter(item =>
-            item.id !== id
-        );
-
-        saveCollections();
-
-        renderSectionFiles(section, listId);
-    }
-}
-
-
-/* SEARCH HISTORY */
-
-function addSearchHistory(value) {
-
-    const query = value.trim();
-
-    if (!query) return;
-
-    searchHistory = searchHistory.filter(item =>
-        item.toLowerCase() !== query.toLowerCase()
-    );
-
-    searchHistory.unshift(query);
-
-    searchHistory = searchHistory.slice(0, 100);
-
-    saveSearchHistory();
-}
-
-
-/* SAVE SEARCH WHEN ENTER IS PRESSED */
-
-const searchInput = document.getElementById("search");
-
-if (searchInput) {
-
-    searchInput.addEventListener("keydown", function (event) {
-
-        if (event.key === "Enter") {
-            addSearchHistory(this.value);
-        }
-
-    });
-}
-
-
-/* DISPLAY HISTORY */
-
-function renderHistory() {
-
-    const list = document.getElementById("historyList");
-
-    if (!list) return;
-
-    list.innerHTML = "";
-    
-   alert("renderSectionFiles is running!");
-    
-
-    if (searchHistory.length === 0) {
-
-        list.innerHTML = "<p>No search history yet.</p>";
 
         return;
     }
 
-    searchHistory.forEach(query => {
 
-        const item = document.createElement("div");
+    // RENAME
+    if (action === "rename") {
 
-        item.className = "history-item";
-        item.textContent = query;
+        showFolderDialog(
+            "Rename Folder",
+            "Enter the new folder name:",
+            "text",
+            file.name,
+            function(newName) {
 
-        item.addEventListener("click", function () {
+                if (!newName || !newName.trim()) return;
 
-            const search = document.getElementById("search");
+                file.name = newName.trim();
 
-            search.value = query;
+                saveCollections();
+                renderSectionFiles(section, listId);
+            }
+        );
 
-            search.dispatchEvent(new Event("input"));
+        return;
+    }
 
-            closeSidebar();
-        });
 
-        list.appendChild(item);
+    // CHANGE COLOUR
+    if (action === "color") {
 
-    });
+        showFolderDialog(
+            "Change Folder Colour",
+            "Choose a new folder colour:",
+            "color",
+            /^#[0-9a-f]{6}$/i.test(file.color)
+                ? file.color
+                : "#2878c8",
+            function(newColor) {
+
+                file.color = newColor;
+
+                saveCollections();
+                renderSectionFiles(section, listId);
+            }
+        );
+
+        return;
+    }
+
+
+    // DELETE FOLDER
+    if (action === "delete") {
+
+        showFolderDialog(
+            "Delete Folder?",
+            "Are you sure you want to delete '" +
+                file.name +
+                "'? This action cannot be undone.",
+            null,
+            null,
+            function() {
+
+                collections = collections.filter(item =>
+                    item.id !== id
+                );
+
+                saveCollections();
+                renderSectionFiles(section, listId);
+            }
+        );
+
+        return;
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* CLEAR HISTORY */
@@ -2149,4 +2183,30 @@ function escapeHTML(text) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    
+
+
+
+
 }
+
+document.addEventListener("click", function(event) {
+
+    const button = event.target.closest(
+        "#bookRemarkCollectionsList button"
+    );
+
+    if (button) {
+        alert("DOCUMENT RECEIVED: " + button.textContent.trim());
+    }
+
+}, true);
+
+
+
+
+
+
+
+
+alert("LATEST SCRIPT IS RUNNING!");

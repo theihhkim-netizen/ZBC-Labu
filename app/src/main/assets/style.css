@@ -783,3 +783,13 @@ body:has(.side-nav.active) {
     margin-top: 8px;
 }
 
+
+/* BOOK REMARK CLICK TEST */
+.side-nav {
+    z-index: 999999 !important;
+    pointer-events: auto !important;
+}
+
+.nav-overlay {
+    z-index: 999998 !important;
+}
