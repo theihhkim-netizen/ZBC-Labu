@@ -728,7 +728,15 @@ body:has(.side-nav.active) {
 
 
 
-/* BOOK REMARK COMPACT FOLDER CARDS ONLY */
+
+
+
+
+
+
+/* =================================
+   BOOK REMARK COMPACT FOLDER CARDS
+================================= */
 
 .book-remark-card {
     padding: 12px;
@@ -738,35 +746,49 @@ body:has(.side-nav.active) {
     cursor: default;
 }
 
+/* Main folder layout */
 .book-remark-card-main {
     display: flex;
     align-items: center;
     gap: 12px;
     min-height: 70px;
+    position: relative;
 }
 
+/* Folder icon */
 .book-remark-folder-icon {
     font-size: 42px;
     flex-shrink: 0;
 }
 
+/* Folder information - WIDER */
 .book-remark-card-info {
     flex: 1;
     min-width: 0;
+    width: 100%;
 }
 
+/* Folder name - USE AVAILABLE WIDTH */
 .book-remark-card .collection-item-title {
+    display: block;
+    width: 100%;
+    max-width: 100%;
     font-size: 18px;
     font-weight: bold;
     overflow-wrap: anywhere;
+    word-break: normal;
 }
 
+/* Page information */
 .book-remark-card .collection-item-pages {
+    width: 100%;
     font-size: 14px;
     margin-top: 3px;
     color: #666;
+    overflow-wrap: anywhere;
 }
 
+/* Open button */
 .book-remark-open {
     width: 42px;
     height: 42px;
@@ -784,15 +806,12 @@ body:has(.side-nav.active) {
 }
 
 
-/* BOOK REMARK CLICK TEST */
-.side-nav {
-    z-index: 999999 !important;
-    pointer-events: auto !important;
-}
 
-.nav-overlay {
-    z-index: 999998 !important;
-}
+
+
+
+
+
 
 
 
@@ -815,11 +834,11 @@ body:has(.side-nav.active) {
     width: 100%;
 }
 
-/* Both buttons */
+/* Both buttons - SHORTER HEIGHT */
 .book-remark-management-row button {
     flex: 1;
     min-width: 0;
-    padding: 12px 8px;
+    padding: 7px 8px;
     border: none;
     border-radius: 9px;
     color: white;
@@ -884,4 +903,6 @@ body:has(.side-nav.active) {
     transform: scale(0.98);
     opacity: 0.85;
 }
+
+
 

@@ -1576,10 +1576,8 @@ function renderSectionFiles(section, listId) {
     );
 
     if (sectionFiles.length === 0) {
-
         list.innerHTML =
             "<p>No files yet. Create your first file.</p>";
-
         return;
     }
 
@@ -1599,7 +1597,6 @@ function renderSectionFiles(section, listId) {
 
         item.style.borderLeftColor =
             file.color || "#2878c8";
-
 
         if (section === "Book Remark") {
 
@@ -1662,7 +1659,7 @@ function renderSectionFiles(section, listId) {
 
         } else {
 
-            // KEEP OTHER SECTIONS DESIGN UNCHANGED
+            // OTHER SECTIONS KEEP THEIR EXISTING DESIGN
 
             item.innerHTML = `
                 <div class="collection-item-title">
@@ -1701,8 +1698,7 @@ function renderSectionFiles(section, listId) {
             `;
         }
 
-
-        // CONNECT BUTTONS TO REAL ACTIONS
+        // CONNECT BUTTONS
 
         const actionButtons = item.querySelectorAll(
             "button[data-action]"
@@ -1710,20 +1706,20 @@ function renderSectionFiles(section, listId) {
 
         actionButtons.forEach(button => {
 
-    button.onclick = function(event) {
-        event.preventDefault();
-        event.stopPropagation();
+            button.onclick = function(event) {
 
-        handleFileAction(
-            file.id,
-            button.dataset.action,
-            section,
-            listId
-        );
-    };
+                event.preventDefault();
+                event.stopPropagation();
 
-});
+                handleFileAction(
+                    file.id,
+                    button.dataset.action,
+                    section,
+                    listId
+                );
+            };
 
+        });
 
         // BOOK REMARK FOLDER OPENING
 
@@ -1747,7 +1743,6 @@ function renderSectionFiles(section, listId) {
                 );
 
             });
-
         }
 
         list.appendChild(item);
@@ -1768,7 +1763,8 @@ function renderSectionFiles(section, listId) {
 
 
 
-function handleFileAction(id, action, section, listId) {
+
+function handleFileAction(id, action, section, listId, pageNumber) {
 
     const file = collections.find(item => item.id === id);
 
@@ -1778,7 +1774,8 @@ function handleFileAction(id, action, section, listId) {
         file.pages = [];
     }
 
-    // CREATE IN-APP POPUP
+    // IN-APP POPUP
+
     function showFolderDialog(title, message, inputType, initialValue, onConfirm) {
 
         const oldPopup = document.getElementById("folderActionPopup");
@@ -1888,47 +1885,263 @@ function handleFileAction(id, action, section, listId) {
     }
 
 
-    // VIEW PAGES - EXISTING FUNCTION
+    // VIEW BOOK REMARK FOLDER
+
     if (action === "view") {
 
+        const list = document.getElementById(listId);
+
+        if (!list) return;
+
+        list.innerHTML = "";
+
+        // BACK BUTTON
+
+        const backButton = document.createElement("button");
+
+        backButton.type = "button";
+        backButton.textContent = "‹ Back to Book Remark";
+
+        backButton.style.cssText = `
+            padding:10px 15px;
+            margin-bottom:15px;
+            background:#e8eef8;
+            color:#24558b;
+            border:none;
+            border-radius:9px;
+            font-size:14px;
+            font-weight:bold;
+        `;
+
+        backButton.addEventListener("click", function() {
+            renderSectionFiles(section, listId);
+        });
+
+        list.appendChild(backButton);
+
+        // FOLDER TITLE
+
+        const heading = document.createElement("h3");
+        heading.textContent = "📁 " + file.name;
+
+        list.appendChild(heading);
+
+        const count = document.createElement("p");
+        count.textContent = file.pages.length + " saved pages";
+        count.style.color = "#777";
+
+        list.appendChild(count);
+
+        // EMPTY FOLDER
+
         if (!file.pages.length) {
-            alert("This file has no pages yet.");
+
+            const empty = document.createElement("p");
+            empty.textContent = "No pages saved in this folder yet.";
+
+            list.appendChild(empty);
+
             return;
         }
 
-        const pageList = file.pages.map(number => {
+        // DISPLAY SAVED PAGES
+
+        file.pages.forEach(number => {
 
             const page = pages.find(item =>
                 String(item.number) === String(number)
             );
 
-            return page
-                ? number + " - " + page.words.join(" ")
-                : number;
+            const card = document.createElement("div");
+
+            card.style.cssText = `
+                padding:15px;
+                margin:12px 0;
+                border:1px solid #dce3ed;
+                border-radius:12px;
+                background:white;
+                color:#172b46;
+            `;
+
+            // PAGE NUMBER
+
+            const pageTitle = document.createElement("h3");
+
+            pageTitle.textContent = "No. " + number;
+
+            pageTitle.style.margin = "0 0 8px";
+
+            card.appendChild(pageTitle);
+
+            // PAGE WORDS
+
+            const words = document.createElement("p");
+
+            if (page) {
+                words.textContent = Array.isArray(page.words)
+                    ? page.words.join(" ")
+                    : (page.words || "");
+            } else {
+                words.textContent = "Page information not found.";
+            }
+
+            words.style.cssText = `
+                font-size:14px;
+                line-height:1.6;
+                margin:5px 0 12px;
+            `;
+
+            card.appendChild(words);
+
+            // VIEW IMAGE
+
+            if (page && page.image) {
+
+                const viewButton = document.createElement("button");
+
+                viewButton.type = "button";
+                viewButton.textContent = "View Image";
+
+                viewButton.style.cssText = `
+                    width:100%;
+                    padding:11px;
+                    background:#2878c8;
+                    color:white;
+                    border:none;
+                    border-radius:9px;
+                    font-weight:bold;
+                    margin-top:5px;
+                `;
+
+                viewButton.addEventListener("click", function() {
+                    zoomImage(page.image, "");
+                });
+
+                card.appendChild(viewButton);
+
+            } else {
+
+                const noImage = document.createElement("p");
+                noImage.textContent = "Image not available.";
+
+                noImage.style.color = "#999";
+
+                card.appendChild(noImage);
+            }
+
+            // MORE OPTIONS
+
+            const more = document.createElement("details");
+
+            more.style.cssText = `
+                margin-top:10px;
+                text-align:right;
+            `;
+
+            const summary = document.createElement("summary");
+
+            summary.textContent = "⋯ More options";
+
+            summary.style.cssText = `
+                display:inline-block;
+                padding:8px 12px;
+                background:#f0f3f8;
+                color:#173b63;
+                border-radius:8px;
+                font-size:13px;
+                font-weight:bold;
+                cursor:pointer;
+                list-style:none;
+            `;
+
+            more.appendChild(summary);
+
+            // REMOVE BUTTON
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+            removeButton.textContent = "Remove Page";
+
+            removeButton.style.cssText = `
+                display:block;
+                width:100%;
+                padding:10px;
+                margin-top:8px;
+                background:#c43d3d;
+                color:white;
+                border:none;
+                border-radius:8px;
+                font-weight:bold;
+            `;
+
+            removeButton.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                showFolderDialog(
+                    "Remove Page?",
+                    "Are you sure you want to remove No. " +
+                        number + " from this folder?",
+                    null,
+                    null,
+                    function() {
+
+                        file.pages = file.pages.filter(saved =>
+                            String(saved) !== String(number)
+                        );
+
+                        saveCollections();
+
+                        handleFileAction(
+                            file.id,
+                            "view",
+                            section,
+                            listId
+                        );
+                    }
+                );
+
+            });
+
+            more.appendChild(removeButton);
+
+            card.appendChild(more);
+
+            list.appendChild(card);
 
         });
-
-        const selected = prompt(
-            "Pages in " + file.name +
-            "\n\n" + pageList.join("\n") +
-            "\n\nEnter a page number to remove it, or Cancel to return."
-        );
-
-        if (selected !== null && selected.trim()) {
-
-            file.pages = file.pages.filter(number =>
-                String(number) !== selected.trim()
-            );
-
-            saveCollections();
-            renderSectionFiles(section, listId);
-        }
 
         return;
     }
 
 
-    // ADD PAGES - EXISTING FUNCTION
+    // REMOVE PAGE
+
+    if (action === "remove-page") {
+
+        showFolderDialog(
+            "Remove Page?",
+            "Are you sure you want to remove this page from the folder?",
+            null,
+            null,
+            function() {
+
+                file.pages = file.pages.filter(number =>
+                    String(number) !== String(pageNumber)
+                );
+
+                saveCollections();
+                handleFileAction(file.id, "view", section, listId);
+            }
+        );
+
+        return;
+    }
+
+
+    // ADD PAGES
+
     if (action === "add") {
 
         const numbers = prompt(
@@ -1964,6 +2177,7 @@ function handleFileAction(id, action, section, listId) {
 
 
     // RENAME
+
     if (action === "rename") {
 
         showFolderDialog(
@@ -1987,6 +2201,7 @@ function handleFileAction(id, action, section, listId) {
 
 
     // CHANGE COLOUR
+
     if (action === "color") {
 
         showFolderDialog(
@@ -2010,6 +2225,7 @@ function handleFileAction(id, action, section, listId) {
 
 
     // DELETE FOLDER
+
     if (action === "delete") {
 
         showFolderDialog(
@@ -2190,23 +2406,3 @@ function escapeHTML(text) {
 
 }
 
-document.addEventListener("click", function(event) {
-
-    const button = event.target.closest(
-        "#bookRemarkCollectionsList button"
-    );
-
-    if (button) {
-        alert("DOCUMENT RECEIVED: " + button.textContent.trim());
-    }
-
-}, true);
-
-
-
-
-
-
-
-
-alert("LATEST SCRIPT IS RUNNING!");
