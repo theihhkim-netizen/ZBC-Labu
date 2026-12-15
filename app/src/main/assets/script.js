@@ -178,6 +178,24 @@ function saveStarredPages() {
 }
 
 
+
+
+// UPDATE STAR COLOUR GLOBALLY
+function updateStarColour(number, colour) {
+    if (!starColours[colour]) return;
+
+    starredPages[String(number)] = colour;
+
+    saveStarredPages();
+
+    // Refresh Search
+    searchPages();
+
+    // Refresh Highlighted
+    renderHighlightedGroups();
+}
+
+
 // OPEN STAR COLOUR POPUP
 function choosePageStar(pageNumber) {
 
@@ -2725,42 +2743,20 @@ starButton.addEventListener("click", function() {
             
             
 
-            // SAVE GLOBALLY BY PAGE NUMBER
             
-           starredPages[String(number)] = colour;
-saveStarredPages();
+            /// SAVE STAR COLOUR GLOBALLY
+updateStarColour(number, colour);
 
+// REFRESH CURRENT OPEN FOLDER
+refreshFolder();
 
-
+// SUCCESS MESSAGE
 alert(
     "Star colour updated!\n\n" +
     "Page: No. " + number +
     "\nColour: " + colour
 );
 
-
-searchPages();
-
-if (
-    typeof currentSection !== "undefined" &&
-    currentSection === "Highlighted"
-) {
-    renderHighlightedGroups();
-}
-            
-            
-            
-            
-            
-           
-
-
-
-
-
-
-            // REFRESH THE OPENED FOLDER
-            refreshFolder();
         }
     );
 });
