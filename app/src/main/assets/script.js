@@ -419,6 +419,9 @@ function choosePageStar(pageNumber) {
 
     // Show popup
     document.body.appendChild(popup);
+
+document.body.style.overflow = "hidden";
+
 }
 
 
@@ -900,6 +903,285 @@ function addSearchPageToBookRemark(pageNumber) {
         alert("This page is already in this folder.");
     }
 }
+
+
+
+
+
+
+
+// ======================================
+// SEARCH PAGE: NOTED / BOOK REMARK PICKER
+// ======================================
+
+function showSearchPageFolderPicker(section, pageNumber) {
+
+    const folderFiles = collections.filter(file =>
+        file.section === section
+    );
+
+    if (folderFiles.length === 0) {
+        alert("Please create a " + section + " file first.");
+        return;
+    }
+
+    const oldPopup = document.getElementById(
+        "searchPageFolderPopup"
+    );
+
+    if (oldPopup) oldPopup.remove();
+
+    const page = String(pageNumber);
+
+    const selected = new Set();
+
+    folderFiles.forEach(file => {
+        if (
+            Array.isArray(file.pages) &&
+            file.pages.some(saved => String(saved) === page)
+        ) {
+            selected.add(String(file.id));
+        }
+    });
+
+    const popup = document.createElement("div");
+    popup.id = "searchPageFolderPopup";
+
+    popup.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:999999;
+        background:rgba(10,20,35,0.65);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:18px;
+    `;
+
+    const box = document.createElement("div");
+
+    box.style.cssText = `
+        width:100%;
+        max-width:360px;
+        max-height:80vh;
+        overflow:hidden;
+        display:flex;
+        flex-direction:column;
+        background:white;
+        color:#172b46;
+        border-radius:16px;
+        padding:20px;
+        box-sizing:border-box;
+        box-shadow:0 12px 40px rgba(0,0,0,0.25);
+    `;
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Add to " + section;
+    heading.style.cssText = `
+        margin:0 0 6px;
+        font-size:20px;
+    `;
+
+    const description = document.createElement("p");
+    description.textContent =
+        "Choose folders for No. " + pageNumber;
+    description.style.cssText = `
+        margin:0 0 15px;
+        color:#64748b;
+        font-size:14px;
+    `;
+
+    const folderList = document.createElement("div");
+
+    folderList.style.cssText = `
+        overflow-y:auto;
+        display:flex;
+        flex-direction:column;
+        gap:9px;
+        padding:2px;
+        margin-bottom:16px;
+    `;
+
+    function renderFolders() {
+
+        folderList.innerHTML = "";
+
+        folderFiles.forEach(file => {
+
+            const id = String(file.id);
+            const colour =
+                /^#[0-9a-f]{6}$/i.test(file.color || "")
+                    ? file.color
+                    : "#2878c8";
+
+            const isSelected = selected.has(id);
+
+            const row = document.createElement("button");
+            row.type = "button";
+
+            row.style.cssText = `
+                width:100%;
+                display:flex;
+                align-items:center;
+                gap:11px;
+                padding:13px;
+                border:1px solid ${isSelected ? colour : "#e2e8f0"};
+                border-left:5px solid ${colour};
+                border-radius:10px;
+                background:${isSelected ? "#f8fafc" : "white"};
+                color:#172b46;
+                text-align:left;
+                cursor:pointer;
+            `;
+
+            const folderIcon = document.createElement("span");
+            folderIcon.textContent = "📁";
+            folderIcon.style.fontSize = "21px";
+
+            const name = document.createElement("span");
+            name.textContent = file.name;
+            name.style.cssText = `
+                flex:1;
+                min-width:0;
+                overflow-wrap:anywhere;
+                font-weight:600;
+                font-size:14px;
+            `;
+
+            const status = document.createElement("span");
+            status.textContent = isSelected ? "✓" : "+";
+            status.style.cssText = `
+                width:27px;
+                height:27px;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                border-radius:50%;
+                background:${isSelected ? colour : "#eef2f7"};
+                color:${isSelected ? "white" : "#64748b"};
+                font-weight:bold;
+                font-size:17px;
+            `;
+
+            row.appendChild(folderIcon);
+            row.appendChild(name);
+            row.appendChild(status);
+
+            row.addEventListener("click", function() {
+
+                if (selected.has(id)) {
+                    selected.delete(id);
+                } else {
+                    selected.add(id);
+                }
+
+                renderFolders();
+            });
+
+            folderList.appendChild(row);
+        });
+    }
+
+    renderFolders();
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.textContent = "Save Changes";
+
+    saveButton.style.cssText = `
+        width:100%;
+        padding:13px;
+        background:#2878c8;
+        color:white;
+        border:none;
+        border-radius:9px;
+        font-weight:bold;
+        font-size:15px;
+        cursor:pointer;
+        margin-bottom:8px;
+    `;
+
+    saveButton.addEventListener("click", function() {
+
+        folderFiles.forEach(file => {
+
+            if (!Array.isArray(file.pages)) {
+                file.pages = [];
+            }
+
+            const id = String(file.id);
+
+            if (selected.has(id)) {
+
+                if (!file.pages.some(saved =>
+                    String(saved) === page
+                )) {
+                    file.pages.push(page);
+                }
+
+            } else {
+
+                file.pages = file.pages.filter(saved =>
+                    String(saved) !== page
+                );
+            }
+        });
+
+        saveCollections();
+        popup.remove();
+
+        alert(
+            "No. " + pageNumber +
+            " updated in " + section + "."
+        );
+    });
+
+    const cancelButton = document.createElement("button");
+    cancelButton.type = "button";
+    cancelButton.textContent = "Cancel";
+
+    cancelButton.style.cssText = `
+        width:100%;
+        padding:12px;
+        background:#eef2f7;
+        color:#173b63;
+        border:none;
+        border-radius:9px;
+        font-weight:bold;
+        cursor:pointer;
+    `;
+
+    cancelButton.addEventListener("click", function() {
+        popup.remove();
+    });
+
+    box.appendChild(heading);
+    box.appendChild(description);
+    box.appendChild(folderList);
+    box.appendChild(saveButton);
+    box.appendChild(cancelButton);
+
+    popup.appendChild(box);
+    document.body.appendChild(popup);
+}
+
+
+// NOTED
+function addSearchPageToNoted(pageNumber) {
+    showSearchPageFolderPicker("Noted", pageNumber);
+}
+
+
+// BOOK REMARK
+function addSearchPageToBookRemark(pageNumber) {
+    showSearchPageFolderPicker("Book Remark", pageNumber);
+}
+
+
+
+
+
+
 
 
 
@@ -3285,7 +3567,7 @@ notedButton.addEventListener("click", function() {
             "color",
             /^#[0-9a-f]{6}$/i.test(file.color)
                 ? file.color
-                : "#2878c8",
+                : "#03ff5a",
             function(newColor) {
 
                 file.color = newColor;
