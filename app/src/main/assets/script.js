@@ -181,19 +181,25 @@ function saveStarredPages() {
 
 
 // UPDATE STAR COLOUR GLOBALLY
+    
 function updateStarColour(number, colour) {
     if (!starColours[colour]) return;
 
     starredPages[String(number)] = colour;
 
-    saveStarredPages();
-
-    // Refresh Search
-    searchPages();
-
-    // Refresh Highlighted
-    renderHighlightedGroups();
+    try {
+        localStorage.setItem(
+            starStorageKey,
+            JSON.stringify(starredPages)
+        );
+    } catch (error) {
+        console.error("Cannot save star colour:", error);
+        alert("Failed to save star colour.");
+        return;
+    }
 }
+
+
 
 
 // OPEN STAR COLOUR POPUP
@@ -809,6 +815,101 @@ imageButtonsRow.appendChild(bookRemarkButton);
 
 
 
+
+
+
+// ADD PAGE TO NOTED
+function addSearchPageToNoted(pageNumber) {
+
+    const folders = collections.filter(
+        item => item.section === "Noted"
+    );
+
+    if (folders.length === 0) {
+        alert("No Noted folders found.");
+        return;
+    }
+
+    const choices = folders.map((folder, index) =>
+        `${index + 1}. ${folder.name}`
+    ).join("\n");
+
+    const answer = prompt(
+        "Choose a Noted folder:\n\n" + choices
+    );
+
+    if (answer === null) return;
+
+    const index = Number(answer) - 1;
+    const folder = folders[index];
+
+    if (!folder) {
+        alert("Invalid folder number.");
+        return;
+    }
+
+    folder.pages = folder.pages || [];
+
+    if (!folder.pages.includes(String(pageNumber))) {
+        folder.pages.push(String(pageNumber));
+        saveCollections();
+        alert("Added to Noted.");
+    } else {
+        alert("This page is already in this folder.");
+    }
+}
+
+
+// ADD PAGE TO BOOK REMARK
+function addSearchPageToBookRemark(pageNumber) {
+
+    const folders = collections.filter(
+        item => item.section === "Book Remark"
+    );
+
+    if (folders.length === 0) {
+        alert("No Book Remark folders found.");
+        return;
+    }
+
+    const choices = folders.map((folder, index) =>
+        `${index + 1}. ${folder.name}`
+    ).join("\n");
+
+    const answer = prompt(
+        "Choose a Book Remark folder:\n\n" + choices
+    );
+
+    if (answer === null) return;
+
+    const index = Number(answer) - 1;
+    const folder = folders[index];
+
+    if (!folder) {
+        alert("Invalid folder number.");
+        return;
+    }
+
+    folder.pages = folder.pages || [];
+
+    if (!folder.pages.includes(String(pageNumber))) {
+        folder.pages.push(String(pageNumber));
+        saveCollections();
+        alert("Added to Book Remark.");
+    } else {
+        alert("This page is already in this folder.");
+    }
+}
+
+
+
+
+
+
+
+
+
+
 function searchPages() {
 
     const q = document.getElementById("search")
@@ -959,6 +1060,38 @@ function searchPages() {
                             ${starSymbol}
                         </button>
 
+                        <button
+                            type="button"
+                            class="noted-page"
+                            data-page="${page.number}"
+                            title="Add to Noted"
+                            style="
+                                color: #16a34a;
+                                background: none;
+                                border: none;
+                                font-size: 22px;
+                                cursor: pointer;
+                                padding: 5px;
+                            ">
+                            ▤
+                        </button>
+
+                        <button
+                            type="button"
+                            class="book-remark-page"
+                            data-page="${page.number}"
+                            title="Add to Book Remark"
+                            style="
+                                color: #9333ea;
+                                background: none;
+                                border: none;
+                                font-size: 22px;
+                                cursor: pointer;
+                                padding: 5px;
+                            ">
+                            ▣
+                        </button>
+
                     </h3>
 
                     <p>
@@ -998,7 +1131,7 @@ function searchPages() {
     });
 
 
-    // STAR BUTTON - ONLY ONE CLICK LISTENER
+    // STAR BUTTON
     resultsBox.querySelectorAll(".star-page").forEach(button => {
 
         button.addEventListener("click", function(event) {
@@ -1014,7 +1147,42 @@ function searchPages() {
 
     });
 
+
+    // NOTED BUTTON
+    resultsBox.querySelectorAll(".noted-page").forEach(button => {
+
+        button.addEventListener("click", function(event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            addSearchPageToNoted(
+                this.getAttribute("data-page")
+            );
+
+        });
+
+    });
+
+
+    // BOOK REMARK BUTTON
+    resultsBox.querySelectorAll(".book-remark-page").forEach(button => {
+
+        button.addEventListener("click", function(event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            addSearchPageToBookRemark(
+                this.getAttribute("data-page")
+            );
+
+        });
+
+    });
+
 }
+
 
 
 
@@ -2703,52 +2871,69 @@ function showSelectDialog(title, message, options, onConfirm) {
 
 
 starButton.addEventListener("click", function() {
+console.log("FOLDER PAGE NUMBER:", number);
+console.log("FOLDER PAGE DATA:", page);
 
-    const currentColour = starredPages[String(number)];
+    
+        const currentColour = starredPages[String(number)];
+    
+        const options = Object.entries(starColours).map(
+            ([colour, hex]) => ({
+                value: colour,
+                label: colour,
+                color: hex,
+                icon: "★",
+                isCurrent: colour === currentColour
+            })
+        );
+    
+        showSelectDialog(
+            "Give Star",
+            "Choose a highlight colour for No. " + number,
+            options,
+            function(selectedOptions) {
+    
+                if (!selectedOptions || !selectedOptions.length) return;
+    
+                const selectedColour = selectedOptions[0];
+                const colour = selectedColour.value;
+    
+                if (!starColours[colour]) return;
+    
+                const confirmChoice = confirm(
+                    "Confirm your choice?\n\n" +
+                    "Page: No. " + number +
+                    "\nColour: " + colour
+                );
+    
+                if (!confirmChoice) return;
+                
+                
+                
+                
+                
+                
+    
+                
+                    /// // SAVE STAR COLOUR GLOBALLY
 
-    const options = Object.entries(starColours).map(
-        ([colour, hex]) => ({
-            value: colour,
-            label: colour,
-            color: hex,
-            icon: "★",
-            isCurrent: colour === currentColour
-        })
-    );
-
-    showSelectDialog(
-        "Give Star",
-        "Choose a highlight colour for No. " + number,
-        options,
-        function(selectedOptions) {
-
-            if (!selectedOptions || !selectedOptions.length) return;
-
-            const selectedColour = selectedOptions[0];
-            const colour = selectedColour.value;
-
-            if (!starColours[colour]) return;
-
-            const confirmChoice = confirm(
-                "Confirm your choice?\n\n" +
-                "Page: No. " + number +
-                "\nColour: " + colour
-            );
-
-            if (!confirmChoice) return;
-            
-            
-            
-            
-            
-            
-
-            
-            /// SAVE STAR COLOUR GLOBALLY
 updateStarColour(number, colour);
 
-// REFRESH CURRENT OPEN FOLDER
-refreshFolder();
+// UPDATE STAR BADGE IMMEDIATELY
+const colourName = starredPages[String(number)];
+const highlightHex = starColours[colourName];
+
+colourBadge.textContent = "★ " + colourName;
+
+colourBadge.style.cssText = `
+    padding:5px 10px;
+    border-radius:20px;
+    background:${highlightHex}22;
+    color:${highlightHex};
+    border:1px solid ${highlightHex};
+    font-size:12px;
+    font-weight:bold;
+`;
 
 // SUCCESS MESSAGE
 alert(
@@ -2757,12 +2942,9 @@ alert(
     "\nColour: " + colour
 );
 
-        }
-    );
-});
-
-
-
+            }
+        );
+    });
 
 
 
