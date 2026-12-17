@@ -203,18 +203,18 @@ function updateStarColour(number, colour) {
 
 
 // OPEN STAR COLOUR POPUP
+// OPEN STAR COLOUR POPUP
 function choosePageStar(pageNumber) {
 
-    // Remove an old popup if one exists
     const oldPopup = document.getElementById("starColourPopup");
 
     if (oldPopup) {
         oldPopup.remove();
     }
 
-    // Create popup overlay
-    const popup = document.createElement("div");
+    const previousBodyOverflow = document.body.style.overflow;
 
+    const popup = document.createElement("div");
     popup.id = "starColourPopup";
 
     popup.style.position = "fixed";
@@ -226,37 +226,38 @@ function choosePageStar(pageNumber) {
     popup.style.alignItems = "center";
     popup.style.padding = "20px";
 
-    // Create popup card
+    // CLOSE POPUP AND RESTORE SCROLLING
+    function closeStarPopup() {
+        popup.remove();
+        document.body.style.overflow = previousBodyOverflow;
+    }
+
+    // CREATE POPUP CARD
     const card = document.createElement("div");
 
     card.style.background = "#ffffff";
     card.style.color = "#172b46";
     card.style.width = "100%";
     card.style.maxWidth = "340px";
+    card.style.maxHeight = "85vh";
+    card.style.overflowY = "auto";
     card.style.padding = "22px";
     card.style.borderRadius = "15px";
     card.style.boxShadow = "0 5px 25px rgba(0,0,0,0.3)";
     card.style.boxSizing = "border-box";
     card.style.textAlign = "center";
 
-    // Popup title
     const title = document.createElement("h3");
-
     title.textContent = "Choose Star Colour";
     title.style.margin = "0 0 8px";
-
     card.appendChild(title);
 
-    // Popup description
     const description = document.createElement("p");
-
     description.textContent = "Select one colour for this page.";
     description.style.margin = "0 0 18px";
     description.style.fontSize = "14px";
-
     card.appendChild(description);
 
-    // Colour options container
     const options = document.createElement("div");
 
     options.style.display = "grid";
@@ -266,10 +267,8 @@ function choosePageStar(pageNumber) {
 
     card.appendChild(options);
 
-    // Current saved colour
     const currentColour = starredPages[String(pageNumber)];
 
-    // Create seven colour buttons
     Object.entries(starColours).forEach(([colour, hex]) => {
 
         const button = document.createElement("button");
@@ -291,27 +290,19 @@ function choosePageStar(pageNumber) {
         button.style.cursor = "pointer";
         button.style.boxSizing = "border-box";
 
-        // Star symbol
         const star = document.createElement("span");
-
         star.textContent = "★";
         star.style.color = hex;
         star.style.fontSize = "25px";
-
         button.appendChild(star);
 
-        // Colour name
         const name = document.createElement("span");
-
         name.textContent = colour;
-
         button.appendChild(name);
 
-        // Selected indicator
         if (currentColour === colour) {
 
             const check = document.createElement("span");
-
             check.textContent = "✓";
             check.style.marginLeft = "auto";
             check.style.color = hex;
@@ -320,14 +311,12 @@ function choosePageStar(pageNumber) {
             button.appendChild(check);
         }
 
-        // Select colour
         button.addEventListener("click", function () {
 
             starredPages[String(pageNumber)] = colour;
-
             saveStarredPages();
 
-            popup.remove();
+            closeStarPopup();
 
             if (
                 typeof currentSection !== "undefined" &&
@@ -337,20 +326,16 @@ function choosePageStar(pageNumber) {
             }
 
             searchPages();
-
         });
 
         options.appendChild(button);
-
     });
-
 
     // REMOVE STAR BUTTON
     const removeButton = document.createElement("button");
 
     removeButton.type = "button";
     removeButton.textContent = "Remove Star";
-
     removeButton.style.width = "100%";
     removeButton.style.padding = "12px";
     removeButton.style.marginBottom = "8px";
@@ -364,10 +349,9 @@ function choosePageStar(pageNumber) {
     removeButton.addEventListener("click", function () {
 
         delete starredPages[String(pageNumber)];
-
         saveStarredPages();
 
-        popup.remove();
+        closeStarPopup();
 
         if (
             typeof currentSection !== "undefined" &&
@@ -377,18 +361,15 @@ function choosePageStar(pageNumber) {
         }
 
         searchPages();
-
     });
 
     card.appendChild(removeButton);
-
 
     // CANCEL BUTTON
     const cancelButton = document.createElement("button");
 
     cancelButton.type = "button";
     cancelButton.textContent = "Cancel";
-
     cancelButton.style.width = "100%";
     cancelButton.style.padding = "12px";
     cancelButton.style.border = "none";
@@ -400,30 +381,25 @@ function choosePageStar(pageNumber) {
 
     cancelButton.addEventListener("click", function () {
 
-    document.body.classList.remove("book-remark-popup-open");
+        document.body.classList.remove("book-remark-popup-open");
+        closeStarPopup();
+    });
 
-    popup.remove();
-});
     card.appendChild(cancelButton);
 
-
-    // Add card to popup
     popup.appendChild(card);
 
-    // Close when tapping outside the card
+    // CLOSE WHEN TAPPING OUTSIDE
     popup.addEventListener("click", function(event) {
 
         if (event.target === popup) {
-            popup.remove();
+            closeStarPopup();
         }
-
     });
 
-    // Show popup
+    // SHOW POPUP
     document.body.appendChild(popup);
-
-document.body.style.overflow = "hidden";
-
+    document.body.style.overflow = "hidden";
 }
 
 
@@ -1819,7 +1795,13 @@ function createFileForSection(section, listId) {
                     <input
                         type="color"
                         id="newFileColor"
-                        value="#2878c8"
+                        value="#51ff8e"
+                        style="border: 2px solid white;
+        width: 10px;
+        height: 40px;
+        font-size: 14px;
+        box-sizing: border-box;
+                        "
                     >
 
                 </div>
@@ -2366,17 +2348,18 @@ function showSelectDialog(title, message, options, onConfirm) {
     const card = document.createElement("div");
 
     card.style.cssText = `
-        background:white;
-        color:#172b46;
-        width:100%;
-        max-width:360px;
-        max-height:80vh;
-        display:flex;
-        flex-direction:column;
-        padding:20px;
-        border-radius:16px;
-        box-sizing:border-box;
-    `;
+    background:white;
+    color:#172b46;
+    width:100%;
+    max-width:360px;
+    max-height:80vh;
+    display:flex;
+    flex-direction:column;
+    padding:20px;
+    border-radius:16px;
+    box-sizing:border-box;
+    overflow:hidden;
+`;
 
     const heading = document.createElement("h3");
     heading.textContent = title;
@@ -2394,14 +2377,15 @@ function showSelectDialog(title, message, options, onConfirm) {
     const list = document.createElement("div");
 
     list.style.cssText = `
-        display:flex;
-        flex-direction:column;
-        gap:9px;
-        overflow-y:auto;
-        min-height:0;
-        flex:1;
-        padding:2px 4px 8px 2px;
-    `;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    min-height:0;
+    flex:1;
+    padding:2px 4px 8px 2px;
+`;
 
     let selected = new Set(
     options
@@ -3651,6 +3635,3 @@ function escapeHTML(text) {
 
 
 }
-
-
-
