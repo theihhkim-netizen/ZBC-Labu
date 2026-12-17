@@ -1065,6 +1065,7 @@ function addSearchPageToBookRemark(pageNumber) {
 
 
 
+
 function searchPages() {
 
     const q = document.getElementById("search")
@@ -1189,28 +1190,57 @@ function searchPages() {
             const starColour =
                 savedColour && starColours[savedColour]
                     ? starColours[savedColour]
-                    : "#999999";
+                    : "#d6a000";
 
             const starSymbol = savedColour ? "★" : "☆";
+
+            const buttonStyle = `
+                width:34px;
+                height:34px;
+                display:inline-flex;
+                align-items:center;
+                justify-content:center;
+                border:none;
+                border-radius:10px;
+                font-size:19px;
+                font-weight:bold;
+                cursor:pointer;
+                padding:0;
+                margin-left:3px;
+                vertical-align:middle;
+                touch-action:manipulation;
+                box-shadow:0 2px 5px rgba(0,0,0,0.10);
+            `;
 
             return `
                 <div class="result">
 
-                    <h3>
-                        ZBC. ${page.number}
+                    <h3 style="
+                        display:flex;
+                        align-items:center;
+                        gap:4px;
+                        flex-wrap:nowrap;
+                        margin:0 0 12px;
+                    ">
+
+                        <span style="
+                            font-size:18px;
+                            font-weight:700;
+                            white-space:nowrap;
+                            margin-right:auto;
+                        ">
+                            ZBC. ${page.number}
+                        </span>
 
                         <button
                             type="button"
                             class="star-page"
                             data-page="${page.number}"
+                            title="Give Star"
                             style="
-                                color: ${starColour};
-                                background: none;
-                                border: none;
-                                font-size: 25px;
-                                cursor: pointer;
-                                padding: 5px;
-                                touch-action: manipulation;
+                                ${buttonStyle}
+                                background:#fff3cd;
+                                color:${starColour};
                             ">
                             ${starSymbol}
                         </button>
@@ -1221,14 +1251,11 @@ function searchPages() {
                             data-page="${page.number}"
                             title="Add to Noted"
                             style="
-                                color: #16a34a;
-                                background: none;
-                                border: none;
-                                font-size: 22px;
-                                cursor: pointer;
-                                padding: 5px;
+                                ${buttonStyle}
+                                background:#dcfce7;
+                                color:#16a34a;
                             ">
-                            ▤
+                            <span style="font-size:19px;">▤</span>
                         </button>
 
                         <button
@@ -1237,14 +1264,11 @@ function searchPages() {
                             data-page="${page.number}"
                             title="Add to Book Remark"
                             style="
-                                color: #9333ea;
-                                background: none;
-                                border: none;
-                                font-size: 22px;
-                                cursor: pointer;
-                                padding: 5px;
+                                ${buttonStyle}
+                                background:#f3e8ff;
+                                color:#9333ea;
                             ">
-                            ▣
+                            <span style="font-size:19px;">▣</span>
                         </button>
 
                     </h3>
@@ -1337,6 +1361,7 @@ function searchPages() {
     });
 
 }
+
 
 
 
