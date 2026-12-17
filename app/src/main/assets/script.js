@@ -772,6 +772,7 @@ function addSearchPageToBookRemark(pageNumber) {
 // SEARCH PAGE: NOTED / BOOK REMARK PICKER
 // ======================================
 
+    
 function showSearchPageFolderPicker(section, pageNumber) {
 
     const folderFiles = collections.filter(file =>
@@ -790,7 +791,6 @@ function showSearchPageFolderPicker(section, pageNumber) {
     if (oldPopup) oldPopup.remove();
 
     const page = String(pageNumber);
-
     const selected = new Set();
 
     folderFiles.forEach(file => {
@@ -802,7 +802,16 @@ function showSearchPageFolderPicker(section, pageNumber) {
         }
     });
 
+    const previousBodyOverflow = document.body.style.overflow;
+
     const popup = document.createElement("div");
+
+    function closeFolderPicker() {
+        popup.remove();
+        document.body.style.overflow = previousBodyOverflow;
+        document.body.classList.remove("book-remark-popup-open");
+    }
+
     popup.id = "searchPageFolderPopup";
 
     popup.style.cssText = `
@@ -815,9 +824,6 @@ function showSearchPageFolderPicker(section, pageNumber) {
         justify-content:center;
         padding:18px;
     `;
-    
-    
-    
 
     const box = document.createElement("div");
 
@@ -987,11 +993,11 @@ function showSearchPageFolderPicker(section, pageNumber) {
                 );
             }
         });
-saveCollections();
 
-document.body.classList.remove("book-remark-popup-open");
+        saveCollections();
 
-popup.remove();
+        closeFolderPicker();
+
         alert(
             "No. " + pageNumber +
             " updated in " + section + "."
@@ -1014,7 +1020,7 @@ popup.remove();
     `;
 
     cancelButton.addEventListener("click", function() {
-        popup.remove();
+        closeFolderPicker();
     });
 
     box.appendChild(heading);
@@ -1025,7 +1031,12 @@ popup.remove();
 
     popup.appendChild(box);
     document.body.appendChild(popup);
+
+    // STOP MAIN SCREEN SCROLLING
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("book-remark-popup-open");
 }
+
 
 
 // NOTED
@@ -1796,12 +1807,6 @@ function createFileForSection(section, listId) {
                         type="color"
                         id="newFileColor"
                         value="#51ff8e"
-                        style="border: 2px solid white;
-        width: 10px;
-        height: 40px;
-        font-size: 14px;
-        box-sizing: border-box;
-                        "
                     >
 
                 </div>
