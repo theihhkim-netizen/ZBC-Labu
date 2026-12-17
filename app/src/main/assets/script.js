@@ -399,9 +399,11 @@ function choosePageStar(pageNumber) {
     cancelButton.style.cursor = "pointer";
 
     cancelButton.addEventListener("click", function () {
-        popup.remove();
-    });
 
+    document.body.classList.remove("book-remark-popup-open");
+
+    popup.remove();
+});
     card.appendChild(cancelButton);
 
 
@@ -428,6 +430,7 @@ document.body.style.overflow = "hidden";
 
 /* AUTOMATIC HIGHLIGHTED COLOUR GROUPS */
 
+
 function renderHighlightedGroups(selectedColour = null) {
 
     const list = document.getElementById(
@@ -438,17 +441,13 @@ function renderHighlightedGroups(selectedColour = null) {
 
     list.innerHTML = "";
 
-    // =================================
     // SHOW PAGES INSIDE SELECTED COLOUR
-    // =================================
-
     if (selectedColour) {
 
         const hex = starColours[selectedColour];
 
         // BACK BUTTON
         const backButton = document.createElement("button");
-
         backButton.type = "button";
         backButton.textContent = "← Back to Highlighted";
 
@@ -460,7 +459,6 @@ function renderHighlightedGroups(selectedColour = null) {
 
         // COLOUR TITLE
         const heading = document.createElement("h3");
-
         heading.textContent = "★ " + selectedColour;
         heading.style.color = hex;
 
@@ -476,11 +474,10 @@ function renderHighlightedGroups(selectedColour = null) {
             empty.textContent = "No pages yet.";
 
             list.appendChild(empty);
-
             return;
         }
 
-        // DISPLAY SELECTED COLOUR PAGES
+        // DISPLAY PAGES
         savedPages.forEach(number => {
 
             const page = pages.find(item =>
@@ -488,25 +485,54 @@ function renderHighlightedGroups(selectedColour = null) {
             );
 
             const row = document.createElement("div");
-row.className = "history-item highlighted-page-item";
-row.style.setProperty("--highlight-colour", hex);
-row.style.backgroundColor = hex + "18";
+
+            row.className = "history-item highlighted-page-item";
+            row.style.setProperty("--highlight-colour", hex);
+            row.style.backgroundColor = hex + "18";
+
+            // TOP ROW: PAGE NUMBER + ADD TO NOTED
+            const topRow = document.createElement("div");
+
+            topRow.style.display = "flex";
+            topRow.style.alignItems = "center";
+            topRow.style.justifyContent = "space-between";
+            topRow.style.gap = "8px";
+            topRow.style.width = "100%";
+            topRow.style.marginBottom = "-3px";
 
             const title = document.createElement("strong");
             title.textContent = "No. " + number;
 
-            row.appendChild(title);
+            topRow.appendChild(title);
+
+            // BUTTON STYLE
+            function styleActionButton(button, background, color) {
+
+                button.type = "button";
+                button.style.padding = "5px 10px";
+                button.style.fontSize = "11px";
+                button.style.lineHeight = "1.2";
+                button.style.minHeight = "34px";
+                button.style.borderRadius = "7px";
+                button.style.border = "1px solid " + background;
+                button.style.background = background;
+                button.style.color = color;
+                button.style.boxSizing = "border-box";
+            }
 
             // ADD TO NOTED
             const addButton = document.createElement("button");
-            addButton.type = "button";
+            addButton.style.fontSize = "13px";
+addButton.style.padding = "6px 20px";
+addButton.style.height = "40px";
+addButton.style.width = "95px";
             addButton.textContent = "Add to Noted";
 
-            addButton.style.background = "white";
-            addButton.style.color = hex;
+            styleActionButton(addButton, "white", hex);
+            
             addButton.style.border = "1px solid " + hex;
-
             addButton.addEventListener("click", function () {
+
                 const notedFiles = collections.filter(file =>
                     file.section === "Noted"
                 );
@@ -556,35 +582,35 @@ row.style.backgroundColor = hex + "18";
                 alert("Page added to " + selectedFile.name);
             });
 
-            row.appendChild(addButton);
-            
-            
-            
-            
-            
-            
-            // IMAGE BUTTONS ROW
-const imageButtonsRow = document.createElement("div");
+            topRow.appendChild(addButton);
+            row.appendChild(topRow);
 
-imageButtonsRow.style.display = "flex";
-imageButtonsRow.style.alignItems = "center";
-imageButtonsRow.style.gap = "10px";
-imageButtonsRow.style.width = "100%";
-imageButtonsRow.style.flexWrap = "nowrap";
+            // BOTTOM ROW: VIEW IMAGE + BOOK REMARK
+            const imageButtonsRow = document.createElement("div");
 
-
-
-
+            imageButtonsRow.style.display = "flex";
+            imageButtonsRow.style.alignItems = "center";
+            imageButtonsRow.style.gap = "8px";
+            imageButtonsRow.style.width = "100%";
 
             // VIEW IMAGE
             if (page && page.image) {
+
                 const viewButton = document.createElement("button");
-                viewButton.type = "button";
+
                 viewButton.textContent = "View Image";
 
-                viewButton.style.background = hex;
-                viewButton.style.color = "white";
-                viewButton.style.border = "1px solid " + hex;
+                styleActionButton(viewButton, hex, "white");
+
+// VIEW IMAGE SIZE
+viewButton.style.fontSize = "12px";
+viewButton.style.padding = "4px 8px";
+viewButton.style.height = "38px";
+viewButton.style.width = "93px";
+
+viewButton.style.flex = "1";
+
+                viewButton.style.flex = "1";
 
                 viewButton.addEventListener("click", function () {
                     zoomImage(page.image, "");
@@ -593,184 +619,39 @@ imageButtonsRow.style.flexWrap = "nowrap";
                 imageButtonsRow.appendChild(viewButton);
             }
 
+            // ADD TO BOOK REMARK
+            const bookRemarkButton = document.createElement("button");
+           bookRemarkButton.style.fontSize = "12px";
+bookRemarkButton.style.padding = "4px 8px";
+bookRemarkButton.style.height = "40px";
+bookRemarkButton.style.width = "93px";
 
+            bookRemarkButton.textContent = "Add to Book Remark";
+
+            styleActionButton(bookRemarkButton, "white", hex);
+           bookRemarkButton.style.border = "1px solid " + hex;
             
-// ADD TO BOOK REMARK
-const bookRemarkButton = document.createElement("button");
-bookRemarkButton.type = "button";
-bookRemarkButton.textContent = "Add to Book Remark";
 
-bookRemarkButton.style.background = "white";
-bookRemarkButton.style.color = hex;
-bookRemarkButton.style.border = "1px solid " + hex;
+            bookRemarkButton.style.flex = "1";
 
-bookRemarkButton.addEventListener("click", function () {
+            bookRemarkButton.addEventListener("click", function () {
 
-    const bookRemarkFiles = collections.filter(file =>
-        file.section === "Book Remark"
-    );
+                // USE EXISTING BOOK REMARK FOLDER PICKER
+                addSearchPageToBookRemark(number);
 
-    if (bookRemarkFiles.length === 0) {
-        alert("Please create a Book Remark file first.");
-        return;
-    }
-
-    // CREATE POPUP
-    const oldPopup = document.getElementById("bookRemarkSelectPopup");
-    if (oldPopup) oldPopup.remove();
-
-    const popup = document.createElement("div");
-    popup.id = "bookRemarkSelectPopup";
-
-    popup.style.cssText = `
-        position:fixed;
-        inset:0;
-        z-index:999999;
-        background:rgba(0,0,0,0.6);
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:20px;
-    `;
-
-    const box = document.createElement("div");
-
-    box.style.cssText = `
-        background:white;
-        color:#172b46;
-        width:100%;
-        max-width:340px;
-        padding:20px;
-        border-radius:14px;
-        box-sizing:border-box;
-    `;
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Add to Book Remark";
-
-    const description = document.createElement("p");
-    description.textContent = "Choose a folder:";
-
-    const select = document.createElement("select");
-
-    select.style.cssText = `
-        width:100%;
-        padding:12px;
-        margin:10px 0 18px;
-        border:1px solid #ccc;
-        border-radius:8px;
-        box-sizing:border-box;
-        background:white;
-        color:#172b46;
-    `;
-
-    bookRemarkFiles.forEach(file => {
-        const option = document.createElement("option");
-        option.value = file.id;
-        option.textContent = file.name;
-        select.appendChild(option);
-    });
-
-    const addButton = document.createElement("button");
-    addButton.type = "button";
-    addButton.textContent = "Add Page";
-
-    addButton.style.cssText = `
-        width:100%;
-        padding:12px;
-        background:#2878c8;
-        color:white;
-        border:none;
-        border-radius:8px;
-        margin-bottom:8px;
-        font-weight:bold;
-    `;
-
-    addButton.addEventListener("click", function () {
-
-        const selectedFile = collections.find(file =>
-            file.id === select.value &&
-            file.section === "Book Remark"
-        );
-
-        if (!selectedFile) {
-            alert("Folder not found.");
-            return;
-        }
-
-        if (!Array.isArray(selectedFile.pages)) {
-            selectedFile.pages = [];
-        }
-
-        const pageNumber = String(number);
-
-        if (!selectedFile.pages.some(saved =>
-            String(saved) === pageNumber
-        )) {
-            selectedFile.pages.push(pageNumber);
-        }
-
-        saveCollections();
-
-        popup.remove();
-
-        renderSectionFiles(
-            "Book Remark",
-            "bookRemarkCollectionsList"
-        );
-
-        alert("Page added to " + selectedFile.name);
-    });
-
-    const cancelButton = document.createElement("button");
-    cancelButton.type = "button";
-    cancelButton.textContent = "Cancel";
-
-    cancelButton.style.cssText = `
-        width:100%;
-        padding:12px;
-        background:#e8eef5;
-        color:#173b63;
-        border:none;
-        border-radius:8px;
-    `;
-
-    cancelButton.addEventListener("click", function () {
-        popup.remove();
-    });
-
-    box.appendChild(heading);
-    box.appendChild(description);
-    box.appendChild(select);
-    box.appendChild(addButton);
-    box.appendChild(cancelButton);
-
-    popup.appendChild(box);
-    document.body.appendChild(popup);
-});
-
-imageButtonsRow.appendChild(bookRemarkButton);
-
-            
-            
-            
-           row.appendChild(imageButtonsRow);
-            
+            });
 
             imageButtonsRow.appendChild(bookRemarkButton);
 
-            list.appendChild(row);
+            row.appendChild(imageButtonsRow);
 
+            list.appendChild(row);
         });
 
         return;
     }
 
-
-    // =================================
     // SHOW SEVEN COLOUR GROUPS
-    // =================================
-
     Object.entries(starColours).forEach(([colour, hex]) => {
 
         const savedPages = Object.keys(starredPages)
@@ -792,17 +673,17 @@ imageButtonsRow.appendChild(bookRemarkButton);
         button.style.cursor = "pointer";
         button.style.padding = "8px";
 
-        const heading = document.createElement("strong");
+        const groupHeading = document.createElement("strong");
 
-        heading.textContent = "★ " + colour;
-        heading.style.color = hex;
+        groupHeading.textContent = "★ " + colour;
+        groupHeading.style.color = hex;
 
         const count = document.createElement("span");
 
         count.textContent = savedPages.length + " pages";
         count.style.float = "right";
 
-        button.appendChild(heading);
+        button.appendChild(groupHeading);
         button.appendChild(count);
 
         button.addEventListener("click", function () {
@@ -814,6 +695,7 @@ imageButtonsRow.appendChild(bookRemarkButton);
 
     });
 }
+
 
 
 
@@ -957,6 +839,9 @@ function showSearchPageFolderPicker(section, pageNumber) {
         justify-content:center;
         padding:18px;
     `;
+    
+    
+    
 
     const box = document.createElement("div");
 
@@ -1126,10 +1011,11 @@ function showSearchPageFolderPicker(section, pageNumber) {
                 );
             }
         });
+saveCollections();
 
-        saveCollections();
-        popup.remove();
+document.body.classList.remove("book-remark-popup-open");
 
+popup.remove();
         alert(
             "No. " + pageNumber +
             " updated in " + section + "."
