@@ -859,6 +859,10 @@
     "words": ["T", "M"],
     "image": "images/ZBC.159.jpg"
   },
+
+
+
+
 {
     "number": 160,
     "words": ["T", "M"],
@@ -1066,263 +1070,1063 @@
     "image": "images/ZBC.199(B).jpg"
   },
 
-
-
 {
-    "number":200 ,
+    "number": 200,
     "words": ["T", "M"],
     "image": "images/ZBC.200.jpg"
   },
+
+
 {
     "number": 201,
-    "words": ["T", "M"],
+    "words": ["TOPA KONG PAI DING HI","HERE, SAVIOUR, WE WOULD COME","Topa kong paiding hi na teel sa lampi ah nongsawlna bang bang in...","Topa' ni"],
     "image": "images/ZBC.201.jpg"
   },
 {
     "number": 202,
-    "words": ["T", "M"],
+    "words": ["AW, LUNGDAMNA NI","O HAPPY DAY","Lungdam huai hi nang kong teel hi keimah hong hon ka Pasian aw..., C: Kanuam hi ka nuam hi Zeisu'n ka mawh hong phel zo hi...","Tuiphumna "],
     "image": "images/ZBC.202.jpg"
   },
 {
     "number":203 ,
-    "words": ["T", "M"],
+    "words": ["THUHILH KIZA LAI TOPA","O GOD, THY SUMMONS STILL IS HEARD","Galile tui gei a na thuhilhna ki za lai hi mi tampi in...","Tuiphumna "],
     "image": "images/ZBC.203.jpg"
   },
 {
     "number":204 ,
-    "words": ["T", "M"],
+    "words": ["KHASIANGTHO HONG LUANGSUK","DOWN TO THE SECRET WAVE","Khasiangtho hong luang suk Topa nuntakna puak a mah zuan te'n ...","Tuiphumna "],
     "image": "images/ZBC.204.jpg"
   },
 {
     "number":205 ,
-    "words": ["T", "M"],
+    "words": ["NUNTAKNA KHOMUN","BREAK THOU THE BREAD OF LIFE","Nuntakna khomun kei hong pia'n Topa..., Topa aw Khasiangtho kei hong puak in keima mit khua mulo vak sak ding in na thuthuk Laisiangtho hong tel sak ding...","Nekkhawm la"],
     "image": "images/ZBC.205.jpg"
   },
 {
     "number": 206,
-    "words": ["T", "M"],
+    "words": ["BANGDANG HILO ZEISU' SI HI!","NOTHING BUT THE BLOOD OF JESUS!","Bangin ka mawh sawp siang thei bangdang hilo Zeisu'..., C: Manpha hi hong luang si vuuk bang hong ngo...","Nekkhawm la"],
     "image": "images/ZBC.206.jpg"
   },
 {
     "number": 207,
-    "words": ["T", "M"],
+    "words": ["KA NUNTAKNA KONG PIA","I GAVE MY LIFE FOR THEE","Nangmah tat khiat nading nun na nangah na ding kei nuntak na..., Dawigam sung pan nangmah kong hot khiat na'ng in ah...","Nekkhawm la"],
     "image": "images/ZBC.207.jpg"
   },
 {
     "number":208 ,
-    "words": ["T", "M"],
+    "words": ["KEI NONG PHAWK DEN NA'NG UN","IN REMEMBRANCE OF ME","Nong hehpihna lian hang kong phat uh hi Topa tua in..., C: Nang nong vaikhaksa mah bang in Topa tuni'n na ankuang kong...","Nekkhawm la"],
     "image": "images/ZBC.208.jpg"
   },
 {
     "number":209 ,
-    "words": ["T", "M"],
+    "words": ["I TOPA' HONG ITNA LAMDANG HI","GRACE, GREATER THAN OUR SIN","Ki seel zo nawn kei i mawna nin bang a om diam hong sawp zo..., C: Hong hehpihna I mawhna hong maisak siang sak hi...","Nekkhawm la"],
     "image": "images/ZBC.209.jpg"
   },
 {
     "number": 210,
-    "words": ["T", "M"],
+    "words": ["ZANKIM A TO-A OLIVE MUALTUNG"," 'TIS MIDNIGHT; AND ON OLIVE'S BROW","Zankim a ta a Olive mual tung ak si tang...","Nekkhawm la"],
     "image": "images/ZBC.210.jpg"
   },
 {
     "number": 211,
-    "words": ["T", "M"],
+    "words": ["HUIHPI NAKPI A NUN SIM IN","FROM EVERY STORMY WINDS THAT BLOWS","Huihpi nak pi... dahna tuibang a khan sim in zuatding tawldam huai lung...","Nekkhawm la"],
     "image": "images/ZBC.211.jpg"
   },
 {
     "number": 212,
-    "words": ["T", "M"],
+    "words": ["BUHLOM TE KHAWM IN","BRINGING IN THE SHEAVES","Zingsang tung ding hi ki itna khai ci tuh in..., C: Buhlom te khawm... lungdamna tawh buhlom te i khawm ding hi...","a nasepna"],
     "image": "images/ZBC.212.jpg"
   },
 {
     "number":213 ,
-    "words": ["T", "M"],
+    "words": ["TUU TE HONG PAIPIH'N","BRING THEM IN","Ngai un gamlak khuamial sung ah tuucing pa' aw..., C: Hong paipih'n..khialhna mun pan in hong paipih'n...","a nasepna"],
     "image": "images/ZBC.213.jpg"
   },
 {
     "number":214 ,
-    "words": ["T", "M"],
+    "words": ["ZEISU HONG TUN MA TENG","WE'LL WORK TILL JESUS COMES","Gimna sungpan lamet gam nuam cik ciang ka tung ding hiam..., C: Zeisu hong tun ma teng Zeisu hong tun...","a nasepna"],
     "image": "images/ZBC.214.jpg"
   },
 {
     "number": 215,
-    "words": ["T", "M"],
+    "words": ["TOPA' HONG SAPNA NGAI IN","THE MASTER'S CALL","Topa' hong sapna tu in ngai in buh at ding in hong sam..., C: Topa' min in na mailam nawt un itna deihsakna tawh ","a nasepna"],
     "image": "images/ZBC.215.jpg"
   },
 {
     "number": 216,
-    "words": ["T", "M"],
+    "words": ["AN LATE KAW'H OM","WHERE ARE THE REAPERS","Mawhna lo sung ah a om teng buhlom..., C: An la te kaw'h om? kua hong kuan nuam? anlak pawi sung ah kua ...","a nasepna"],
     "image": "images/ZBC.216.jpg"
   },
 {
     "number": 217,
-    "words": ["T", "M"],
+    "words": ["NASEM NILOH UN!","LABOUR ON!","Lo lai ah na sep ding a om lai ah ..., C: Nasem un... nopna pha na ngaih sun un Topa in thahatna a hong pia ding...","a nasepna"],
     "image": "images/ZBC.217.jpg"
   },
 {
     "number": 218,
-    "words": ["T", "M"],
+    "words": ["AKSI TAANG A OM DIAM?","WILL THERE BE ANY STARS?","Tuni in ah tua gamnuam ke'n ka ngaihsun hi..., C: Ka lung tung aksi taang aksi taang a om diam...","a nasepna"],
     "image": "images/ZBC.218.jpg"
   },
 {
     "number": 219,
-    "words": ["T", "M"],
+    "words": ["BANG DING NGAK NA HIAM?","WHY DO YOU WAIT!","U leh nau te'n bang ngak hiam? sawtpi bang ding khawl lai uh hiam?..., Lungsim khasiangtho' sawl na nangmah in theilo..., C: Bangding bang ding tun in hong pai lo hiam?","Hong sapna"],
     "image": "images/ZBC.219.jpg"
   },
 {
     "number": 220,
-    "words": ["T", "M"],
+    "words": ["HONG KIU, HONG KIU, KUA OM HIAM?","KNOCKING,KNOCKING, WHO IS THERE?"," Hong kiu hong kiu... khual zin pa in midik pa hi a mah bang na mu ngei maw!...","Hong sapna"],
     "image": "images/ZBC.220.jpg"
   },
 {
     "number": 221,
-    "words": ["T", "M"],
+    "words": ["TUNI ZEISU'N HONG SAM","TODAY THE SAVIOUR CALLS","Tuni Zeisu'n hong sam hong pai in ci..., Khasiangtho zong hongsam a mah...","Hong sapna"],
     "image": "images/ZBC.221.jpg"
   },
 {
     "number": 222,
-    "words": ["T", "M"],
+    "words": ["HONG THUM NGET-NGUT HI","TENDERLY PLEADING","Hin gim a mang mi aw hong ki hei in tuucing hoih pa'n hong sam.., C: Hong sam hiauhiau hi hong thum lailai hi tucing hoih Pa'n nang hong sam za in...","Hong sapna"],
     "image": "images/ZBC.222.jpg"
   },
 {
     "number": 223,
-    "words": ["T", "M"],
+    "words": ["HONG PAI UN","COME!","A zaknop huai penpen thu thu pha khat a om hi..., C: Hong pai un ka kiang.. lung kham van gik pua te ka kiang hong pai un...","Hong sapna"],
     "image": "images/ZBC.223.jpg"
   },
 {
     "number":224 ,
-    "words": ["T", "M"],
+    "words": ["HONG HONPA' KIANG AH HONG PAI MENG IN","COME TO THE SAVIOUR","C: Mawhna khialhna te siangtho nung ah Topa mai ah ki khop...","Hong sapna"],
     "image": "images/ZBC.224.jpg"
   },
 {
     "number": 225,
-    "words": ["T", "M"],
+    "words": ["PASIAN IN HONGSAM LAI","GOD IS CALLING YET","Pasian sap lai kaza kei diam?..., C: Hong sam lai aw za in... Pa in hong sam lai hong sam lai aw za un...","Hong sapna"],
     "image": "images/ZBC.225.jpg"
   },
 {
     "number": 226,
-    "words": ["T", "M"],
+    "words": ["NA KONGKHAK ZA HON IN","OPEN WIDE THE DOOR","Zeisu'n hong kiu nang hong sam lung gim mi kei kiang hong pai..., C: Na kong za hon in... a mah bek in hong gum thei na kong..","Hong sapna"],
     "image": "images/ZBC.226.jpg"
   },
 {
     "number": 227,
-    "words": ["T", "M"],
+    "words": ["TU NITAK NA CIAH DING HIAM?","ARE YOU COMING HOME TONIGHT?","Inn nong ciah diam vakthap mi? hong gum ding in..., C: Tu nitak na ciah ding hiam?.. khuamial sung pan khuavak na sung...","Hong sapna"],
     "image": "images/ZBC.227.jpg"
   },
 {
     "number":228 ,
-    "words": ["T", "M"],
+    "words": ["HONG HONPA IN HONG KUN","I HEAR THE SAVIOUR SAY","Hong honpa in hong kun na tha hat na neu hi..., C:  Zeisu'n loh khin ta a ma' tung ka ba si bang san sa ka mawhna...","Hong sapna"],
     "image": "images/ZBC.228.jpg"
   },
 {
     "number":229 ,
-    "words": ["T", "M"],
+    "words": ["OMNA OM LAI HI","YET THERE IS ROOM","Omna om lai tuuno inn pi sung ah..., C: Tu in tum in tum in omn om lai.","Hong sapna"],
     "image": "images/ZBC.229.jpg"
   },
 {
     "number":230 ,
-    "words": ["T", "M"],
+    "words": ["ZEISU' OMNA DING NA NEI HIAM?","HAVE YOU ANY ROOM FOR JESUS","Na mawhna tang a thuak Zeisu omna ding mun a om hiam?..., C: Topa Zeisu minthang kumpi a om na'ng mun tun bawl in...","Hong sapna"],
     "image": "images/ZBC.230.jpg"
   },
 {
     "number": 231,
-    "words": ["T", "M"],
+    "words": ["HONG PAI IN, MAWH NEI TE!","COME, SINNER, COME","Zeisu'n hong sam hiau lai in pai'n mawh nei te! nang a ding thu nget lai in pai in...","Hong sapna"],
     "image": "images/ZBC.231.jpg"
   },
 {
     "number": 232,
-    "words": ["T", "M"],
+    "words": ["A MAAN TAKPI","VERILY, VERILY","Hong gum Topa kei taang in si zo hi, mawh tan napen..., C: A maan takpi a nangkiangah kong cih in.. Pasian' tapa a um te maan takin a hing tawn tawntung ding hi","Hong sapna"],
     "image": "images/ZBC.232.jpg"
   },
 {
     "number": 233,
-    "words": ["T", "M"],
+    "words": ["NA KONGBIANG PUALAM KA DING HI","BEHOLD ME STANDING AT THE DOOR","Na kongbiang ah ding in ka om kongsa na za in hong en in..., C: ... kong lut ding hiam kong lut ding hiam? mawhnei te aw hong gen kik un","Hong sapna"],
     "image": "images/ZBC.233.jpg"
   },
 {
     "number": 234,
-    "words": ["T", "M"],
+    "words": ["LEITUNG KHUAVAK NA","THE LIGHT OF THE WORLD","Hih leitung mawhna khuamial bangin zing hi leitung khuavak na Zeisu hi..., C: No a ding in khuavaak a taang hi khuamial sung pan hong pai in ci...","Hong sapna"],
     "image": "images/ZBC.234.jpg"
   },
 {
     "number":235,
-    "words": ["T", "M"],
+    "words": ["KONGPI KIHONG SA IN OM A","THE GATE AJAR FOR ME","Kongpi kihong sa in om a a sungpan in a vaang pi..., C: Hi takpi zo diam? tua kong pi kei a ding a hon sa'n om maw...","Hong sapna"],
     "image": "images/ZBC.235.jpg"
   },
 {
     "number": 236,
-    "words": ["T", "M"],
+    "words": ["NANG LEH KEIMAH HONGSAM HI","SOFTLY AND TENDERLY JESUS IS CALLING","Maitai in damtak Zeisu in hong sam hi nang leh kei mah hong sam hi..., C: Inn ah ciah un gimna thuak te hong ciah un...","Hong sapna"],
     "image": "images/ZBC.236.jpg"
   },
 {
     "number":237 ,
-    "words": ["T", "M"],
+    "words": ["ZEISU IN HONG SAM HI","JESUS IS CALLING","Zeisu in itna tawh innah hong sam..., C: Tu ni'n hong sam tu ni'n hong sam Zeisu'n hong it man in...","Hong sapna"],
     "image": "images/ZBC.237.jpg"
   },
 {
     "number": 238,
-    "words": ["T", "M"],
+    "words": ["A UT KHEMPEUH TE!","WHOSOEVER WILL!","A za te khempeuh in hihthu tang ko un leitung khempeuh..., C: A ut khempeuh te.. cihna thu a mual a guam va thawn sak un...","Hong sapna"],
     "image": "images/ZBC.238.jpg"
   },
 {
     "number": 239,
-    "words": ["T", "M"],
+    "words": ["MAWHNEITE ZEISU'N NGAI HI","CHRIST RECEIVETH SINFUL MEN","Mawhneite Zeisu'n ngai hi hih thupha na thang sak un..., C: Sa sa un , sa kik kik un mawh nei te ...","Hong sapna"],
     "image": "images/ZBC.239.jpg"
   },
 {
     "number": 240,
-    "words": ["T", "M"],
+    "words": ["HONG GUM TOPA LUTSAK IN","LET THE SAVIOUR IN","Zinpa kong kiang ah om hi, lut sak in, tam veipi hong pai ...","Hong sapna"],
     "image": "images/ZBC.240.jpg"
   },
 {
     "number": 241,
-    "words": ["T", "M"],
+    "words": ["TAPA TAIMANG","THE PRODIGAL CHILD","Hong ciah'n hong ciah'n na lungsim gim zo hi..., C: Aw a taimang ta hong ciah'n...","Hong sapna"],
     "image": "images/ZBC.241.jpg"
   },
 {
     "number": 242,
-    "words": ["T", "M"],
+    "words": ["AMAH MUANG IN","ONLY TRUST HIM","Mawhna a nei te hong pai in Topa in hong hehpih..., C: Amah muang in a mah muang in tu in ah muang in...","Kisikna leh kikhelna"],
     "image": "images/ZBC.242.jpg"
   },
 {
     "number": 243,
-    "words": ["T", "M"],
+    "words": ["TOPA HONG CIAH NING","LORD, I'M COMING HOME","Pasian' kiang pan gamla ka pial ..., C: Hong ciah ing hong ciah ing vak khia nawn lo ding...","Kisikna leh kikhelna"],
     "image": "images/ZBC.243.jpg"
   },
 {
     "number": 244,
-    "words": ["T", "M"],
+    "words": ["KHIA UN","LAY IT DOWN","Mawhna nei te aw Zeisu'n hong sam a kiang ah pai un..., C: Khia un mawh nei te'n khia un Topa Zeisu' kiang khia un...","Kisikna leh kikhelna"],
     "image": "images/ZBC.244.jpg"
   },
 {
     "number": 245,
-    "words": ["T", "M"],
+    "words": ["NAMAWH PHEL NADING OM HI","THERE IS PARDON FOR YOU","Hong gum Topa min um in a kiang pai ni lungsim hong bawlthak sak ding hi..., C: Na mawh phelna ding om hi.. hong gum ding in Zeisu si zo hi","Kisikna leh kikhelna"],
     "image": "images/ZBC.245.jpg"
   },
 {
     "number": 246,
-    "words": ["T", "M"],
+    "words": ["GUPNA NGAH NA'NG BANG KA HIH DIAM?","WHAT SHALL I DO TOBE SAVED?","Gupna ngah na'ng bang ka hih diam? dahna sung ka kha vangik pua bang..., Khangno lungsim a bei ciang in gupkhiat..., Cinat in hong bawlsiat ciang in...","Kisikna leh kikhelna"],
     "image": "images/ZBC.246.jpg"
   },
 {
     "number": 247,
-    "words": ["T", "M"],
+    "words": ["PAI IN LA ZEISU' KIANG GEN IN","GO AND TELL JESUS","Zeisu' kiang pai in na mawhna gen in na nuntak na ding ..., C: Zeisu' kiang pai in na mawh na te gen in... a ma lam zuan in na mawh gen in Topa'n hong phel thei ding hi","Kisikna leh kikhelna"],
     "image": "images/ZBC.247.jpg"
   },
 {
     "number": 248,
-    "words": ["T", "M"],
+    "words": ["KONG PAI DING HI","I AM COMING","Dahna lungkham na tun ciang Topa' hong sapna ngai in..., C: Kei hong pai ning kong pai ding hi Topa' thupha sang ding in...","Kisikna leh kikhelna"],
     "image": "images/ZBC.248.jpg"
   },
 {
     "number": 249,
-    "words": ["T", "M"],
+    "words": ["NIHVEI NA SUAK KIK IN","YE MUST BE BORN AGAIN","U pa khat zan lai in Zeisu' kiang ah pai a gupna ngah na ding khuavak lampi dong hi...,C: Nihvei na suak kik in...","Kisikna leh kikhelna"],
     "image": "images/ZBC.249.jpg"
   },
 {
     "number": 250,
-    "words": ["T", "M"],
+    "words": ["LEITUNG AH KA TAWL HI","WEARY OF EARTH","Khialhna a nei gimna thuak mi ka hi vantung ah ka et leh..., ... na ling lukhu in kei' kumpi lukhu ka nuntak na ding na nun na ...","Kisikna leh kikhelna"],
     "image": "images/ZBC.250.jpg"
   },
+
+{
+    "number": 251,
+    "words": ["ZEISU' KIANG NA PAI HIAM?","HAVE YOU BEEN TO JESUS?","A siangtho ngah ding Zeisu kiang na pai hiam? Tuuno si tawh..., C: Tuuno a si pha tawh nangmah in na kisawp siang zo maw...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.251.jpg"
+  },
+{
+    "number": 252,
+    "words": ["KUMPIPA TAWH KA TONKHAWM HI","I WALK WITH THE KING","Dahna kha nen niam sung ka kawivak zo hi tu in lung nuam tak in..., C: Kumpi tawh tonkhawm Halelujah Kumpi tawh tonkhawm a min phat...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.252.jpg"
+  },
+{
+    "number": 253,
+    "words": ["LAMKHIAL TUU KA HI","THE WANDERING SHEEP","Lamkhial tuu ka hi tuu khumna ka deih kei hi hong cingpa' aw ka deih kei...","Kisikna leh kikhelna "],
+    "image": "images/ZBC.253.jpg"
+  },
+{
+    "number": 254,
+    "words": ["EN IN, HING TA IN!","LOOK AND THOU SHALL LIVE","Singlamteh tung a Zeisu en in nang a ding leh kei..., C: En in hing ta in.. nang a ding singtung sihna en in en in hing...","Kisikna leh kikhelna "],
+    "image": "images/ZBC.254.jpg"
+  },
+{
+    "number": 255,
+    "words": ["ZEISU KONG PAI","JESUS, I COME","Kei' dahna khuamial kol tan na pan Zeisu kong pai...ka natna pan nang dam na sung ah.., ... sang semsem leng to ning a tawh tung...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.255.jpg"
+  },
+{
+    "number": 256,
+    "words": ["KA NUN SUNG KA TAT KHIALHNA TE","THE MISTAKES OF MY LIFE","Ka nun sung ka tat khialhna tam zo a ka lungsim mawhna tam zaw..., .. thu nget na ah zong a zawngkhal pen..., .. meidawi a kiplo keima khe a tang kongpi lam..., C: Ka mawhna ka ginat loh na tampi ka phawk semsem ta...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.256.jpg"
+  },
+{
+    "number": 257,
+    "words": ["TOPA, KAZA NA AW","I HEAR THY WELCOME VOICE","Topa kaza na aw nang kiang a nong sap na..., C: Kong pai hi Topa, kong paihi tu in...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.257.jpg"
+  },
+{
+    "number": 258,
+    "words": ["I MAWHNA HANGIN ZEISU KAP MAW?","DID CHRIST O'ER SINNERS WEEP","Mihing' mawhna hang in i To Zeisu kap maw? mi khempeuh kap in om kei un...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.258.jpg"
+  },
+{
+    "number": 259,
+    "words": ["KAH HANG HONG GUM ZOLO","WEEPING WILL NOT SAVE ME","Kah hang hong gum zolo! khitui in kamai sawp zong kalau na..., Sep hang hong gum zolo!..., Ngak hang hong gum zolo!.., C: Zeisu kap kei tang ding si singkhuam tung ah khai na thuak...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.259.jpg"
+  },
+{
+    "number": 260,
+    "words": ["SINGLAMTEH KIANG KONG PAI HI","I AM COMING TO THE CROSS","Singlamteh kiang kong pai hi thaleh sum lo mit-taw pi..., C: Topa nangmah kong muang zo singlamteh tung si tuuno...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.260.jpg"
+  },
+{
+    "number": 261,
+    "words": ["KA HI BANGIN","JUST AS I AM","Ka hi bang in paulap nei lo kei aa ding na si luang sim loh..., ..kisia mit taw khua muh na hauh na  damna taw...,.. na Sin'n hong siang sak thei man in...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.261.jpg"
+  },
+{
+    "number": 262,
+    "words": ["HONG HONPA HONG PAI IN","COME, GREAT DELIVERER, COME!","Kong sapna ngai in tu'n hong hehpih in hong honpa hong pai in..., C: Ka va gam mang mual tung khua dam lak ah inn pan gamla pi ka pial...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.262.jpg"
+  },
+{
+    "number": 263,
+    "words": ["NA KHEMPEUH KHATVEI IN ZO HI","ONCE FOR ALL","Thukham sung pan suak ta nuam mah mah ing..., C: Cing ding hi mawh nei te'n um ta un cing ding hi u te nau te'n ...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.263.jpg"
+  },
+{
+    "number": 264,
+    "words": ["KALANI AH","AT CALVARY","Ki phat sak na'n kum sawt ka beisak kei a ding ki that..., C: Man piak loh hehpihna a liat leh mawhmai sakna ...","Kisikna leh kikhelna"],
+    "image": "images/ZBC.264.jpg"
+  },
+{
+    "number": 265,
+    "words": ["KHANG SUANGPI","ROCK OF AGES","Kei a ding tam khang suangpi nangma sung kong beel..., Ka khut in ka sep na tawh thukham' deihna..., Khut sung bangmah keng lo pi...","Lawpna leh sepna"],
+    "image": "images/ZBC.265.jpg"
+  },
+{
+    "number": 266,
+    "words": ["PHA TAKPI DO IN","FIGHT THE GOOD FIGHT","A pha takpi in na do in Zeisu'n lung khauhna hong pia ding nuntaak na pha takpi...","Lawpna leh sepna"],
+    "image": "images/ZBC.266.jpg"
+  },
+{
+    "number": 267,
+    "words": ["NITAANG KHUAVAAK LUT SAK IN","LET THE SUNSHINE IN","I gal te'n ah hong zo ding ci'n na lau hiam? pualam khua mial..., C: Nitaang khuavaak lutsak in... khuavaak kongvang te khempeuh hong in la...","Lawpna leh sepna"],
+    "image": "images/ZBC.267.jpg"
+  },
+{
+    "number": 268,
+    "words": ["A SANG NA LAM KA KAH TO HI","HIGHER GROUND","A sangnalam ka kahto hi nisim a thak..., C: Topa aw hong domto inla ka muh ngei naailoh van zang ah...","Lawpna leh sepna"],
+    "image": "images/ZBC.268.jpg"
+  },
+{
+    "number": 269,
+    "words": ["HONG HINGKIK SAK IN","REVIVE US AGAIN","Hong phat ung Topa! kite nong it man in..., C: Halleluhjah nangma min thang Hallelujah Amen... hong hing kik sak in","Lawpna leh sepna"],
+    "image": "images/ZBC.269.jpg"
+  },
+{
+    "number": 270,
+    "words": ["TOPA' NASEM DING MI TAM KISAM","THY WORK, O GOD, NEEDS MANY HANDS","Topa Pasian na na sem ding mitam kisam tawntung tuate in sem khin zolo...","Lawpna leh sepna"],
+    "image": "images/ZBC.270.jpg"
+  },
+{
+    "number": 271,
+    "words": ["SI-A KHUTGUAK MASUAN DING MAW?","MUST I FO AND EMPTY HANDED?","Si-a khut guak masuan ding maw? Topa mu ding hi bang in?..., C: Si ding a khutguak  masuan kei hong honpa' maimu ding maw...","Lawpna leh sepna"],
+    "image": "images/ZBC.271.jpg"
+  },
+{
+    "number": 272,
+    "words": ["SEP DING KA TAVUAN","Sepding ka neih tavuan Pasian' minthan sak ding gumkhia thei si ngei lo...","Lawpna leh sepna"],
+    "image": "images/ZBC.272.jpg"
+  },
+{
+    "number": 273,
+    "words": ["A SIA DING HONKHIA IN","RESCUE THE PERISHING","A sia ding honkhia in a si ding don in mawhna leh sihna pan..., ..sang lai dinghi a mau kisik peuh leh... , .. itna tawh vasu in phong leng dam tak in...","Lawpna leh sepna"],
+    "image": "images/ZBC.273.jpg"
+  },
+{
+    "number": 274,
+    "words": ["NA SEM UN!","TO THE WORK!","Na sem un nasem un Pasian' sawltaak hi hang..., C: ..lam en un thu ngen un Topa hongpai ma teng sem ...","Lawpna leh sepna"],
+    "image": "images/ZBC.274.jpg"
+  },
+{
+    "number": 275,
+    "words": ["SINGLAMTEH DIAL PEINA","THE BANNER OF THE CROSS","Kumpipa' galkap te'n a et ding in ah dialpeina khat.., C: Pai ta un mai nawt un Zeisu a ding khempeuh pai un..., Leitung tuitung mite' omna khempeuh ah...","Lawpna leh sepna"],
+    "image": "images/ZBC.275.jpg"
+  },
+{
+    "number": "276(A)",
+    "words": ["HIAH OM ING, HONG SAWL IN","Here am I , send me","Topa' hong sapna ngai in tu ni'n kua pai in sem ding?..., Tua tuipi na kaan zawh kei leh lawki te gam na tung ding...","Lawpna leh sepna"],
+    "image": "images/ZBC.276(A).jpg"
+  },
+{
+    "number": "276(B)",
+    "words": ["HIAH OM ING, HONG SAWL IN","Here am I , send me","Topa' hong sapna ngai in tu ni'n kua pai in sem ding?..., Tua tuipi na kaan zawh kei leh lawki te gam na tung ding...","Lawpna leh sepna"],
+    "image": "images/ZBC.276(B).jpg"
+  },
+{
+    "number": 277,
+    "words": ["ZION KHUA I PAI HI","WE ARE MARCHING TO ZION","Topa' it teng pai ni lang sakni i nuamna..., C: ... a kilawm khua phapi Zion i tun mateng kah toto..., Vantung gam sung tunma khamkhua sung siik ma in...","Lawpna leh sepna"],
+    "image": "images/ZBC.277.jpg"
+  },
+{
+    "number": 278,
+    "words": ["SINGLAMTEH GALKAP","A SOLDIER OF THE CROSS","Singlamteth galkap ka hi hiam? Topa' nung zui hi hiam?..., C: Kei tang ding a si mipa a min pha tawh do ding...","Lawpna leh sepna"],
+    "image": "images/ZBC.278.jpg"
+  },
+{
+    "number": 279,
+    "words": ["ZEISU KIA'N SINGLAMTEH PUA A","MUST JESUS BEAR THE CROSS ALONE?","Zeisu kia'n singlamteh pua a guakpai ding maw lei mi hilo mikim' puak ding om..., A ki khenlet Zeisu' khe kiang limlang suangphah tung ah...","Lawpna leh sepna"],
+    "image": "images/ZBC.279.jpg"
+  },
+{
+    "number": 280,
+    "words": ["MAI NAWT UN","ONWARD GO","I Topa Pasian muang in mainawt un..., Kham khaici hong pia zo hi..., ","Lawpna leh sepna"],
+    "image": "images/ZBC.280.jpg"
+  },
+{
+    "number": 281,
+    "words": ["AT HUN CIANG BANG A CI DIAM?","WHAT SHALL THE HARVEST BE?","Ki itna khaici zingsang vawh uh ni sun lai tak in zong na suan un..., Khaici kimkhat linglak ah kia hi khaici kimkhat leihoih ah kia hi..., C: At hun ciang bang a ci diam at hun... sun a hi zong zan a hi zong vawh un...","Lawpna leh sepna"],
+    "image": "images/ZBC.281.jpg"
+  },
+{
+    "number": "282(A)",
+    "words": ["KIDAWM IN GAMTA IN","CHRISTIAN, WALK CAREFULLY","Kidawm in gamta in lauhuai na nai khuzin na ah launa.., ..thu ngen in gamta in na puk kha ding","Lawpna leh sepna"],
+    "image": "images/ZBC.282(A).jpg"
+  },
+{
+    "number": "282(B)",
+    "words": ["KIDAWM IN GAMTA IN","CHRISTIAN, WALK CAREFULLY","Kidawm in gamta in lauhuai na nai khuzin na ah launa.., .. Tapidaw lim tak pai.. launa hong nai.., Tapidaw ngen in pai na puk zel hang","Lawpna leh sepna"],
+    "image": "images/ZBC.282(B).jpg"
+  },
+{
+    "number": 283,
+    "words": ["ZUI LAI NING","FOLLOW ON","Paak tampi a om tui a pha takpi luan na mual kuam ah hong ..., C: Kong zui ding hi Zeisu kong zui ding hi gamlapi gam...", "Lawpna leh sepna"],
+    "image": "images/ZBC.283.jpg"
+  },
+  
+{
+    "number": 284,
+    "words": [",HONG MU SAK IN NANGMA THUMAAN","OPEN MY EYE THAT I MAY SEE","Hong musak in nangma' thuman kei a ding na koih sa thu te..., .. tua hi leh thu tampi ka zak hang leng mang..., ..ka lungsim hong puahsak hon sak ta'n...","Lawpna leh sepna"],
+    "image": "images/ZBC.284.jpg"
+  },
+{
+    "number": 285,
+    "words": ["A NAI A GAMLA LO TE AH","A CALL FOR REAPERS","A nai a gamla lo te ah anvui te minzo ta hi..., Kuan meng un Topa sawltak te an vui te..., C: Topa aw kote' hong thuum na hong ngai in an nei Topa...","Lawpna leh sepna"],
+    "image": "images/ZBC.285.jpg"
+  },
+{
+    "number": 286,
+    "words": ["SEM UN KHUA HONG MIAL DING HI","WORK, FOR THE NIGHT IS COMING","Sem un khua hong mial ding hi zingsang tung in sem un..., .. mihing nasep ki zawh hun zan hong tung ding hi","Lawpna leh sepna"],
+    "image": "images/ZBC.286.jpg"
+  },
+{
+    "number": 287,
+    "words": ["THUMAAN NGAM, HANG NGAM IN","DARE TO BE BRAVE, DARE TO BE TRUE","Laulo hang in thumaan ngam in thumaan hanciam Topa nang tawh om hi..., C: Do in galkap siam do in hang tak...","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.287.jpg"
+  },
+{
+    "number": 288,
+    "words": ["DANZILA PAWL TE","DANIEL'S BAND","Thukham bang zui ding in ah guihtheih khamtheih zu..., C: Khat guak om hanginah Danzila  bang in","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.288.jpg"
+  },
+{
+    "number": 289,
+    "words": ["MAWHNA' ZOL ZUI KEI IN","Mawhna zol zui kei in na zuih leh khial ding..., Kholhpih gilo peel in kam hoihlo zang ke'n..., C: Hong huhna ding thu ngen in tha hongpia hongkem ding hi.. ","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.289.jpg"
+  },
+{
+    "number": 290,
+    "words": ["ZEISU TAWH PAI PEUH LENG","IF JESUS GOES WITH ME","Launa namkim om na mualkuam thukpi a hi zong..., C: Kong zui ding hi Zeisu kong zui ding hi...,  Midang te in a mau' vangik pua in a om lai...","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.290.jpg"
+  },
+{
+    "number": 291,
+    "words": ["DO NI LOH IN","HOLD THE FORT","Aw, lawmte dial pei en un vantung a a khai hong huh ding..., C: Galdo in tu'n ka hong pai ding Zeisu dial hong lak a thupha tawh...","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.291.jpg"
+  },
+{
+    "number": 292,
+    "words": ["GALVAN A TAWI TANGVAL","ONLY AN ARMOUR BEARER","Gal van a tawi tangval te i hih ciang in kumpipa' thupiak aw i ngai ding hi..., C: Kuan ci kiko na aw na ngai ta un en un a zawngkhal  mi te lung kia hi...","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.292.jpg"
+  },
+{
+    "number": 293,
+    "words": ["DING UN, DING UN, ZEISU' MI!","STAND UP, STAND UP FOR JESUS!","Dingun ding un..., ..Pasian' thu galvan bang in silh in, vil in thu ngen..., ..pasal kisa teng kuan un gal te a tam hang in...","Thumaanna leh hanciamna "],
+    "image": "images/ZBC.293.jpg"
+  },
+{
+    "number": 294,
+    "words": ["I PASIAN MAI NAWT HI","OUR GOD IS MARCHING ON","Minthanna tawh Topa hong pai na ka mit in mu khin zo..., C: Minthang minthang Hallelujah... i Pasian mai nawt hi","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.294.jpg"
+  },
+{
+    "number": 295,
+    "words": ["GAL DONA AWNG UN","SOUND THE BATTLE CRY","Gal dona awng un gal nai zo en un Topa' dial khai un..., C: Khai leh ding un dial kii hong ki khawm un limtak ki ging...","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.295.jpg"
+  },
+{
+    "number": 296,
+    "words": ["I LUNGNUAM HI ZEISU MUANG LENG","TIS SO SWEET TO TRUST IN JESUS","I lungnuam hi Zeisu muang leng a ma hong gen bang um leng..., C: Zeisu Zeisu ke'n ka muang hi a muan huai na thei zo ing..., ..hong Honpa aw a tawp dong in nong om pih...","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.296.jpg"
+  },
+{
+    "number": 297,
+    "words": ["TOPA' LAM AH KUA PANG DING?","WHO IS ON THE LORD SIDE","Topa' lam kuapang ding ana kuan sem ding kua in a mah huh ding... Topa' lam ah i pang Gumpa ko nang aa","Thumaanna leh hanciamna"],
+    "image": "images/ZBC.297.jpg"
+  },
+{
+    "number": 298,
+    "words": ["KEI KA SINGLAMTEH ZEISU'N PUA KHIN","JESUS, I MY CROSS HAVE TAKEN","Zeisu'n puaksak ka singlamteh vangik khia'n a mah ka zui cih..., Sim mawh bawlsiat ka thuak ciang nang' ang hong tun tua te hi... ","Thungetna leh vilna"],
+    "image": "images/ZBC.298.jpg"
+  },
+{
+    "number": 299,
+    "words": ["MI NAMKIM TE' PA LEH TOPA","DEAR LORD AND FATHER OF MANKIND","Minam kim te' Pa leh Topa ka hai tuntun uh tawh...","Thungetna leh vilna"],
+    "image": "images/ZBC.299.jpg"
+},
+
+
+{
+    "number": 300,
+    "words": ["HONG IT ZAW NING","MORE LOVE TO THEE","Ni dang leitung nopna ka lung gulh pen tu in kongdeih nang mah..., Dahna natna thuak hang phamawh sa lo...","Thungetna leh vilna"],
+    "image": "images/ZBC.300.jpg"
+  },
+{
+    "number": 301,
+    "words": ["SIAN' THO NA'NG HUN ZANG IN","TAKE TIME TO BE HOLY","Siantho na'ng hun zang in thu ngen zelzel in ..., ..a ma lim lang sak in nang tat na pan in..., .. vantung nasem ding in siam ding sawt lo in.","Thungetna leh vilna"],
+    "image": "images/ZBC.301.jpg"
+  },
+{
+    "number": "302(A)",
+    "words": ["THUNGETNA IN LUNGSIM SUNG A","PRAYER IS THE SOUL'S SINCERE DESIRE","...mei bang honglum sak awm sung ah deihna lian pen a hi, Khuisat a khitui luan na zong thungetna mah a hi..., ... vantungmi te nuam la kiko en vaw thu...","Thungetna leh vilna"],
+    "image": "images/ZBC.302(A).jpg"
+  },
+{
+    "number": "302(B)",
+    "words": ["THUNGETNA IN LUNGSIM SUNG A","PRAYER IS THE SOUL'S SINCERE DESIRE","...mei bang honglum sak awm sung ah deihna lian pen a hi, Khuisat a khitui luan na zong thungetna mah a hi..., ... vantungmi te nuam la kiko en vaw thu...","Thungetna leh vilna"],
+    "image": "images/ZBC.302(B).jpg"
+  },
+{
+    "number": 303,
+    "words": ["NANG TAWH NAI ZAW NUAM ING!","NEARER, MY GOD TO THEE!","... singlamteh thuak ta leng hong domto aw..., Zakoh bang ka vak a nitum ta hang khuamial a suangtum bek ka lukham hang...","Thungetna leh vilna"],
+    "image": "images/ZBC.303.jpg"
+  },
+{
+    "number": 304,
+    "words": ["HONG PAISAN KE'N","PASS ME NOT","Hong paisan ke'n migi Topa kong thum hong ngai..., C: ... midang te' kiang naban bang mah kei hong kheng kei in","Thungetna leh vilna"],
+    "image": "images/ZBC.304.jpg"
+  },
+{
+    "number": 305,
+    "words": ["KEIMAH ZONG","EVEN ME","Hong gum Topa thupha piak na'ng guahzu ding thu kiza hi..., C: Keimah zong keimah zong keizong guah hongkha sak in","Thungetna leh vilna"],
+    "image": "images/ZBC.305.jpg"
+  },
+{
+    "number": 306,
+    "words": ["A HOIH HUAN SUNG THUNGETNA","THE BEAUTIFUL GARDEN OF PRAYER","Zeisu hong ngak na huan sung khat om..., C: Aw a hoih huansung, huansung thungetna a hi... ","Thungetna leh vilna"],
+    "image": "images/ZBC.306.jpg"
+  },
+{
+    "number": 307,
+    "words": ["LAWM HOIH ZEISU I NEI HI","WHAT A FRIEND WE HAVE IN JESUS","I mawhna leh idahna teng a puakhai ding Zeisu i lawm..., Ze et bawlsiat a hi zong in lungkhamna khat peuh om maw...","Thungetna leh vilna"],
+    "image": "images/ZBC.307.jpg"
+  },
+{
+    "number": "308(A)",
+    "words": ["TOPA AW, KEI HONG MANGNGILH KEI IN","REMEMBER ME","Kei honghonpa a si luang in ka Kumpi hong si maw..., C: Nang tung kong thuman zawh na'ng in Topa kei hong huh in...","Thungetna leh vilna"],
+    "image": "images/ZBC.308(A).jpg"
+  },
+{
+    "number": "308(B)",
+    "words": ["KEI HONGHONPA A SI LUANG IN","ALAS! AND DID MY SAVIOUR BLEED?","Kei hong hon... tangteel bang bek keima a ding a lungtang hong zang maw, ... lungdamna tawh lung nehno in kha khi...","Thungetna leh vilna"],
+    "image": "images/ZBC.308(B).jpg"
+  },
+{
+    "number": 309,
+    "words": ["NANG KONG DEIH TAWNTUNG HI","I NEED THEE EVERY HOUR","Nang kong deih tawntung hi migi ka To lungnopna hong pia thei..., C: ... thupha hong pia'n Topa aw nang kong zuan hi.","Thungetna leh vilna"],
+    "image": "images/ZBC.309.jpg"
+  },
+{
+    "number": 310,
+    "words": ["NANG KIANG AH","CLOSE TO THEE","Hin na tawntung Topa Pasian lawmte sang ka it zaw hi vantung lam ka zon laitak..., ..min thang thu ka ngen kei hi..., ..tuipi gal ah hong kha in... ","Thungetna leh vilna"],
+    "image": "images/ZBC.310.jpg"
+  },
+{
+    "number": 311,
+    "words": ["NANGDEIHNA BANG HI TA HEN","THY WILL BE DONE","Ka Topa aw nangma kiang ah lampi haksa paikhawm lai ah hong cisak thei in nang deihna bang hi...","Thungetna leh vilna"],
+    "image": "images/ZBC.311.jpg"
+  },
+{
+    "number": 312,
+    "words": ["NISIM IN, NAI SIM IN","EVERY DAY AND HOUR","Topa bek hong phel thei hi keimah in ah nakiang ka bel hi..., C: Nisim in naisim in sipha than na thei sak in hehpih a nong itna tawh...","Thungetna leh vilna"],
+    "image": "images/ZBC.312.jpg"
+  },
+{
+    "number": 313,
+    "words": [" NANG A DING, THU KA NGEN HI","I AM PRAYING FOR YOU","Honggum Topa in kei aa ding thungen hi..., C: Nang a ding thu ka ngen hi nang a ding thu ka ngen hi...","Thungetna leh vilna"],
+    "image": "images/ZBC.313.jpg"
+  },
+{
+    "number": 314,
+    "words": ["THUNGET HUN NUAM","SWEET HOUR OF PRAYER","... dahna hongtun ciang thungen le'ng ka lungsim hong nuam tuam sak a..., ...ka len toh ciang kha ning mang pha...","Thungetna leh vilna"],
+    "image": "images/ZBC.314.jpg"
+  },
+{
+    "number": 315,
+    "words": ["THU NGETNA HUN PHA"," 'THIS THE BLESSED OF PRAYER","Thungetna hunpha hi a lungsim i niam khiat ciang..., C: Thungetna hun nuam hun nuam thungetna...damna zatui hi pah","Thungetna leh vilna"],
+    "image": "images/ZBC.315.jpg"
+  },
+{
+    "number": 316,
+    "words": ["THUM LO IN NGAK IN","WAIT, AND MURMUR NOT!","Lung gim mi a inn nuam om hi lungkhamna gimna te gal ah..., C: Ngak in thuak in thum lo in ngak in...","Thungetna leh vilna"],
+    "image": "images/ZBC.316.jpg"
+  },
+{
+    "number": 317,
+    "words": ["HONG GUM TOPA NGAI IN","O MY SAVIOUR, HEAR ME","Honggum Topa ngai in nakiang kong nai hi ka leiba... na minpha tawh mawh phel na nang kong up ciang ka ngah hi...","Thungetna leh vilna"],
+    "image": "images/ZBC.317.jpg"
+  },
+{
+    "number": 318,
+    "words": ["HALLELUJAH KHIN ZO","HALLELUJAH! 'TIS DONE","Gup khiatna ngah ding Pasian in thu hong ciam zo a ma Tapa Zeisu'..., C:... a ma' sisan in kei hong gum khia khinzo ta","Upna leh lametna"],
+    "image": "images/ZBC.318.jpg"
+  },
+{
+    "number": 319,
+    "words": ["VANTUNG MITE'N HONG PUA","CARRIED BY THE ANGELS","Sum hau pa a inn pha bel kongkhak kiang ah Topa Pasian' ta khat a tu hi..., C: A nopna sung ah vantungmi te'n pai pih van kim lai ah lasa...","Upna leh lametna"],
+    "image": "images/ZBC.319.jpg"
+  },
+{
+    "number": 320,
+    "words": ["A KIP SUANGPI","THE SOLID ROCK","Keimah ka muan na a bulpi Zeisu' si leh sianthona hi..., C: Keima din na Zeisu suangpi omna dang teng sehnel bang hi...","Upna leh lametna"],
+    "image": "images/ZBC.320.jpg"
+  },
+{
+    "number": 321,
+    "words": ["THU CIAMNA PHA MUANG NING","STANDING ON THE PROMISES","Topa thuciam na pha muang tak in um ning..., C: Muang in om ning honggum Topa Pasian' thuciam na pha muang ning...","Upna leh lametna"],
+    "image": "images/ZBC.321.jpg"
+  },
+{
+    "number": 322,
+    "words": ["ZEISU BEK'N NUAMNA HONG PIA THEI!","NONE BUT CHRIST CAN SATISFY!","Aw Topa Zeisu kei lungsim na thu ka up man a..., C: Tuni Zeisu sim loh in ah deihna dang om lo pi","Upna leh lametna"],
+    "image": "images/ZBC.322.jpg"
+  },
+{
+    "number": 323,
+    "words": ["KE'N KA MUANG HI","FULLY TRUSTING","Topa thu kiciam na thei a up khialh na ka pia ding hiam?..., C: A ki cing hi a thupha pi keimah in ah ka um hi...","Upna leh lametna"],
+    "image": "images/ZBC.323.jpg"
+  },
+{
+    "number": 324,
+    "words": ["UM UN!","TRUST ON!","Um un a um te'n um un galdo na a sawt hang nangma zawh theih na ding..., C: Um un..khuamial a lau huai hang.. khua hong vak dek ta hi","Upna leh lametna"],
+    "image": "images/ZBC.324.jpg"
+  },
+{
+    "number": 325,
+    "words": ["SINGLAMTEH'N INN LAM HONG HILH","THE WAY OF THE CROSS LEADS HOME","Singlamteh lam tawn in ka ciah kul ding hi Topa' totsa lampi mah...,C: Singlamteh'n inn lam hong hilh... mailam kapai ciang in nuam semsem ding...","Upna leh lametna"],
+    "image": "images/ZBC.325.jpg"
+  },
+{
+    "number": 326,
+    "words": ["PASIAN' HEHPIHNA ZAI MAHMAH HI","THERE'S WIDENESS IN GOD'S MERCY","Pasian' hehpihna zai lua hi tuipi lian bang in zai hi...","Upna leh lametna"],
+    "image": "images/ZBC.326.jpg"
+  },
+{
+    "number": 327,
+    "words": ["TOPA ZEISU NANG HONG MUANG ING","I AM TRUSTING THEE, LORD JESUS","C: Ke'n hong muang ing nangbek hong muang ing...","Upna leh lametna"],
+    "image": "images/ZBC.327.jpg"
+  },
+{
+    "number": 328,
+    "words": ["LAM TAWNTUNG AH HONG PAIPIH HI","ALL THE WAY MY SAVIOUR LEADS ME","Lam tawntung ah hong pai pih hi a dang bang ka ngen nawn diam?...","Upna leh lametna"],
+    "image": "images/ZBC.328.jpg"
+  },
+{
+    "number": 329,
+    "words": ["THUPHA GUAH BANG HONG ZU DING HI","THERE SHALL BE SHOWERS OF BLESSING","C: Thu pha guahzu bang thuphaguah i kisam hi...","Upna leh lametna"],
+    "image": "images/ZBC.329.jpg"
+  },
+{
+    "number": "330(A)",
+    "words": ["A KIGELH HIAM KA MIN?","IS MY NAME WRITTEN THERE?","Topa hauhna ngaih sun keng kham leh ngun lung gulh ke'ng..., C: Gam ciamteh na sungah nuntaakna lai sung ah vantung ka tun theih...","Upna leh lametna"],
+    "image": "images/ZBC.330(A).jpg"
+  },
+{
+    "number": "330(B)",
+    "words": ["A KIGELH HIAM KA MIN?","IS MY NAME WRITTEN THERE?","Topa hauhna ngaih sun keng kham leh ngun lung gulh ke'ng..., C: Gam ciamteh na sungah nuntaakna lai sung ah vantung ka tun theih...","Upna leh lametna"],
+    "image": "images/ZBC.330(B).jpg"
+  },
+{
+    "number": "331 (A)",
+    "words": ["ZEISU TAWH MUN KHEMPEUH","ANYWHERE WITH JESUS","Zeisu tawh mun khempeuh ka paikhawm ding hi kikhen lo in..., C: Paikhawm Zeisu tawh paikhawm ding..munkhempeuh pai ning...","Upna leh lametna"],
+    "image": "images/ZBC.331(A).jpg"
+  },
+{
+    "number": "331 (B)",
+    "words": ["ZEISU TAWH MUN KHEMPEUH","ANYWHERE WITH JESUS","Zeisu tawh mun khempeuh ka paikhawm ding hi kikhen lo in..., C: Paikhawm ding munkhempeuh launa om thei kei...","Upna leh lametna"],
+    "image": "images/ZBC.331(B).jpg"
+  },
+{
+    "number": 332,
+    "words": ["KA KHA ADING A HOIH HI","IT IS WELL WITH MY SOUL","Gunpi tang lo bang nuam na'ng hong hilh na in dahna tui bang in..., C: Hoih bel hi kha a ding...","Upna leh lametna"],
+    "image": "images/ZBC.332.jpg"
+  },
+{
+    "number": 333,
+    "words": ["JERUSALEM KHAM KHUAPI","JERUSALEM THE GOLDEN","Jerulasem khua nang in bawng nawi leh khuaizu om na nangmah ka lung..., Zion khua innpi sung ah bawlsiat a thuak...","Upna leh lametna"],
+    "image": "images/ZBC.333.jpg"
+  },
+{
+    "number": 334,
+    "words": ["A TAWNTUNG IHMU CIP DING I HI KEI","WE SHALL SLEEP, BUT NOT FOR EVER","Ihmu leng khangma cip lo in minthan na khua hong vaak ding..., ","Upna leh lametna"],
+    "image": "images/ZBC.334.jpg"
+  },
+{
+    "number": 335,
+    "words": ["MUANG UN LA NGAI UN","TRUST AND OBEY","Thupha khuavaak sung ah Zeisu tawh pai lai a..., C: Muangun ngai un lampi dang omlo hi...","Upna leh lametna"],
+    "image": "images/ZBC.335.jpg"
+  },
+{
+    "number": 336,
+    "words": ["A UM TE'N ZUAN UN","COME BELIEVING","Lungdamthu khatvei ngai dih in gumpa' kiangpan na za hiam?, C: A um te'n zuan.. Zeisu zuan in hing ta un...","Upna leh lametna"],
+    "image": "images/ZBC.336.jpg"
+  },
+{
+    "number": 337,
+    "words": ["NA DAHNA PHUM IN","BURY THY SORROW","Hih leitung a dahna khempeuh paaikhia in nitaak hun ciang in...","Upna leh lametna"],
+    "image": "images/ZBC.337.jpg"
+  },
+{
+    "number": 338,
+    "words": ["ZEISU MUANG IN","TRUSTING JESUS","Nisim in Zeisu a min um in huihpi nun..., C: Nisim in Zeisu Topa um in beel in muang inla...","Upna leh lametna"],
+    "image": "images/ZBC.338.jpg"
+  },
+{
+    "number": 339,
+    "words": ["AW, ZEISU BANG ZAH'N KA IT","OH, HOW I LOVE JESUS","Ka zak nop min khat a om hi tua min..., C: Bang zah'n Zeisu ka it..hong it masak hang hi","Upna leh lametna"],
+    "image": "images/ZBC.339.jpg"
+  },
+{
+    "number": 340,
+    "words": ["CIAMNA KIP THUPHA","BLESSED ASSURANCE","C: Ka gen gen ding hi ka sa sa ding hong hon pa phat na...","Upna leh lametna"],
+    "image": "images/ZBC.340.jpg"
+  },
+{
+    "number": 341,
+    "words": ["UPNA IN ZAWHNA HI","FAITH IS THE VICTORY","Thupha khuavaak mualsang tung ah Pasian' mite ding un..,","Upna leh lametna"],
+    "image": "images/ZBC.341.jpg"
+  },
+{
+    "number": 342,
+    "words": ["A DAH TE HONG PAI UN","COME,YE DISCONSOLATE","A dah te hong pai un na vul na pan un hehpih tokhom mai ah..., Vantung damsaklah dahna omlo hi","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.342.jpg"
+  },
+{
+    "number": 343,
+    "words": ["ZEISU IN NANGMA' DAHNA A THEI HI","JESUS KNOWS THY SORROWS","Dahna a om khempeuh Topa Zeisu'n thei...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.343.jpg"
+  },
+{
+    "number": "344 (A)",
+    "words": ["ZEISU AW KONG IT HI","MY JESUS, I LOVE THEE","Zeisu aw kong it hi kei' aa na hi ta..., C: Kong it ngei leh zong tu'n... tu'n kong it pha sem ta","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.344(A).jpg"
+  },
+{
+    "number": "344 (B)",
+    "words": ["ZEISU AW KONG IT HI","MY JESUS, I LOVE THEE","Zeisu aw kong it hi kei' aa na hi ta..., C: Kong it ngei leh zong tu'n... tu'n kong it pha sem ta","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.344(B).jpg"
+  },
+{
+    "number": 345,
+    "words": ["VANTUNG SIKLONG TUM IN","RING THE BELLS OF HEAVENS","Hih Zawdan gun ah tu kiphum ding in ah mawhnei te khempeuh..., C: Vanglian vantung mi'n ci hi...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.345.jpg"
+  },
+{
+    "number": 346,
+    "words": ["ZEISU KA LUNG SUNGAH HONG LUT PHET IN","SINCE JESUS CAME INTO MY HEART","Topa Zeisu ka lung sungah hong lutphet in ka lungsim hong..., C:.. tuipi kilok bang ka lungsung khuavak na...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.346.jpg"
+  },
+{
+    "number": 347,
+    "words": ["HONG IT ZEISU TOPA AW","JESUS LOVER OF MY SOUL","Hong it Zeisu Topa aw tuihual hong nai laitak in..., Belh ding dang khat beek nei keng...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.347.jpg"
+  },
+{
+    "number": 348,
+    "words": ["SINGLAMTEH AH","AT THE CROSS","Topa' min leh a ma thu ah ka maizum ngei kei ding..., C: Singlamteh...khuavaak ka muhcil na ka lung sung a van...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.348.jpg"
+  },
+{
+    "number": 349,
+    "words": ["ZEISU IN HONG KEM HIAM?","DOES JESUS CARE?","Ka lampi sau in a gim huai a vangik pua..., C: A hong keem hi ke'n ka thei hi ka dah na...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.349.jpg"
+  },
+{
+    "number": 350,
+    "words": ["HUAN SUNG AH","IN THE GARDEN","Keiguak huan sung ah ka vak a paak tung a daai tui a kaai..., C: A mah'n hong ton pih a mah'n hong ton pih kei a ma aa ci in hong gen...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.350.jpg"
+  },
+
+{
+    "number": 351,
+    "words": ["NANG KONG CING DING","I WILL GUIDE THEE","Thu ciamna pha hong pia zo hi lungkhamna na thuak zawh ciang..., C: Nang kong cing ding2 ka mit in nang kong cing ding..., Ze etna te na zawh khit ciang na muan na'n hong ngak..., ","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.351.jpg"
+  },
+{
+    "number": 352,
+    "words": ["A MAH'N KA MAWHNA TENG LA KHIA ZO","HE HAS TAKEN MY SINS AWAY","Lungsim leh aw in Topa phat ning a ma sung ka kipaak ding..., C: A mah'n ka mawh na teng lakhia zo a min siang phat un...Halelujah min phat un. Nopna khawl na ngah ding a ma kiang..., Ka hu tawp na tawh a mah phat ning...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.352.jpg"
+  },
+{
+    "number": 353,
+    "words": ["KUMPIPA' TA KA HI IH","THE CHILD OF A KING","Keima Pa in inn leh lo a hau hi leitung sum khempeuh a khut sung ah..., C: Keimah in Kumpi pa' a tapa ka hi..., Keimah ka Pa ta hong gum Topa in mi zawng te bang in...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.353.jpg"
+  },
+{
+    "number": 354,
+    "words": ["NA THUPHA NGAIHSUN IN","COUNT YOUR BLESSINGS","Nuntakna tuipi tung ah huih nun ciang in si ding cih ngaih sun in..., C: Thupha khat nung ah khat ngaih sun in a tampi hong pia hi thei ta in..., Lungman na vangik bang in na lel ngei hiam..., Midang te a sum a paai na et ciang in...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.354.jpg"
+  },
+{
+    "number": 355,
+    "words": ["LAWMPA KHAT KA MU HI","I'VE FOUND A FRIEND","Kei in lawmpa khat ka mu hi ka theih ma in hong it ta..., .. hin na sihna leitung gim na hong khen zo ding  a om kei...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.355.jpg"
+  },
+{
+    "number": 356,
+    "words": ["HONG PAIPIH NA PEUH AH","WHERE HE LEADS","A migi tuu cing pa en un tuikhuk kiang a din lai in..., C: Hong paipih na peuh zui un..Halelujah hong paipih na peuh..., Nuntak na lem a zui te bek Pasian in lungdam pih ding..., Tuu khum na buuk sung  a om te ama tuu...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.356.jpg"
+  },
+{
+    "number": 357,
+    "words": ["HONG KHAH NGEILO DING ITNA AW","O LOVE THAT WILT NOT LET ME GO","Hong khah ngeilo ding itna aw ka lung gim na teng kong nga ta..., Hong tonpih tawntung khua vak aw keima mei mitdek kong ap ta..., Keimah hong zong khia nuamna aw keima' lungsim nang kong hon ta...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.357.jpg"
+  },
+{
+    "number": 358,
+    "words": ["LUNGSUNG KHUAVAAKNA","SUNSHINE IN MY SOUL","Tuni in keima lungsim sung ah khuavaak a hong tang hi leitung ni sang a vaang taang zaw..., C: Aw khuavakna thupha vaak na  lungsung nopna nuamna hunpha hi..., ..kumpi phatna la sa.. Zeisu'n ngai leh a za...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.358.jpg"
+  },
+{
+    "number": 359,
+    "words": ["KEEN SANG TAWN VANTUNG KAH LO DING","WE MAY NOT CLIMB THE HEAVENLY STEEPS","Keen sang tawn vantung kah lo ding Khazih Topa la ding..., Itna siangtho itna ki cing tu mah'n hong huh thei hi..., Mong neilo damnapuan silh in...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.359.jpg"
+  },
+{
+    "number": 360,
+    "words": ["TOPA' SUNG AH LUNGDAM UN","REJOICE IN THE LORD","Lungsim a pha mihing te aw Topa' sung ah na lungdam un..., C: Nuam un nuam un Topa' sung ah na lungdam un..., Topa a ding galkap na ah galte hon gzo dek hang a ci...","Lungdamna leh hehnepna"],
+    "image": "images/ZBC.360.jpg"
+  },
+{
+    "number": 361,
+    "words": ["HONG NAI SAK IN","DRAW ME NEARER","Nang aa hi'ng Topa na aw za zo ing kei nong it na hong gen hi..., C: Hong nai sak in thupha Topa aw na sihna singlamteh tawh hon kai in na kiang ah..., Hong siangtho sak in hehpihna vaang.., Na tokhom mai ah tawlkhat sung bek mah...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.361.jpg"
+  },
+{
+    "number": 362,
+    "words": ["HONG HONPA NA SIH DONG","SAVIOUR, THY DYING LOVE","Hong honpa na sih dong kei nong it zo... itna tawh hong kun ning ka ciam na tang tun ning nang kiang tun hong tun ning na khat tei tei. Hehpih tokhom mai ah hehpih.., Lungsim maan hong pia in nang ma a bang... ","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.362.jpg"
+  },
+{
+    "number": 363,
+    "words": ["ZEISU IN EITE HONG SAM HI","JESUS CALLS US","Gal do na tam hih leitung pan Zeisu in a hong sam hi..., Leitung sumleh paai bia lo ding Zeisu in a hong sam hi Hongkham milim hawl khia ta in a mau sang hong it in ci","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.363.jpg"
+  },
+{
+    "number": 364,
+    "words": ["ZEISU' AA DING KA NUNGTA","LIVING FOR JESUS","Zeisu' aa ding nuntaak na maan ka nungta sepna ah nuam sak ding..., Kei tang si Zeisu aa ding ka nungtaa kei' mawh kei zum na..., C: Zeisu Topa Honpa aw nangtung ah kong ki pia nong gup khiat na ding in ah...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.364.jpg"
+  },
+{
+    "number": 365,
+    "words": ["NA KHEMPEUH KONGPIA DING HI","I SURRENDER ALL","Hong gum Topa keimah in ah na khempeuh paai in zui ning..., C: Na khempeuh paai a.. na khem peuh te Topa' khut sung kei mah'n hong pia ning. ","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.365.jpg"
+  },
+{
+    "number": 366,
+    "words": ["KONGUP KONGMUAN NA LIAN","MY FAITH LOOK UP TO THEE","Kong up kong muan na lian hong hon Topa Pasian hong tan Tuuno..., Keima lungsim zawng khal hong guan in tha leh ngal..., Leitung nun tom bei a sihna gun ka tung a hong tuum ciang in...na tatsa keima kha hong pua to in","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.366.jpg"
+  },
+{
+    "number": 367,
+    "words": ["TOPA HONG HOPIH IN","LORD, SPEAK TO ME","Nungta Topa hong hopih in Topa aw na aw za nuam ing..., Hih theih na'ng Topa hong hilh in a a manpha na gen..., Na thu tawh kei hong dim ta in a dim let dong hong guan in la...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.367.jpg"
+  },
+{
+    "number": 368,
+    "words": ["AW, ZEISU'N HONG NGAK","O JESUS, THOU ART STANDING","Aw Zeisu kong puah na ding a ki khakcip kong pi lungneem tak in na ngak hi..., Aw, Zeisu'n ki niamkhiat na tawh nong hopih a nang tang si ing ka ta...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.368.jpg"
+  },
+{
+    "number": 369,
+    "words": ["HONG PAIPIH NA PEUH AH ZUI NING","WHERE HE LEADS ME","Topa' hong sapna kaza hi... singlamteh pua in hong zui in ci. C: Hong pai pih na peuh ah zui ning lam tawntung ah amah zui zui ning","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.369.jpg"
+  },
+{
+    "number": 370,
+    "words": ["NANG TAWH KA PAI DING HI","O MASTER, LET ME WALK WITH THEE","Na sepna lam lung neemna tawh nang tawh kapai ding Topa aw..., Nangma' thu umlo mite in thu hilh na ding in...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.370.jpg"
+  },
+{
+    "number": 371,
+    "words": ["NANG AA DING KA NUNGTA DING HI","I'LL LIVE FOR HIM","Ka nuntak na leh ka itna nangma kiang ah..., Ka kha hong gum ding in Topa nasi kalani mual tung ah ka pum vekpi nang ka hong pia..., C: Nang a ding ka nungta ding hi nang mah in kei tang ding na si,,,","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.371.jpg"
+  },
+{
+    "number": 372,
+    "words": ["TOPA AW, KA NUNTAKNA","TAKE MY LIFE, AND LET IT BE","Topa aw ka nuntakna tang in siangtho tak zang in..., Ka pheiphung hong zang in la..., Ka kam ka muk hong zang in...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.372.jpg"
+  },
+{
+    "number": 373,
+    "words": ["ZEISU NANGMA DEIH BANG","MY JESUS, AS THOU WILT","Zeisu nangma deih bang kei mah'n zong deih nuam ing..., ..luankhi'n liah zel zong in ka upna aksi taang mual sak, mang sak kei in..., .. nang ma deih bang kei aa ding pha khin hi...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.373.jpg"
+  },
+{
+    "number": "374(A)",
+    "words": ["ZEISU AW KA SIH DONG IN","O JESUS, I HAVE PROMISED","Zeisu aw ka sih dong in nangma na sem ding in kiciamna kip ka koih zo..., Nong nai hongphawk khial sak ke'n thudang te'n hong neh den..., Nangma pau hong za sak in a siang a tel tak in...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.374(A).jpg"
+  },
+{
+    "number": "374(B)",
+    "words": ["ZEISU AW KA SIH DONG IN","O JESUS, I HAVE PROMISED","Zeisu aw ka sih dong in nangma na sem ding in kiciamna kip ka koih zo..., Nong nai hongphawk khial sak ke'n thudang te'n hong neh den..., Nangma pau hong za sak in a siang a tel tak in...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.374(B).jpg"
+  },
+{
+    "number": 375,
+    "words": ["KA HI BANG HONG LA IN","TAKE ME AS I AM","Topsa Zeisu ka thuum ngai in na hong phel kei leh ka si ding...., Bangmah a pha ka bawl zolo ka thuciamna ka siasak zo..., Na khemai ah kong kun Topa nongmuh bang in kei ka hi hi..., C: Ka hi bang hong la in... nangma sih keima phatna ni...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.375.jpg"
+  },
+{
+    "number": 376,
+    "words": ["TOPA TAWH KIBANG NUAM ING","MORE LIKE THE MASTER","Topa tawh kibang zaw lailai nuam ing a ki niamkhiat bang..., Topa tawh nisim in thungen nuam ing..., C: Ka lung sung ah nang aa bek hi nuam ing ka lutang la in la...","Kipiakna leh kepsiamna"],
+    "image": "images/ZBC.376.jpg"
+  },
+{
+    "number": 377,
+    "words": ["NANG' DEIH BANG TOPA","HAVE THINE OWN WAY, LORD","Nang deih bang Topa nang deih bang bang nangmah beel seek pa kei tungman bang.., ..vuuk sang ngo zaw in tu'n hong sawp in..., ..hong damsak in kei hong hon pa aw","Pasian' tate"],
+    "image": "images/ZBC.377.jpg"
+  },
+{
+    "number": 378,
+    "words": ["ZEISU' TANGTHU HONG GEN DIH IN","TELL ME THE STORIES OF JESUS","Zeisu' tangthu hong gen dih in ke'n za nuam ing..., A masa in naupang te tawh a kikholh na...","Pasian' tate"],
+    "image": "images/ZBC.378.jpg"
+  },
+{
+    "number": 379,
+    "words": ["ZEISU KHAZIH I HONPA","JESUS CHRIST OUR SAVIOUR","Van pan lei ah kua hong kum? Zeisu Khazih i To..., Tu'n van tokhom tung kua tu..., C: Sa un a min phatnala gupkhiatna hong tung zo hi tua bang itna pha om kei...","Pasian' tate"],
+    "image": "images/ZBC.379.jpg"
+  },
+{
+    "number": 380,
+    "words": ["ZEISU'N TAANG DING HONG SAWL","JESUS BID US SHINE","Zeisu'n ei te khuai meivaak bang in zan khuamial na sung ah taang ding ong sawl hi..., Zeisu'n hong taang sak a ma aa ding in i meivaak ...","Pasian' tate"],
+    "image": "images/ZBC.380.jpg"
+  },
+{
+    "number": 381,
+    "words": ["ZEISU'N HONG IT HI","JESUS LOVES ME!","Zeisu'n hong it ka thei hi  Laisiangtho in hong gen hi a neu a hatlo mi te..., Zeisu'n hong it man si a vantung kong..., C: Zeisu'n hong it hi... Laisiangtho in gen hi.","Pasian' tate"],
+    "image": "images/ZBC.381.jpg"
+  },
+{
+    "number": 382,
+    "words": ["HONG PAI CIANG IN","WHEN HE COMETH","Hong pai ciang in hong pai ciang in suang manpha khawm ding in..., Nau pang no te nau pang no te hong Tanpa a it te..., C: Zingsol aksi bang in ah a taang ciat ding uh hi a kumpi.. tee diam diam ding hi. ","Pasian' tate"],
+    "image": "images/ZBC.382.jpg"
+  },
+{
+    "number": 383,
+    "words": ["KEI NANGAWN HONG IT HI","JESUS LOVES EVEN ME","Vantung a i Pa in a hong itna hongpiak laisiangtho sung ah..., A mah mang ngilh in ka tai san hang in hong it lai ve ve hi..., A phat na teng tawh a mai ka muh teh la khat bek sa thei ding..., C: Zeisu'n hong it man ka nuam pha hi kei hong it hi...kei nangawn...","Pasian' tate"],
+    "image": "images/ZBC.383.jpg"
+  },
+{
+    "number":384,
+    "words": ["TUA A ZAKNOP TANGTHU KA SIM CIANG","I THINK WHEN I READ THAT SWEET STORY","Tua a zaknop tangthu ka sim ciang ka phawk mi te alk ah Zeisu...","Khangno te"],
+    "image": "images/ZBC.384.jpg"
+  },
+{
+    "number": 385,
+    "words": ["LUNGSIM SIANGTHO TE NUAM UN","REJOICE, YE PURE IN HEART","Nuam un lung siangtho te la sa'n lungdam na pia'n ..., C: Nuam un nuam un la sa'n lungdam...","Khangno te"],
+    "image": "images/ZBC.385.jpg"
+  },
+{
+    "number": 386,
+    "words": ["HAHKAT PAWLPI TE AW","THE ENDEAVOUR BAND","Hahkat pawlpi gamla nai a kikhawm ding in...","Khangno te"],
+    "image": "images/ZBC.386.jpg"
+  },
+{
+    "number": 387,
+    "words": ["PAI-IN SEM!","GO AND WORK!","Tapidaw ihmu nawn ke'n mi ngah nang sep theih lai in..., C: Pai in sem ding kipan in pai in zong a mang te huh...","Khangno te"],
+    "image": "images/ZBC.387.jpg"
+  },
+{
+    "number": 388,
+    "words": ["TOPA TAWH TONKHAWM IN","KEEP STEP WITH THE MASTER","Topa tawh tonkhawm in bangbang piang ta leh na lampi..., C: Tonkhawm in hangtak mai nawt in na tha hong...","Khangno te"],
+    "image": "images/ZBC.388.jpg"
+  },
+{
+    "number": 389,
+    "words": ["TU NA KHANGNO LAI IN","NOW IN THE DAYS OF YOUTH","Tu na khangno lai in hun hoih zat theih lai in  Topa lo lungsung om in..., Honghilh in na deih bang ka gamtat theih na'ng un...","Khangno te"],
+    "image": "images/ZBC.389.jpg"
+  },
+{
+    "number": 390,
+    "words": ["TANGTHU LUI HONG GEN IN","TELL ME THE OLD STORY","Tua tangthu hong gen ta in a kimu ngeilo na Zeisu leh a..., C: Tua tangthu hong gen ta in... Zeisu leh hong it na. ","Khangno te"],
+    "image": "images/ZBC.390.jpg"
+  },
+{
+    "number": 391,
+    "words": ["NA OMNA MUN AH TANGSAK IN","BRIGHTEN THE CORNER WHERE YOU ARE","Nasep na lian bel sem ding in lawm aw e kai ken...,C: Na omna mun ah tang sak in.. a kisia ding a om mi khat peuhmah gup...","Khangno te"],
+    "image": "images/ZBC.391.jpg"
+  },
+{
+    "number": 392,
+    "words": ["NA HIZO DIAM? TOPA'N HONG CI","ARE YE ABLE SAID THE MASTER","Na hizo diam Topa'n hong ci a mah tawh ki khai khawm ding..., C: Hizo mahnung Topa nang a hi ung hong bawlpha in...","Khangno te"],
+    "image": "images/ZBC.392.jpg"
+  },
+{
+    "number": 393,
+    "words": ["KA LUNGSUNG AH LA NGAIH KA ZA","IN MY HEART THERE RINGS A MELODY","Zeisu hongpuak la khat ka ngah hi tuala vanpan hong ki puak..., C: Ka lung sung la ngaih khat ka za hi a ki lem mahmah vantung pan hong...","Khangno te"],
+    "image": "images/ZBC.393.jpg"
+  },
+{
+    "number": "394 (A)",
+    "words": ["KHAZIH LEH PAWLPI A DING","FOR CHRIST AND THE CHURCH","Khazih pawlpi a ding aw ging sak ni thupha ngah eima kumpipa' min ..., C: Hongtan Khazih a ding tan ding si pa a ding...","Khangno te"],
+    "image": "images/ZBC.394(A).jpg"
+  },
+{
+    "number": "394 (B)",
+    "words": ["KHAZIH LEH PAWLPI A DING","FOR CHRIST AND THE CHURCH","Khazih leh pawlpi a ding lasa ni thupha ei..., C: Khazih ithuai honggum pa ei hong tan ding a si si tawh lei...","Khangno te"],
+    "image": "images/ZBC.394(B).jpg"
+  },
+{
+    "number": 395,
+    "words": ["HONPA, TUUCING BANG HONG PI IN","SAVIOUR, LIKE A SHEPHERD LEAD US","Honpa tuu cing..nong huaina ko kisampha..., C: Thupha Zeisu thupha Zeisu ...","Khangno te"],
+    "image": "images/ZBC.395.jpg"
+  },
+{
+    "number": 396,
+    "words": ["NUNTAK LAM TAM KITUAHNA AH","WHERE CROSS THE CROWDED WAYS OF LIFE","Nuntak lam tam ..., Gentheih na sapna tam na ah..., Nangma aa ding tuisuahna hai","Inn, innkuan leh gam"],
+    "image": "images/ZBC.396.jpg"
+  },
+{
+    "number": 397,
+    "words": ["LUNGDAMHUAI LEITUNG MEEL PHA","FOR THE BEAUTY OF THE EARTH"," Lungdam huai leitung mel pha lungdam huai vantung et lawm..., C: Hihteng hang Khazih Topa kongsak uh lungdamna la" , " Inn, innkuan leh gam"],
+    "image": "images/ZBC.397.jpg"
+  },
+{
+    "number": 398,
+    "words": ["NAUPANGTE'N I THANGSAK THEI HI","CHILDREN MAY BE HERALDS","C: Naupang te in ...ei hong it Topa' thu i thang sak thei hi lungdamna tawh maitai tak...","Inn, innkuan leh gam"],
+    "image": "images/ZBC.398.jpg"
+  },
+{
+    "number": 399,
+    "words": ["EI INN BEKMAH NUAM I SA","MID PLEASURES AND PALACES","Bang zah a nuam kumpi inn sung i om..., C: Inn inn a nuam inn ... ei inn bek mah nuam","Inn, innkuan leh gam"],
+    "image": "images/ZBC.399.jpg"
+  },
+{
+    "number": 400,
+    "words": ["INNKUAN KI-IT LENG","LOVE IN THE FAMILY","I kimkot teng ki lawm na innkuan ki it leng..., C: Innkuan sung ki it leeng ","Inn, innkuan leh gam"],
+    "image": "images/ZBC.400.jpg"
+  },
 
 
 {
