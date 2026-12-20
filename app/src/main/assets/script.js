@@ -3665,3 +3665,105 @@ function escapeHTML(text) {
 
 
 }
+
+
+
+
+// =============================================
+// ANDROID PHONE BACK BUTTON NAVIGATION
+// =============================================
+
+// Create one browser-history entry for the app.
+history.pushState(
+    { tedimBackGuard: true },
+    "",
+    location.href
+);
+
+window.addEventListener("popstate", function () {
+
+    // 1. CLOSE IMAGE VIEWER
+    const imageViewer = document.querySelector(".image-viewer");
+
+    if (imageViewer) {
+        imageViewer.remove();
+
+        history.pushState(
+            { tedimBackGuard: true },
+            "",
+            location.href
+        );
+
+        return;
+    }
+
+    // 2. CLOSE OPEN FOLDER
+    const folderScreen = document.getElementById(
+        "bookRemarkFullScreen"
+    );
+
+    if (folderScreen) {
+
+        const backButton = Array.from(
+            folderScreen.querySelectorAll("button")
+        ).find(button =>
+            button.textContent.toLowerCase().includes("back")
+        );
+
+        if (backButton) {
+            backButton.click();
+
+            history.pushState(
+                { tedimBackGuard: true },
+                "",
+                location.href
+            );
+        }
+
+        return;
+    }
+
+    // 3. SECTION CONTENT → SIDEBAR MENU
+    const sectionContent = document.getElementById(
+        "sectionContent"
+    );
+
+    if (sectionContent && !sectionContent.hidden) {
+
+        const backButton = document.getElementById("backToMenu");
+
+        if (backButton) {
+            backButton.click();
+        }
+
+        history.pushState(
+            { tedimBackGuard: true },
+            "",
+            location.href
+        );
+
+        return;
+    }
+
+    // 4. SIDEBAR MENU → MAIN SEARCH
+    const sideNav = document.getElementById("sideNav");
+
+    if (sideNav && sideNav.classList.contains("active")) {
+
+        if (typeof closeSidebar === "function") {
+            closeSidebar();
+        }
+
+        history.pushState(
+            { tedimBackGuard: true },
+            "",
+            location.href
+        );
+
+        return;
+    }
+
+    // 5. MAIN SEARCH
+    // Do not add another history entry.
+    // Allow Android / the app host to handle Back.
+});
