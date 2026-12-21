@@ -1057,8 +1057,11 @@ function addSearchPageToBookRemark(pageNumber) {
 
 
 
+let currentResultsPage = 1;
+let previousSearchQuery = "";
 
 
+let resultsPageDirection = "next";
 
 
 
@@ -1072,6 +1075,14 @@ function searchPages() {
         .value.trim().toLowerCase();
 
     const searchText = q.replace(/[^a-z0-9]/g, "");
+
+    // RESET TO PAGE 1 WHEN SEARCH CHANGES
+    if (q !== previousSearchQuery) {
+        currentResultsPage = 1;
+        previousSearchQuery = q;
+    }
+
+    const pageSize = 20;
 
     function highlightWord(word) {
 
@@ -1133,6 +1144,7 @@ function searchPages() {
         ).join("");
     }
 
+    // SEARCH AND SORT RESULTS
     const matches = pages.map(page => {
 
         const number = String(page.number).toLowerCase();
@@ -1169,20 +1181,64 @@ function searchPages() {
 
         score += index * 10;
 
-        return { page, score };
+        return {
+            page,
+            score,
+            exactNumber: number === q
+        };
 
     })
     .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) =>
+        Number(b.exactNumber) - Number(a.exactNumber) ||
+        b.score - a.score
+    )
     .map(item => item.page);
+
+
+    // PAGINATION CALCULATION
+    const totalPages = Math.ceil(matches.length / pageSize);
+
+    if (currentResultsPage > totalPages) {
+        currentResultsPage = Math.max(1, totalPages);
+    }
+
+    const startIndex =
+        (currentResultsPage - 1) * pageSize;
+
+    const displayedMatches =
+        matches.slice(startIndex, startIndex + pageSize);
 
     document.getElementById("found").textContent =
         matches.length;
 
     const resultsBox = document.getElementById("results");
+    
+    
+    
+    // ANIMATE ONLY WHEN PAGE DIRECTION IS SET
 
+resultsBox.classList.remove("slide-next", "slide-prev");
+
+if (resultsPageDirection === "next" ||
+    resultsPageDirection === "prev") {
+
+    void resultsBox.offsetWidth;
+
+    resultsBox.classList.add(
+        resultsPageDirection === "next"
+            ? "slide-next"
+            : "slide-prev"
+    );
+
+    resultsPageDirection = "";
+}
+    
+
+
+    // DISPLAY 20 RESULTS
     resultsBox.innerHTML =
-        matches.slice(0, 50).map(page => {
+        displayedMatches.map(page => {
 
             const savedColour =
                 starredPages[String(page.number)];
@@ -1294,6 +1350,166 @@ function searchPages() {
         }).join("") || "No results found";
 
 
+    // CREATE PAGE NUMBER ROW
+    if (totalPages > 1) {
+
+        const pagination = document.createElement("div");
+        
+        
+        pagination.className = "search-pagination";
+        
+
+        pagination.style.cssText = `
+            display:flex;
+            align-items:center;
+            gap:6px;
+            margin:20px 0;
+            padding:10px 0;
+            width:100%;
+        `;
+
+        const numberRow = document.createElement("div");
+
+        numberRow.style.cssText = `
+            display:flex;
+            align-items:center;
+            gap:6px;
+            overflow-x:auto;
+            white-space:nowrap;
+            flex:1;
+            min-width:0;
+            padding:-5px 2px;
+            scrollbar-width:thin;
+            -webkit-overflow-scrolling:touch;
+        `;
+
+        // PREVIOUS BUTTON
+        const previousButton = document.createElement("button");
+
+        previousButton.textContent = "‹";
+
+        previousButton.style.cssText = `
+            flex-shrink:0;
+            min-width:38px;
+            height:38px;
+            border:none;
+            border-radius:9px;
+            background:#e5e7eb;
+            color:#333;
+            font-size:22px;
+            cursor:pointer;
+        `;
+
+        previousButton.disabled = currentResultsPage === 1;
+
+        previousButton.addEventListener("click", function() {
+
+            if (currentResultsPage > 1) {
+                currentResultsPage--;
+                searchPages();
+            }
+
+        });
+
+        pagination.appendChild(previousButton);
+
+
+        // ALL PAGE NUMBERS
+        for (let i = 1; i <= totalPages; i++) {
+
+            const numberButton = document.createElement("button");
+
+            numberButton.textContent = i;
+
+            numberButton.style.cssText = `
+                flex-shrink:0;
+                min-width:38px;
+                height:38px;
+                border:none;
+                border-radius:9px;
+                font-size:15px;
+                font-weight:bold;
+                cursor:pointer;
+                background:${i === currentResultsPage
+                    ? "#2563eb"
+                    : "#e5e7eb"};
+                color:${i === currentResultsPage
+                    ? "#ffffff"
+                    : "#333333"};
+            `;
+
+            numberButton.addEventListener("click", function() {
+
+                currentResultsPage = i;
+                searchPages();
+
+            });
+
+            numberRow.appendChild(numberButton);
+
+        }
+
+        pagination.appendChild(numberRow);
+
+
+        // NEXT BUTTON
+        const nextButton = document.createElement("button");
+
+        nextButton.textContent = "›";
+
+        nextButton.style.cssText = `
+            flex-shrink:0;
+            min-width:38px;
+            height:38px;
+            border:none;
+            border-radius:9px;
+            background:#e5e7eb;
+            color:#333;
+            font-size:22px;
+            cursor:pointer;
+        `;
+
+        nextButton.disabled = currentResultsPage === totalPages;
+
+        nextButton.addEventListener("click", function() {
+
+            if (currentResultsPage < totalPages) {
+                currentResultsPage++;
+                searchPages();
+            }
+
+        });
+
+        pagination.appendChild(nextButton);
+
+        resultsBox.appendChild(pagination);
+
+        // KEEP SELECTED NUMBER VISIBLE
+        const selectedButton =
+            numberRow.children[currentResultsPage - 1];
+
+        if (selectedButton) {
+
+    requestAnimationFrame(() => {
+
+        const rowRect = numberRow.getBoundingClientRect();
+        const buttonRect = selectedButton.getBoundingClientRect();
+
+        const move =
+            buttonRect.left -
+            rowRect.left +
+            numberRow.scrollLeft -
+            (numberRow.clientWidth / 2) +
+            (selectedButton.offsetWidth / 2);
+
+        numberRow.scrollLeft = move;
+
+    });
+
+}
+    }
+
+
     // VIEW IMAGE BUTTON
     resultsBox.querySelectorAll(".view-image").forEach(button => {
 
@@ -1359,8 +1575,112 @@ function searchPages() {
         });
 
     });
+    
+    
+    
+    
+    
+   // SWIPE LEFT AND RIGHT TO CHANGE SEARCH PAGES
+
+if (!document.body.dataset.searchSwipeReady) {
+
+    document.body.dataset.searchSwipeReady = "true";
+
+    let startX = 0;
+    let startY = 0;
+    let validSwipe = false;
+
+    document.addEventListener("touchstart", function(event) {
+
+        const resultsBox = document.getElementById("results");
+
+        if (
+            !resultsBox ||
+            !resultsBox.getClientRects().length ||
+            event.touches.length !== 1
+        ) {
+            validSwipe = false;
+            return;
+        }
+
+        // KEEP BUTTONS AND INPUTS WORKING
+        if (
+            event.target.closest(
+                "button, input, textarea, select, a, .image-viewer"
+            )
+        ) {
+            validSwipe = false;
+            return;
+        }
+
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+
+        validSwipe = true;
+
+    }, { passive: true });
+
+
+    document.addEventListener("touchend", function(event) {
+
+        if (!validSwipe || !event.changedTouches.length) {
+            validSwipe = false;
+            return;
+        }
+
+        validSwipe = false;
+
+        const endX = event.changedTouches[0].clientX;
+        const endY = event.changedTouches[0].clientY;
+
+        const differenceX = endX - startX;
+        const differenceY = endY - startY;
+
+        // IGNORE NORMAL UP AND DOWN SCROLLING
+        if (
+            Math.abs(differenceX) < 70 ||
+            Math.abs(differenceX) < Math.abs(differenceY) * 1.3
+        ) {
+            return;
+        }
+
+        const totalResults = Number(
+            document.getElementById("found").textContent
+        );
+
+        const totalPages = Math.ceil(totalResults / 20);
+
+        // SWIPE LEFT = NEXT PAGE
+if (differenceX < 0 && currentResultsPage < totalPages) {
+
+    resultsPageDirection = "next";
+    currentResultsPage++;
+    searchPages();
 
 }
+
+        // SWIPE RIGHT = PREVIOUS PAGE
+else if (
+    differenceX > 0 &&
+    currentResultsPage > 1
+) {
+
+    resultsPageDirection = "prev";
+    currentResultsPage--;
+    searchPages();
+
+}
+
+    }, { passive: true });
+
+}
+    
+    
+    
+    
+
+}
+
 
 
 

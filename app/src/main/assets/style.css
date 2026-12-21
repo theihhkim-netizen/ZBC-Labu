@@ -922,3 +922,68 @@ body.book-popup-lock {
     left: 0 !important;
     right: 0 !important;
 }
+
+/* SHORT FIXED BOTTOM PAGINATION */
+#results .search-pagination {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: -20px;
+    width: 100%;
+    margin: 0;
+    padding: 4px 6px;
+    box-sizing: border-box;
+    z-index: 9999;
+    background: #e5e7eb;
+    box-shadow: 0 -2px 1px rgba(0,0,0,0.10);
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+}
+
+#results .search-pagination button {
+    height: 35px !important;
+    min-width: 35px !important;
+    font-size: 20px !important;
+}
+
+#results {
+    padding-bottom: 55px;
+}
+/* KEEP RESULTS AREA IN PLACE */
+#results {
+    overflow-x: hidden;
+    width: 100%;
+}
+    /* ANIMATE ONLY RESULT CARDS */
+#results .result {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    will-change: auto;
+    animation: none;
+}
+
+#results.slide-next .result {
+    animation: slideFromRight 0.30s ease-out 1;
+}
+
+#results.slide-prev .result {
+    animation: slideFromLeft 0.30s ease-out 1;
+}
+
+@keyframes slideFromRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromLeft {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
