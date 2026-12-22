@@ -1211,11 +1211,12 @@ createForm.appendChild(colourPreview);
     box.appendChild(saveButton);
     box.appendChild(cancelButton);
 
-    popup.appendChild(box);
-    document.body.appendChild(popup);
+   popup.appendChild(box);
 
-    document.body.style.overflow = "hidden";
-    document.body.classList.add("book-remark-popup-open");
+document.body.style.overflow = "hidden";
+document.body.classList.add("book-remark-popup-open");
+
+document.body.appendChild(popup);
 }
 
 
@@ -3636,47 +3637,355 @@ function showSelectDialog(title, message, options, onConfirm) {
             font-weight:bold;
         `;
 
-        addMoreButton.addEventListener("click", function() {
+        
+addMoreButton.addEventListener("click", function() {
 
-            showFolderDialog(
-                "Add More Pages",
-                "Enter page numbers separated by commas. Example: 5, 20, 54",
-                "text",
-                "",
-                function(numbers) {
+    const oldPopup = document.getElementById("pageConfirmPopup");
+    if (oldPopup) oldPopup.remove();
 
-                    if (!numbers || !numbers.trim()) return;
+    const selectedPages = new Set();
 
-                    const numberList = numbers.split(",")
-                        .map(number => number.trim())
-                        .filter(number => number !== "");
+    const popup = document.createElement("div");
+    popup.id = "pageConfirmPopup";
 
-                    let added = 0;
+    popup.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:1000006;
+        background:rgba(0,0,0,0.6);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:15px;
+    `;
 
-                    numberList.forEach(number => {
+    const card = document.createElement("div");
 
-                        const pageExists = pages.some(page =>
-                            String(page.number) === number
-                        );
+    card.style.cssText = `
+        width:100%;
+        max-width:380px;
+        max-height:85vh;
+        display:flex;
+        flex-direction:column;
+        background:white;
+        color:#172b46;
+        border-radius:16px;
+        padding:18px;
+        box-sizing:border-box;
+        overflow:hidden;
+    `;
 
-                        const alreadySaved = file.pages.some(saved =>
-                            String(saved) === number
-                        );
+    const heading = document.createElement("h3");
+    heading.textContent = "Add More Pages";
 
-                        if (pageExists && !alreadySaved) {
-                            file.pages.push(number);
-                            added++;
-                        }
-                    });
+    const searchRow = document.createElement("div");
 
-                    saveCollections();
+searchRow.style.cssText = `
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+`;
 
-                    refreshFolder();
+const input = document.createElement("input");
+input.type = "text";
+input.placeholder = "Enter page number";
 
-                    alert(added + " page(s) added.");
-                }
-            );
+input.style.cssText = `
+    flex:1;
+    min-width:0;
+    padding:13px;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    box-sizing:border-box;
+    font-size:16px;
+`;
+
+const searchButton = document.createElement("button");
+searchButton.textContent = "Search";
+
+searchButton.style.cssText = `
+    padding:13px 16px;
+    background:#238b57;
+    color:white;
+    border:none;
+    border-radius:9px;
+    font-weight:bold;
+    white-space:nowrap;
+`;
+
+searchRow.appendChild(input);
+searchRow.appendChild(searchButton);
+
+    const resultsTitle = document.createElement("strong");
+    resultsTitle.textContent = "Search Results";
+
+    const results = document.createElement("div");
+
+    results.style.cssText = `
+        max-height:180px;
+        min-height:70px;
+        overflow-y:auto;
+        border:1px solid #e2e8f0;
+        border-radius:9px;
+        padding:9px;
+        margin-top:8px;
+        margin-bottom:14px;
+    `;
+
+    const selectedTitle = document.createElement("strong");
+    selectedTitle.textContent = "Selected Pages";
+
+    const selectedList = document.createElement("div");
+
+    selectedList.style.cssText = `
+        max-height:100px;
+        overflow-y:auto;
+        display:flex;
+        flex-wrap:wrap;
+        gap:7px;
+        margin-top:8px;
+        margin-bottom:14px;
+    `;
+
+    function renderSelected() {
+
+        selectedList.innerHTML = "";
+
+        if (selectedPages.size === 0) {
+            selectedList.textContent = "No pages selected yet.";
+            return;
+        }
+
+        selectedPages.forEach(number => {
+
+            const item = document.createElement("button");
+            item.textContent = number + " ×";
+
+            item.style.cssText = `
+                padding:7px 10px;
+                background:#e2f5e9;
+                color:#238b57;
+                border:1px solid #238b57;
+                border-radius:7px;
+                font-weight:bold;
+            `;
+
+            item.addEventListener("click", function() {
+                selectedPages.delete(number);
+                renderSelected();
+                renderResults();
+            });
+
+            selectedList.appendChild(item);
+
         });
+    }
+
+    let currentResults = [];
+
+    function renderResults() {
+
+        results.innerHTML = "";
+
+        if (currentResults.length === 0) return;
+
+        currentResults.forEach(number => {
+
+            const alreadySaved = file.pages.some(saved =>
+                String(saved) === number
+            );
+
+            const row = document.createElement("label");
+
+            row.style.cssText = `
+                display:flex;
+                align-items:center;
+                gap:10px;
+                padding:11px;
+                border-bottom:1px solid #e2e8f0;
+                font-size:14px;
+            `;
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = selectedPages.has(number);
+            checkbox.disabled = alreadySaved;
+
+            checkbox.style.cssText = `
+                width:19px;
+                height:19px;
+                accent-color:#238b57;
+            `;
+
+            checkbox.addEventListener("change", function() {
+
+                if (checkbox.checked) {
+                    selectedPages.add(number);
+                } else {
+                    selectedPages.delete(number);
+                }
+
+                renderSelected();
+
+            });
+
+            const label = document.createElement("span");
+            label.textContent = alreadySaved
+                ? number + " (Already added)"
+                : number;
+
+            row.appendChild(checkbox);
+            row.appendChild(label);
+
+            results.appendChild(row);
+
+        });
+    }
+
+    function searchPage() {
+
+        const number = input.value.trim();
+
+        if (!number) {
+            results.innerHTML = "";
+            const notice = document.createElement("p");
+            notice.textContent = "Please enter a page number.";
+            notice.style.color = "#df4545";
+            results.appendChild(notice);
+            currentResults = [];
+            return;
+        }
+
+        const exactMatch = pages.find(page =>
+            String(page.number).toLowerCase() === number.toLowerCase()
+        );
+
+        let matches = [];
+
+        if (exactMatch) {
+
+            matches.push(String(exactMatch.number));
+
+        } else {
+
+            matches = pages
+                .filter(page =>
+                    String(page.number).toLowerCase().startsWith(
+                        number.toLowerCase() + "("
+                    )
+                )
+                .map(page => String(page.number));
+
+        }
+
+        currentResults = [...new Set(matches)];
+
+        if (currentResults.length === 0) {
+
+            results.innerHTML = "";
+
+            const notice = document.createElement("p");
+            notice.textContent =
+                "Page " + number + " cannot be found. Please check the page number.";
+
+            notice.style.cssText = `
+                color:#df4545;
+                font-size:13px;
+                font-weight:bold;
+                margin:8px 0;
+            `;
+
+            results.appendChild(notice);
+            return;
+        }
+
+        renderResults();
+    }
+
+    searchButton.addEventListener("click", searchPage);
+
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            searchPage();
+        }
+    });
+
+    const confirmButton = document.createElement("button");
+    confirmButton.textContent = "Confirm All";
+
+    confirmButton.style.cssText = `
+        width:100%;
+        padding:13px;
+        background:#238b57;
+        color:white;
+        border:none;
+        border-radius:9px;
+        font-weight:bold;
+    `;
+
+    confirmButton.addEventListener("click", function() {
+
+        let added = 0;
+
+        selectedPages.forEach(number => {
+
+            const alreadySaved = file.pages.some(saved =>
+                String(saved) === number
+            );
+
+            if (!alreadySaved) {
+                file.pages.push(number);
+                added++;
+            }
+
+        });
+
+        saveCollections();
+
+        popup.remove();
+
+        refreshFolder();
+
+        alert(added + " page(s) added.");
+
+    });
+
+    const cancelButton = document.createElement("button");
+    cancelButton.textContent = "Cancel";
+
+    cancelButton.style.cssText = `
+        width:100%;
+        padding:12px;
+        margin-top:8px;
+        background:#e8eef5;
+        color:#173b63;
+        border:none;
+        border-radius:9px;
+        font-weight:bold;
+    `;
+
+    cancelButton.addEventListener("click", function() {
+        popup.remove();
+    });
+
+    card.appendChild(heading);
+    card.appendChild(searchRow);
+    card.appendChild(resultsTitle);
+    card.appendChild(results);
+    card.appendChild(selectedTitle);
+    card.appendChild(selectedList);
+    card.appendChild(confirmButton);
+    card.appendChild(cancelButton);
+
+    popup.appendChild(card);
+    document.body.appendChild(popup);
+
+    renderSelected();
+
+});
+
 
         content.appendChild(addMoreButton);
 
