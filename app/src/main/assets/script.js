@@ -1688,14 +1688,6 @@ else if (
 
 
 
-document.getElementById("clearSearch").addEventListener("click", function () {
-    const search = document.getElementById("search");
-
-    search.value = "";
-    search.dispatchEvent(new Event("input"));
-    search.focus();
-});
-
 
 async function zoomImage(src, searchWord = "") {
 
@@ -1705,6 +1697,23 @@ async function zoomImage(src, searchWord = "") {
 
     viewer.innerHTML = `
         <button class="close-image" type="button">✕</button>
+
+        <div class="image-page-number"
+             style="
+                position:absolute;
+                top:15px;
+                left:50%;
+                transform:translateX(-50%);
+                z-index:100001;
+                background:rgba(0,0,0,0.75);
+                color:white;
+                padding:7px 16px;
+                border-radius:20px;
+                font-size:14px;
+                font-weight:bold;
+                white-space:nowrap;
+             ">
+        </div>
 
         <img class="zoom-picture" src="${src}" alt="Page image">
 
@@ -1718,8 +1727,26 @@ async function zoomImage(src, searchWord = "") {
     const img = viewer.querySelector(".zoom-picture");
     const overlay = viewer.querySelector(".highlight-overlay");
     const closeBtn = viewer.querySelector(".close-image");
+    const pageNumber = viewer.querySelector(".image-page-number");
 
     closeBtn.addEventListener("click", () => viewer.remove());
+
+    let currentPage = 0;
+
+    const pageMatch = src.match(/ZBC\.(\d+)\.jpg/i);
+
+    if (pageMatch) {
+        currentPage = Number(pageMatch[1]);
+    }
+
+    const totalPages = 550;
+
+    function updatePageNumber() {
+        pageNumber.textContent =
+            `Page ${currentPage} / ${totalPages}`;
+    }
+
+    updatePageNumber();
 
     let scale = 1;
     let startScale = 1;
@@ -1730,19 +1757,94 @@ async function zoomImage(src, searchWord = "") {
     let startX = 0;
     let startY = 0;
 
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    let pageDirection = "";
+    let imageVersion = 0;
+
     function normalize(text) {
         return text.toLowerCase().replace(/[^a-z0-9]/g, "");
     }
 
+    // LOAD NEXT OR PREVIOUS IMAGE
+
+    function changePage(direction) {
+
+        if (!currentPage) return;
+
+        const newPage =
+            direction === "next"
+                ? currentPage + 1
+                : currentPage - 1;
+
+        if (newPage < 1 || newPage > totalPages) return;
+
+        pageDirection = direction;
+
+        currentPage = newPage;
+
+        scale = 1;
+        posX = 0;
+        posY = 0;
+
+        updatePageNumber();
+
+        overlay.innerHTML = "";
+
+        const newSrc = src.replace(
+            /ZBC\.\d+\.jpg/i,
+            `ZBC.${currentPage}.jpg`
+        );
+
+        img.src = newSrc;
+    }
+
     // OCR AND HIGHLIGHT SEARCH WORD
+
     img.onload = async function () {
+
+        const thisVersion = ++imageVersion;
+
+        if (pageDirection) {
+
+            const animation =
+                pageDirection === "next"
+                    ? ["100% 0", "0 0"]
+                    : ["-100% 0", "0 0"];
+
+            [img, overlay].forEach(element => {
+                element.animate(
+                    [
+                        { translate: animation[0], opacity: 0.4 },
+                        { translate: animation[1], opacity: 1 }
+                    ],
+                    {
+                        duration: 250,
+                        easing: "ease-out"
+                    }
+                );
+            });
+
+            pageDirection = "";
+        }
+
+        updateImage();
 
         if (typeof Tesseract === "undefined") return;
 
+        let worker;
+
         try {
-            const worker = await Tesseract.createWorker("eng");
+
+            worker = await Tesseract.createWorker("eng");
 
             const result = await worker.recognize(img);
+
+            if (thisVersion !== imageVersion) {
+                await worker.terminate();
+                return;
+            }
 
             const words = result.data.words || [];
 
@@ -1758,11 +1860,6 @@ async function zoomImage(src, searchWord = "") {
 
             const target = normalize(searchWord);
 
-            console.log("SEARCH:", target);
-            console.log("OCR WORD COUNT:", words.length);
-            console.log("IMAGE SIZE:", img.naturalWidth, img.naturalHeight);
-            console.log("OVERLAY:", overlay);
-
             overlay.innerHTML = "";
 
             words.forEach(word => {
@@ -1770,8 +1867,6 @@ async function zoomImage(src, searchWord = "") {
                 const text = normalize(word.text);
 
                 if (target && text.includes(target)) {
-
-                    console.log("MATCH FOUND:", word.text, word.bbox);
 
                     const b = word.bbox;
 
@@ -1791,24 +1886,27 @@ async function zoomImage(src, searchWord = "") {
                     rect.setAttribute("stroke-width", "3");
 
                     overlay.appendChild(rect);
-
-                    console.log("RECT ADDED:", rect.outerHTML);
-                    console.log("TOTAL HIGHLIGHTS:", overlay.children.length);
                 }
             });
 
-            await worker.terminate();
-
         } catch (error) {
+
             console.log("Image OCR error:", error);
+
+        } finally {
+
+            if (worker) {
+                await worker.terminate();
+            }
         }
     };
 
-    if (img.complete) {
+    if (img.complete && img.naturalWidth > 0) {
         img.onload();
     }
 
     function distance(touches) {
+
         const dx = touches[0].clientX - touches[1].clientX;
         const dy = touches[0].clientY - touches[1].clientY;
 
@@ -1824,30 +1922,39 @@ async function zoomImage(src, searchWord = "") {
         posY = Math.max(-maxY, Math.min(maxY, posY));
 
         const transform =
-    `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
-    
-    
+            `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
+
         img.style.transform = transform;
         overlay.style.transform = transform;
     }
+
+    // TOUCH START
 
     viewer.addEventListener("touchstart", function(e) {
 
         if (e.target !== img) return;
 
         if (e.touches.length === 2) {
+
             e.preventDefault();
 
             startDistance = distance(e.touches);
             startScale = scale;
+
         }
 
         if (e.touches.length === 1) {
-            startX = e.touches[0].clientX - posX;
-            startY = e.touches[0].clientY - posY;
+
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+
+            startX = touchStartX - posX;
+            startY = touchStartY - posY;
         }
 
     }, { passive: false });
+
+    // TOUCH MOVE
 
     viewer.addEventListener("touchmove", function(e) {
 
@@ -1875,21 +1982,47 @@ async function zoomImage(src, searchWord = "") {
 
     }, { passive: false });
 
-    viewer.addEventListener("touchend", function() {
+    // TOUCH END: SWIPE BETWEEN PICTURES
+
+    viewer.addEventListener("touchend", function(e) {
 
         if (scale <= 1) {
+
+            const touch = e.changedTouches[0];
+
+            const differenceX = touch.clientX - touchStartX;
+            const differenceY = touch.clientY - touchStartY;
+
+            if (
+                Math.abs(differenceX) > 60 &&
+                Math.abs(differenceX) > Math.abs(differenceY) * 1.2
+            ) {
+
+                if (differenceX < 0) {
+                    changePage("next");
+                } else {
+                    changePage("prev");
+                }
+            }
+
             scale = 1;
             posX = 0;
             posY = 0;
+
             updateImage();
         }
 
         startDistance = 0;
+
     });
+
+    // CLOSE WHEN TAPPING OUTSIDE IMAGE
 
     viewer.addEventListener("click", function(e) {
         if (e.target === viewer) viewer.remove();
     });
+
+    // DOUBLE TAP TO RESET ZOOM
 
     img.addEventListener("dblclick", function() {
 
@@ -1900,6 +2033,7 @@ async function zoomImage(src, searchWord = "") {
         updateImage();
     });
 }
+
 
 
 // SEARCH INPUT
