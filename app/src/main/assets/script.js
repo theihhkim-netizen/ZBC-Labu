@@ -773,16 +773,12 @@ function addSearchPageToBookRemark(pageNumber) {
 // ======================================
 
     
+    
 function showSearchPageFolderPicker(section, pageNumber) {
 
     const folderFiles = collections.filter(file =>
         file.section === section
     );
-
-    if (folderFiles.length === 0) {
-        alert("Please create a " + section + " file first.");
-        return;
-    }
 
     const oldPopup = document.getElementById(
         "searchPageFolderPopup"
@@ -828,19 +824,19 @@ function showSearchPageFolderPicker(section, pageNumber) {
     const box = document.createElement("div");
 
     box.style.cssText = `
-        width:100%;
-        max-width:360px;
-        max-height:80vh;
-        overflow:hidden;
-        display:flex;
-        flex-direction:column;
-        background:white;
-        color:#172b46;
-        border-radius:16px;
-        padding:20px;
-        box-sizing:border-box;
-        box-shadow:0 12px 40px rgba(0,0,0,0.25);
-    `;
+    width:100%;
+    max-width:360px;
+    max-height:80vh;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    background:white;
+    color:#172b46;
+    border-radius:16px;
+    padding:20px;
+    box-sizing:border-box;
+    box-shadow:0 12px 40px rgba(0,0,0,0.25);
+`;
 
     const heading = document.createElement("h3");
     heading.textContent = "Add to " + section;
@@ -861,17 +857,30 @@ function showSearchPageFolderPicker(section, pageNumber) {
     const folderList = document.createElement("div");
 
     folderList.style.cssText = `
-        overflow-y:auto;
-        display:flex;
-        flex-direction:column;
-        gap:9px;
-        padding:2px;
-        margin-bottom:16px;
-    `;
-
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    padding:2px;
+    margin-bottom:12px;
+`;
     function renderFolders() {
 
         folderList.innerHTML = "";
+
+        if (folderFiles.length === 0) {
+            const empty = document.createElement("p");
+            empty.textContent = "No folders yet. Create your first folder below.";
+            empty.style.cssText = `
+                text-align:center;
+                color:#64748b;
+                font-size:14px;
+                padding:15px 5px;
+            `;
+            folderList.appendChild(empty);
+        }
 
         folderFiles.forEach(file => {
 
@@ -951,6 +960,178 @@ function showSearchPageFolderPicker(section, pageNumber) {
 
     renderFolders();
 
+    // CREATE NEW FOLDER BUTTON
+
+    const createButton = document.createElement("button");
+    createButton.type = "button";
+    createButton.textContent = "＋ Create New Folder";
+
+        createButton.style.cssText = `
+    width:100%;
+    padding:12px;
+    background:#eef5ff;
+    color:#2878c8;
+    border:1px dashed #2878c8;
+    border-radius:9px;
+    font-weight:bold;
+    font-size:14px;
+    cursor:pointer;
+    margin-bottom:12px;
+    flex-shrink:0;
+    position:relative;
+    z-index:2;
+    pointer-events:auto;
+`;
+    
+        let createForm = null;
+
+createButton.addEventListener("click", function() {
+
+    if (createForm) {
+        createForm.style.display =
+            createForm.style.display === "none"
+                ? "block"
+                : "none";
+        return;
+    }
+
+    createForm = document.createElement("div");
+
+    createForm.style.cssText = `
+        padding:12px;
+        margin-bottom:12px;
+        background:#f8fafc;
+        border:1px solid #dbe5f0;
+        border-radius:10px;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    `;
+
+    const nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.placeholder = "Enter folder name";
+
+    nameInput.style.cssText = `
+        width:100%;
+        padding:12px;
+        border:1px solid #cbd5e1;
+        border-radius:8px;
+        box-sizing:border-box;
+        font-size:14px;
+    `;
+    
+    
+   
+
+    const colourInput = document.createElement("input");
+colourInput.type = "color";
+colourInput.value = "#90EE90";
+
+colourInput.style.cssText = `
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0;
+    cursor:pointer;
+`;
+
+const colourPreview = document.createElement("div");
+
+colourPreview.textContent = "Choose Colour";
+
+colourPreview.style.cssText = `
+    position:relative;
+    width:100%;
+    height:45px;
+    background:${colourInput.value};
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    font-weight:600;
+    color:#174d25;
+    overflow:hidden;
+`;
+
+colourPreview.appendChild(colourInput);
+
+colourInput.addEventListener("input", function() {
+    colourPreview.style.background = colourInput.value;
+});
+
+    const error = document.createElement("p");
+    error.style.cssText = `
+        color:#df4545;
+        font-size:13px;
+        margin:0;
+    `;
+
+    const confirmButton = document.createElement("button");
+    confirmButton.type = "button";
+    confirmButton.textContent = "Create Folder";
+
+    confirmButton.style.cssText = `
+        width:100%;
+        padding:12px;
+        background:#2878c8;
+        color:white;
+        border:none;
+        border-radius:8px;
+        font-weight:bold;
+    `;
+
+    confirmButton.addEventListener("click", function() {
+
+        const folderName = nameInput.value.trim();
+
+        if (!folderName) {
+            error.textContent = "Please enter a folder name.";
+            return;
+        }
+
+        const duplicate = folderFiles.some(file =>
+            String(file.name).toLowerCase() ===
+            folderName.toLowerCase()
+        );
+
+        if (duplicate) {
+            error.textContent = "This folder name already exists.";
+            return;
+        }
+
+        const newFile = {
+            id: "folder_" + Date.now(),
+            section: section,
+            name: folderName,
+            color: colourInput.value,
+            pages: [page]
+        };
+
+       collections.unshift(newFile);
+        folderFiles.unshift(newFile);
+
+        selected.add(String(newFile.id));
+
+        saveCollections();
+
+        createForm.style.display = "none";
+
+        renderFolders();
+    });
+
+    createForm.appendChild(nameInput);
+createForm.appendChild(colourPreview);
+    createForm.appendChild(error);
+    createForm.appendChild(confirmButton);
+
+    box.insertBefore(createForm, saveButton);
+
+    nameInput.focus();
+});
     const saveButton = document.createElement("button");
     saveButton.type = "button";
     saveButton.textContent = "Save Changes";
@@ -1026,13 +1207,13 @@ function showSearchPageFolderPicker(section, pageNumber) {
     box.appendChild(heading);
     box.appendChild(description);
     box.appendChild(folderList);
+    box.appendChild(createButton);
     box.appendChild(saveButton);
     box.appendChild(cancelButton);
 
     popup.appendChild(box);
     document.body.appendChild(popup);
 
-    // STOP MAIN SCREEN SCROLLING
     document.body.style.overflow = "hidden";
     document.body.classList.add("book-remark-popup-open");
 }
@@ -2634,8 +2815,8 @@ function renderSectionFiles(section, listId) {
     list.innerHTML = "";
 
     const sectionFiles = collections.filter(file =>
-        file.section === section
-    );
+    file.section === section
+).reverse();
 
     if (sectionFiles.length === 0) {
         list.innerHTML =
@@ -2644,6 +2825,14 @@ function renderSectionFiles(section, listId) {
     }
 
     sectionFiles.forEach(file => {
+
+    if (section === "Book Remark") {
+        file.pages.sort((a, b) =>
+            String(b).localeCompare(String(a), undefined, {
+                numeric: true
+            })
+        );
+    }
 
         if (!Array.isArray(file.pages)) {
             file.pages = [];
