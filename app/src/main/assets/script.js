@@ -1689,6 +1689,7 @@ else if (
 
 
 
+    
 async function zoomImage(src, searchWord = "") {
 
     const viewer = document.createElement("div");
@@ -1701,14 +1702,13 @@ async function zoomImage(src, searchWord = "") {
         <div class="image-page-number"
              style="
                 position:absolute;
-                top:15px;
-                left:50%;
-                transform:translateX(-50%);
+                top:2px;
+                left:2px;
                 z-index:100001;
                 background:rgba(0,0,0,0.75);
                 color:white;
-                padding:7px 16px;
-                border-radius:20px;
+                padding:2px 6px;
+                border-radius:10px;
                 font-size:14px;
                 font-weight:bold;
                 white-space:nowrap;
@@ -1731,19 +1731,20 @@ async function zoomImage(src, searchWord = "") {
 
     closeBtn.addEventListener("click", () => viewer.remove());
 
-    let currentPage = 0;
-
-    const pageMatch = src.match(/ZBC\.(\d+)\.jpg/i);
-
-    if (pageMatch) {
-        currentPage = Number(pageMatch[1]);
-    }
+    let currentIndex = pages.findIndex(page =>
+        String(page.image).split("/").pop() ===
+        String(src).split("/").pop()
+    );
 
     const totalPages = 550;
 
     function updatePageNumber() {
-        pageNumber.textContent =
-            `Page ${currentPage} / ${totalPages}`;
+
+        const currentRecord = pages[currentIndex];
+
+        pageNumber.textContent = currentRecord
+            ? `No. ${currentRecord.number} / ${pages.length}`
+            : "";
     }
 
     updatePageNumber();
@@ -1760,6 +1761,12 @@ async function zoomImage(src, searchWord = "") {
     let touchStartX = 0;
     let touchStartY = 0;
 
+    let pinchGesture = false;
+    let singleTouchGesture = false;
+
+    let pinchFocusX = 0;
+    let pinchFocusY = 0;
+
     let pageDirection = "";
     let imageVersion = 0;
 
@@ -1771,33 +1778,29 @@ async function zoomImage(src, searchWord = "") {
 
     function changePage(direction) {
 
-        if (!currentPage) return;
+        const newIndex = direction === "next"
+            ? currentIndex + 1
+            : currentIndex - 1;
 
-        const newPage =
-            direction === "next"
-                ? currentPage + 1
-                : currentPage - 1;
-
-        if (newPage < 1 || newPage > totalPages) return;
+        if (newIndex < 0 || newIndex >= pages.length) return;
 
         pageDirection = direction;
 
-        currentPage = newPage;
+        currentIndex = newIndex;
 
         scale = 1;
         posX = 0;
         posY = 0;
 
+        pinchGesture = false;
+        singleTouchGesture = false;
+        startDistance = 0;
+
         updatePageNumber();
 
         overlay.innerHTML = "";
 
-        const newSrc = src.replace(
-            /ZBC\.\d+\.jpg/i,
-            `ZBC.${currentPage}.jpg`
-        );
-
-        img.src = newSrc;
+        img.src = pages[currentIndex].image;
     }
 
     // OCR AND HIGHLIGHT SEARCH WORD
@@ -1913,20 +1916,47 @@ async function zoomImage(src, searchWord = "") {
         return Math.sqrt(dx * dx + dy * dy);
     }
 
-    function updateImage() {
+    // UPDATE IMAGE POSITION AND SIZE
 
-        const maxX = (img.offsetWidth * (scale - 1)) / 2;
-        const maxY = (img.offsetHeight * (scale - 1)) / 2;
+    
+function updateImage() {
 
-        posX = Math.max(-maxX, Math.min(maxX, posX));
-        posY = Math.max(-maxY, Math.min(maxY, posY));
+    const viewerWidth = viewer.clientWidth;
+    const viewerHeight = viewer.clientHeight;
 
-        const transform =
-            `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
+    const imageRatio = img.naturalWidth / img.naturalHeight;
+    const viewerRatio = viewerWidth / viewerHeight;
 
-        img.style.transform = transform;
-        overlay.style.transform = transform;
+    let baseWidth;
+    let baseHeight;
+
+    if (imageRatio > viewerRatio) {
+        baseWidth = viewerWidth;
+        baseHeight = viewerWidth / imageRatio;
+    } else {
+        baseHeight = viewerHeight;
+        baseWidth = viewerHeight * imageRatio;
     }
+
+    const maxX = Math.max(0, (baseWidth * scale - viewerWidth) / 2);
+    const maxY = Math.max(0, (baseHeight * scale - viewerHeight) / 2);
+
+    // Keep the selected position unless it crosses the image boundary.
+    if (Math.abs(posX) > maxX) {
+        posX = Math.sign(posX) * maxX;
+    }
+
+    if (Math.abs(posY) > maxY) {
+        posY = Math.sign(posY) * maxY;
+    }
+
+    const transform =
+        `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
+
+    img.style.transform = transform;
+    overlay.style.transform = transform;
+}
+
 
     // TOUCH START
 
@@ -1938,18 +1968,38 @@ async function zoomImage(src, searchWord = "") {
 
             e.preventDefault();
 
+            pinchGesture = true;
+            singleTouchGesture = false;
+
             startDistance = distance(e.touches);
             startScale = scale;
 
+            const rect = viewer.getBoundingClientRect();
+
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            const midX = (
+                e.touches[0].clientX + e.touches[1].clientX
+            ) / 2;
+
+            const midY = (
+                e.touches[0].clientY + e.touches[1].clientY
+            ) / 2;
+
+            pinchFocusX = (midX - centerX - posX) / scale;
+            pinchFocusY = (midY - centerY - posY) / scale;
         }
 
-        if (e.touches.length === 1) {
+        if (e.touches.length === 1 && !pinchGesture) {
 
             touchStartX = e.touches[0].clientX;
             touchStartY = e.touches[0].clientY;
 
             startX = touchStartX - posX;
             startY = touchStartY - posY;
+
+            singleTouchGesture = scale <= 1;
         }
 
     }, { passive: false });
@@ -1969,10 +2019,26 @@ async function zoomImage(src, searchWord = "") {
                 Math.max(1, startScale * distance(e.touches) / startDistance)
             );
 
+            const rect = viewer.getBoundingClientRect();
+
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            const midX = (
+                e.touches[0].clientX + e.touches[1].clientX
+            ) / 2;
+
+            const midY = (
+                e.touches[0].clientY + e.touches[1].clientY
+            ) / 2;
+
+            posX = midX - centerX - scale * pinchFocusX;
+            posY = midY - centerY - scale * pinchFocusY;
+
             updateImage();
         }
 
-        if (e.touches.length === 1 && scale > 1) {
+        if (e.touches.length === 1 && scale > 1 && !pinchGesture) {
 
             posX = e.touches[0].clientX - startX;
             posY = e.touches[0].clientY - startY;
@@ -1986,7 +2052,22 @@ async function zoomImage(src, searchWord = "") {
 
     viewer.addEventListener("touchend", function(e) {
 
-        if (scale <= 1) {
+        if (pinchGesture) {
+
+            if (e.touches.length < 2) {
+                pinchGesture = false;
+                startDistance = 0;
+            }
+
+            singleTouchGesture = false;
+            return;
+        }
+
+        if (
+            singleTouchGesture &&
+            scale <= 1 &&
+            e.changedTouches.length
+        ) {
 
             const touch = e.changedTouches[0];
 
@@ -2004,14 +2085,9 @@ async function zoomImage(src, searchWord = "") {
                     changePage("prev");
                 }
             }
-
-            scale = 1;
-            posX = 0;
-            posY = 0;
-
-            updateImage();
         }
 
+        singleTouchGesture = false;
         startDistance = 0;
 
     });
@@ -2019,19 +2095,86 @@ async function zoomImage(src, searchWord = "") {
     // CLOSE WHEN TAPPING OUTSIDE IMAGE
 
     viewer.addEventListener("click", function(e) {
+
         if (e.target === viewer) viewer.remove();
+
     });
 
-    // DOUBLE TAP TO RESET ZOOM
+    // DOUBLE TAP: ZOOM 2X AND RESTORE PREVIOUS ZOOM
 
-    img.addEventListener("dblclick", function() {
+    let lastTapTime = 0;
+    let doubleTapZoomed = false;
 
-        scale = 1;
-        posX = 0;
-        posY = 0;
+    let previousScale = 1;
+    let previousPosX = 0;
+    let previousPosY = 0;
 
-        updateImage();
-    });
+    img.addEventListener("touchend", function(e) {
+
+        if (pinchGesture || e.touches.length !== 0) return;
+
+        if (e.changedTouches.length !== 1) return;
+
+        const now = Date.now();
+
+        if (now - lastTapTime < 300) {
+
+            e.preventDefault();
+
+            if (!doubleTapZoomed) {
+
+                // SAVE PREVIOUS ZOOM
+
+                previousScale = scale;
+                previousPosX = posX;
+                previousPosY = posY;
+
+                // ZOOM AT TAPPED POSITION
+
+                const touch = e.changedTouches[0];
+
+                const rect = viewer.getBoundingClientRect();
+
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const localX = (
+                    touch.clientX - centerX - posX
+                ) / scale;
+
+                const localY = (
+                    touch.clientY - centerY - posY
+                ) / scale;
+
+                scale = 2;
+
+                posX = touch.clientX - centerX - localX * scale;
+                posY = touch.clientY - centerY - localY * scale;
+
+                doubleTapZoomed = true;
+
+            } else {
+
+                // RESTORE PREVIOUS ZOOM
+
+                scale = previousScale;
+                posX = previousPosX;
+                posY = previousPosY;
+
+                doubleTapZoomed = false;
+            }
+
+            updateImage();
+
+            lastTapTime = 0;
+
+        } else {
+
+            lastTapTime = now;
+        }
+
+    }, { passive: false });
+
 }
 
 
@@ -4119,6 +4262,19 @@ function escapeHTML(text) {
 
 
 }
+// CLEAR WHOLE SEARCH WORD
+document.getElementById("clearSearch").addEventListener("click", function() {
+
+    document.getElementById("search").value = "";
+
+    currentResultsPage = 1;
+    previousSearchQuery = "";
+
+    searchPages();
+
+    document.getElementById("search").focus();
+
+});
 
 
 
