@@ -6,132 +6,132 @@
 let pages = [];
 
 
-// LOAD TEDIM PAGES
-async function loadPages() {
-    try {
-        const response = await fetch("./data/pages.json");
-
-        if (!response.ok) {
-            throw new Error("Cannot load JSON: " + response.status);
-        }
-
-        const jsonText = await response.text();
-
-        // FIX INVISIBLE SPACES
-        pages = JSON.parse(
-            jsonText.replace(/\u00A0/g, " ")
-        );
-
-        // LOAD SAVED OCR TEXT
-        pages.forEach(page => {
-            try {
-                page.ocr = localStorage.getItem(
-                    "ZBC_OCR_CHIN_V2_" + page.number
-                ) || "";
-            } catch (error) {
-                page.ocr = "";
+    // LOAD TEDIM PAGES
+    async function loadPages() {
+        try {
+            const response = await fetch("./data/pages.json");
+    
+            if (!response.ok) {
+                throw new Error("Cannot load JSON: " + response.status);
             }
-        });
-
-        searchPages();
-
-        // START OCR IMAGE SCANNING
-        scanImages();
-
-    } catch (error) {
-        console.error("Loading error:", error);
-
-        document.getElementById("results").textContent =
-            "Cannot load pages.json. Check JSON format and file location.";
-    }
-}
-
-
-// OCR SCAN ALL IMAGES AND SAVE TEXT
-async function scanImages() {
-
-    if (typeof Tesseract === "undefined") {
-        console.log("OCR library not loaded.");
-        return;
-    }
-
-    let worker;
-
-    try {
-        worker = await Tesseract.createWorker("eng");
-
-        let scanned = 0;
-
-        for (let page of pages) {
-
-            // SKIP ALREADY SCANNED IMAGES
-            if (page.ocr && page.ocr.trim() !== "") {
-                continue;
-            }
-
-            if (!page.image) continue;
-
-            try {
-
-                // LOAD IMAGE USING ITS FULL PATH
-                const image = new Image();
-
-                image.src = new URL(
-                    page.image,
-                    document.baseURI
-                ).href;
-
-                await new Promise((resolve, reject) => {
-                    image.onload = resolve;
-                    image.onerror = reject;
-                });
-
-                // READ TEXT FROM IMAGE
-                const result = await worker.recognize(image);
-
-                page.ocr = result.data.text
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]/g, "");
-
-                // SAVE RECOGNISED TEXT
-                localStorage.setItem(
-                    "ZBC_OCR_CHIN_V2_" + page.number,
-                    page.ocr
-                );
-
-                scanned++;
-
-                console.log(
-                    "OCR completed page:",
-                    page.number
-                );
-
-                searchPages();
-
-            } catch (error) {
-
-                console.log(
-                    "OCR error on page:",
-                    page.number,
-                    error
-                );
-            }
-        }
-
-        console.log("OCR scanning completed!");
-
-    } catch (error) {
-
-        console.error("OCR scanning error:", error);
-
-    } finally {
-
-        if (worker) {
-            await worker.terminate();
+    
+            const jsonText = await response.text();
+    
+            // FIX INVISIBLE SPACES
+            pages = JSON.parse(
+                jsonText.replace(/\u00A0/g, " ")
+            );
+    
+            // LOAD SAVED OCR TEXT
+            pages.forEach(page => {
+                try {
+                    page.ocr = localStorage.getItem(
+                        "ZBC_OCR_CHIN_V2_" + page.number
+                    ) || "";
+                } catch (error) {
+                    page.ocr = "";
+                }
+            });
+    
+            searchPages();
+    
+            // START OCR IMAGE SCANNING
+            scanImages();
+    
+        } catch (error) {
+            console.error("Loading error:", error);
+    
+            document.getElementById("results").textContent =
+                "Cannot load pages.json. Check JSON format and file location.";
         }
     }
-}
-
+    
+    
+    // OCR SCAN ALL IMAGES AND SAVE TEXT
+    async function scanImages() {
+    
+        if (typeof Tesseract === "undefined") {
+            console.log("OCR library not loaded.");
+            return;
+        }
+    
+        let worker;
+    
+        try {
+            worker = await Tesseract.createWorker("eng");
+    
+            let scanned = 0;
+    
+            for (let page of pages) {
+    
+                // SKIP ALREADY SCANNED IMAGES
+                if (page.ocr && page.ocr.trim() !== "") {
+                    continue;
+                }
+    
+                if (!page.image) continue;
+    
+                try {
+    
+                    // LOAD IMAGE USING ITS FULL PATH
+                    const image = new Image();
+    
+                    image.src = new URL(
+                        page.image,
+                        document.baseURI
+                    ).href;
+    
+                    await new Promise((resolve, reject) => {
+                        image.onload = resolve;
+                        image.onerror = reject;
+                    });
+    
+                    // READ TEXT FROM IMAGE
+                    const result = await worker.recognize(image);
+    
+                    page.ocr = result.data.text
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]/g, "");
+    
+                    // SAVE RECOGNISED TEXT
+                    localStorage.setItem(
+                        "ZBC_OCR_CHIN_V2_" + page.number,
+                        page.ocr
+                    );
+    
+                    scanned++;
+    
+                    console.log(
+                        "OCR completed page:",
+                        page.number
+                    );
+    
+                    searchPages();
+    
+                } catch (error) {
+    
+                    console.log(
+                        "OCR error on page:",
+                        page.number,
+                        error
+                    );
+                }
+            }
+    
+            console.log("OCR scanning completed!");
+    
+        } catch (error) {
+    
+            console.error("OCR scanning error:", error);
+    
+        } finally {
+    
+            if (worker) {
+                await worker.terminate();
+            }
+        }
+    }
+    
 
 
 /* =====================================
@@ -988,10 +988,23 @@ function showSearchPageFolderPicker(section, pageNumber) {
 createButton.addEventListener("click", function() {
 
     if (createForm) {
-        createForm.style.display =
-            createForm.style.display === "none"
-                ? "block"
-                : "none";
+
+        const isHidden = createForm.style.display === "none";
+
+        createForm.style.display = isHidden
+            ? "block"
+            : "none";
+
+        if (isHidden) {
+            const oldNameInput = createForm.querySelector(
+                'input[type="text"]'
+            );
+
+            if (oldNameInput) {
+                oldNameInput.value = "";
+            }
+        }
+
         return;
     }
 
@@ -1010,6 +1023,9 @@ createButton.addEventListener("click", function() {
 
     const nameInput = document.createElement("input");
     nameInput.type = "text";
+    
+    
+   nameInput.value = "";
     nameInput.placeholder = "Enter folder name";
 
     nameInput.style.cssText = `
@@ -2828,7 +2844,7 @@ function renderSectionFiles(section, listId) {
 
     const sectionFiles = collections.filter(file =>
     file.section === section
-).reverse();
+);
 
     if (sectionFiles.length === 0) {
         list.innerHTML =
