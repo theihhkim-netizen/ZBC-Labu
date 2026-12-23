@@ -1216,7 +1216,18 @@ createForm.appendChild(colourPreview);
 document.body.style.overflow = "hidden";
 document.body.classList.add("book-remark-popup-open");
 
+const bookScreen = document.getElementById(
+    "bookRemarkFullScreen"
+);
+
+if (bookScreen) {
+    bookScreen.style.overflowY = "hidden";
+}
+
 document.body.appendChild(popup);
+
+
+
 }
 
 
@@ -3625,17 +3636,20 @@ function showSelectDialog(title, message, options, onConfirm) {
 
         addMoreButton.textContent = "＋ Add More Pages";
 
-        addMoreButton.style.cssText = `
-            width:100%;
-            padding:13px;
-            margin-bottom:16px;
-            background:#238b57;
-            color:white;
-            border:none;
-            border-radius:10px;
-            font-size:14px;
-            font-weight:bold;
-        `;
+            addMoreButton.style.cssText = `
+    width:100%;
+    padding:13px;
+    margin-bottom:16px;
+    background:#238b57;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:bold;
+    position:sticky;
+    top:85px;
+    z-index:100;
+`;
 
         
 addMoreButton.addEventListener("click", function() {
@@ -3644,6 +3658,37 @@ addMoreButton.addEventListener("click", function() {
     if (oldPopup) oldPopup.remove();
 
     const selectedPages = new Set();
+    
+    
+   const bookScreen = document.getElementById("bookRemarkFullScreen");
+
+function lockBookScreen() {
+    if (bookScreen) {
+        bookScreen.style.overflowY = "hidden";
+
+        bookScreen.addEventListener(
+            "touchmove",
+            stopBackgroundScroll,
+            { passive: false }
+        );
+    }
+}
+
+function stopBackgroundScroll(event) {
+    event.preventDefault();
+}
+
+function unlockBookScreen() {
+    if (bookScreen) {
+        bookScreen.style.overflowY = "auto";
+        bookScreen.removeEventListener(
+            "touchmove",
+            stopBackgroundScroll
+        );
+    }
+}
+    
+    
 
     const popup = document.createElement("div");
     popup.id = "pageConfirmPopup";
@@ -3886,8 +3931,10 @@ searchRow.appendChild(searchButton);
             results.innerHTML = "";
 
             const notice = document.createElement("p");
-            notice.textContent =
-                "Page " + number + " cannot be found. Please check the page number.";
+            notice.innerHTML =
+    'Page <span style="color:#238b57;"> [ ' +
+    number +
+    ' ] </span> cannot be found. Please check the page number.';
 
             notice.style.cssText = `
                 color:#df4545;
@@ -3968,6 +4015,7 @@ searchRow.appendChild(searchButton);
 
     cancelButton.addEventListener("click", function() {
         popup.remove();
+unlockBookScreen();
     });
 
     card.appendChild(heading);
@@ -3980,7 +4028,8 @@ searchRow.appendChild(searchButton);
     card.appendChild(cancelButton);
 
     popup.appendChild(card);
-    document.body.appendChild(popup);
+    lockBookScreen();
+document.body.appendChild(popup);
 
     renderSelected();
 
@@ -4014,7 +4063,7 @@ searchRow.appendChild(searchButton);
         // DISPLAY PAGES
         // =================================
 
-        file.pages.forEach(number => {
+        [...file.pages].reverse().forEach(number => {
 
             const page = pages.find(item =>
                 String(item.number) === String(number)
