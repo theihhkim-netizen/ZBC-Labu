@@ -25,6 +25,23 @@ header p {
     margin: 5px 0;
 }
 
+
+/* UNIVERSAL BACK BUTTON */
+#universalBack {
+    position: absolute;
+    left: 55px;
+    top: 10px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 2px 8px;
+    cursor: pointer;
+    z-index: 2001;
+}
+
+
 .container {
     max-width: 650px;
     margin: auto;

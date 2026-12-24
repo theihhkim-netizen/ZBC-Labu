@@ -79,23 +79,14 @@ public class MainActivity extends AppCompatActivity {
 public void onBackPressed() {
 
     webView.evaluateJavascript(
-        "(function() {" +
-        "var viewer = document.querySelector('.image-viewer');" +
-        "if (viewer) {" +
-        "viewer.remove();" +
-        "return 'viewer';" +
-        "}" +
-        "return 'page';" +
-        "})()",
-        value -> {
+    "window.handleAppBack ? window.handleAppBack() : 'main'",
+    value -> {
 
-            if ("\"viewer\"".equals(value)) {
-                return;
-            }
+        if (!"\"main\"".equals(value)) {
+            return;
+        }
 
-            if (webView.canGoBack()) {
-                webView.goBack();
-            } else {
+        
 
                 AlertDialog dialog =
                     new AlertDialog.Builder(MainActivity.this).create();
@@ -218,7 +209,7 @@ public void onBackPressed() {
                     dialog.dismiss();
                     finish();
                 });
-            }
+            
         }
     );
 }

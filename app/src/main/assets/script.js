@@ -2411,6 +2411,7 @@ let collections = [];
 console.log("ALL SAVED FILES:", collections);
 
 let currentSection = "";
+let appBackStack = [];
 
 
 /* LOAD EXISTING FILES */
@@ -2487,19 +2488,24 @@ const sectionPanels = {
     "About": "aboutPanel"
 };
 
+    /* OPEN AND CLOSE SIDEBAR */
 
-/* OPEN AND CLOSE SIDEBAR */
+const universalBack = document.getElementById("universalBack");
 
 if (openNav) {
     openNav.addEventListener("click", function () {
         sideNav.classList.add("active");
         navOverlay.classList.add("active");
+
+        universalBack.hidden = false;
     });
 }
 
-function closeSidebar() {
+    function closeSidebar() {
     sideNav.classList.remove("active");
     navOverlay.classList.remove("active");
+
+    universalBack.hidden = true;
 }
 
 if (closeNav) {
@@ -2571,23 +2577,72 @@ document.querySelectorAll(".nav-item").forEach(button => {
 
 });
 
+    /* BACK TO MENU */
 
-/* BACK TO MENU */
+function returnToMenu() {
+
+    Object.values(sectionPanels).forEach(id => {
+        const panel = document.getElementById(id);
+
+        if (panel) panel.hidden = true;
+    });
+
+    sectionContent.hidden = true;
+    sidebarMenu.hidden = false;
+}
+
+    /* UNIVERSAL BACK NAVIGATION */
+
+window.handleAppBack = function () {
+
+    // 1. Close image viewer
+    const viewer = document.querySelector(".image-viewer");
+
+    if (viewer) {
+        viewer.remove();
+        return "handled";
+    }
+
+    // 2. Close open folder
+    const folder = document.getElementById("bookRemarkFullScreen");
+
+    if (folder) {
+        const section = folder.dataset.section;
+        const listId = folder.dataset.listId;
+
+        folder.remove();
+        renderSectionFiles(section, listId);
+
+        return "handled";
+    }
+
+    // 3. Return to sidebar menu
+    if (!sectionContent.hidden) {
+        returnToMenu();
+        return "handled";
+    }
+
+    // 4. Close sidebar
+    if (sideNav.classList.contains("active")) {
+        closeSidebar();
+        return "handled";
+    }
+
+    // 5. Already on main screen
+    return "main";
+};
+
+
+/* UNIVERSAL BACK ARROW */
+
+universalBack.addEventListener("click", function () {
+    window.handleAppBack();
+});
+
+
 
 if (backToMenu) {
-
-    backToMenu.addEventListener("click", function () {
-
-        Object.values(sectionPanels).forEach(id => {
-            const panel = document.getElementById(id);
-
-            if (panel) panel.hidden = true;
-        });
-
-        sectionContent.hidden = true;
-        sidebarMenu.hidden = false;
-
-    });
+    backToMenu.addEventListener("click", returnToMenu);
 }
 
 
@@ -3564,6 +3619,11 @@ function showSelectDialog(title, message, options, onConfirm) {
 
         const screen = document.createElement("div");
         screen.id = "bookRemarkFullScreen";
+        
+       screen.dataset.section = section;
+screen.dataset.listId = listId;
+        
+        
 
         screen.style.cssText = `
             position:fixed;
@@ -3608,10 +3668,10 @@ function showSelectDialog(title, message, options, onConfirm) {
             padding:3px 8px;
         `;
 
-        backButton.addEventListener("click", function() {
-            screen.remove();
-            renderSectionFiles(section, listId);
-        });
+            backButton.addEventListener("click", function() {
+    screen.remove();
+    renderSectionFiles(section, listId);
+});
 
         const folderTitle = document.createElement("strong");
         folderTitle.textContent = file.name;
