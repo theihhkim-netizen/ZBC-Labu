@@ -2593,6 +2593,7 @@ function returnToMenu() {
 
     /* UNIVERSAL BACK NAVIGATION */
 
+    
 window.handleAppBack = function () {
 
     // 1. Close image viewer
@@ -2603,7 +2604,22 @@ window.handleAppBack = function () {
         return "handled";
     }
 
-    // 2. Close open folder
+    // 2. Return from Star colour pages to Star groups
+    const highlightedList = document.getElementById(
+        "highlightedCollectionsList"
+    );
+
+    if (
+        !sectionContent.hidden &&
+        sectionTitle.textContent === "Highlighted" &&
+        highlightedList &&
+        highlightedList.querySelector("h3")
+    ) {
+        renderHighlightedGroups();
+        return "handled";
+    }
+
+    // 3. Close open folder
     const folder = document.getElementById("bookRemarkFullScreen");
 
     if (folder) {
@@ -2616,21 +2632,22 @@ window.handleAppBack = function () {
         return "handled";
     }
 
-    // 3. Return to sidebar menu
+    // 4. Return to sidebar menu
     if (!sectionContent.hidden) {
         returnToMenu();
         return "handled";
     }
 
-    // 4. Close sidebar
+    // 5. Close sidebar
     if (sideNav.classList.contains("active")) {
         closeSidebar();
         return "handled";
     }
 
-    // 5. Already on main screen
+    // 6. Already on main screen
     return "main";
 };
+
 
 
 /* UNIVERSAL BACK ARROW */
