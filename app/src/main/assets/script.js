@@ -604,11 +604,7 @@ bookRemarkButton.style.width = "93px";
 
             bookRemarkButton.textContent = "Add to Book Remark";
 
-            styleActionButton(
-    bookRemarkButton,
-    darkMode ? "#263648" : "white",
-    darkMode ? "#ffffff" : hex
-);
+            styleActionButton(bookRemarkButton, "white", hex);
            bookRemarkButton.style.border = "1px solid " + hex;
             
 
@@ -4819,16 +4815,28 @@ if (darkModeToggle) {
         enabled ? "#ffffff" : "#172b46";
 
     document.querySelectorAll(
-        ".result, .stat, .side-nav, .side-nav *, .collection-item"
-    ).forEach(element => {
+    ".result, .stat, .side-nav, .side-nav *"
+).forEach(element => {
 
-        element.style.background =
-            enabled ? "#263648" : "";
+    element.style.background =
+        enabled ? "#263648" : "";
 
-        element.style.color =
-            enabled ? "#ffffff" : "";
+    element.style.color =
+        enabled ? "#ffffff" : "";
 
-    });
+});
+
+document.querySelectorAll(
+    ".book-remark-card"
+).forEach(element => {
+
+    element.style.background =
+        enabled ? "" : "";
+
+    element.style.color =
+        enabled ? "" : "";
+
+});
 
     localStorage.setItem(
         "ZBC_DARK_MODE",
