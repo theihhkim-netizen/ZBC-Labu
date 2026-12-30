@@ -2522,6 +2522,16 @@ if (closeNav) {
     closeNav.addEventListener("click", closeSidebar);
 }
 
+const globalBack = document.getElementById("globalBack");
+
+if (globalBack) {
+    globalBack.addEventListener("click", () => {
+        if (typeof window.handleAppBack === "function") {
+            window.handleAppBack();
+        }
+    });
+}
+
 if (navOverlay) {
     navOverlay.addEventListener("click", closeSidebar);
 }
@@ -2535,6 +2545,9 @@ function showSection(section) {
 
     sidebarMenu.hidden = true;
     sectionContent.hidden = false;
+    
+   updateGlobalBackVisibility();
+    
 
     Object.values(sectionPanels).forEach(id => {
         const panel = document.getElementById(id);
@@ -2587,6 +2600,18 @@ document.querySelectorAll(".nav-item").forEach(button => {
 
 });
 
+
+
+function updateGlobalBackVisibility() {
+
+    const globalBack = document.getElementById("globalBack");
+
+    if (!globalBack) return;
+
+    globalBack.hidden = !sidebarMenu.hidden;
+}
+
+
     /* BACK TO MENU */
 
 function returnToMenu() {
@@ -2599,6 +2624,8 @@ function returnToMenu() {
 
     sectionContent.hidden = true;
     sidebarMenu.hidden = false;
+
+updateGlobalBackVisibility();
 }
 
     /* UNIVERSAL BACK NAVIGATION */
@@ -4813,6 +4840,8 @@ if (darkModeToggle) {
         localStorage.getItem("ZBC_DARK_MODE") === "true";
 
         window.applyDarkMode = function(enabled) {
+           document.body.classList.toggle("dark-mode", enabled);
+            
 
     document.body.style.background =
         enabled ? "#17212e" : "#f0f3f8";

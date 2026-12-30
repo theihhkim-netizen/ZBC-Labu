@@ -48,7 +48,7 @@ header p {
     padding: 18px;
 }
 
-.search {
+    .search {
     width: 100%;
     padding: 15px;
     border: 1px solid #ccc;
@@ -56,6 +56,16 @@ header p {
     font-size: 17px;
     background: white;
     color: #172b46;
+}
+
+body.dark-mode .search {
+    background: #263648;
+    color: #ffffff;
+    border-color: #455a70;
+}
+
+body.dark-mode .search::placeholder {
+    color: #b8c5d3;
 }
 
 .stats {
@@ -237,6 +247,11 @@ mark {
     font-size: 27px;
     cursor: pointer;
 }
+
+body.dark-mode .search-box {
+    background: #17212e;
+}
+
 
 /* MENU BUTTON */
 
@@ -1003,4 +1018,36 @@ body.book-popup-lock {
     to {
         transform: translateX(0);
     }
+}
+
+#globalBack {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 11px;
+
+    background: rgba(255,255,255,0.12);
+    color: white;
+
+    font-size: 25px;
+    line-height: 1;
+    padding: 0;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#globalBack:active {
+    transform: scale(0.92);
+    background: rgba(255,255,255,0.25);
+}
+
+#globalBack[hidden] {
+    display: none;
 }
