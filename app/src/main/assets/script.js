@@ -2831,7 +2831,7 @@ function createFileForSection(section, listId) {
                 return;
             }
 
-            collections.push({
+            collections.unshift({
                 id: Date.now().toString() +
                     Math.random().toString(16).slice(2),
 
