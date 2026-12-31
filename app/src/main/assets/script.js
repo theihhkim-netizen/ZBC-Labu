@@ -2776,7 +2776,11 @@ function createFileForSection(section, listId) {
             </select>`;
 
     list.innerHTML = `
-        <div class="file-form">
+        <div class="file-form"
+     style="background:#f0f3f8 !important;
+            color:#172b46 !important;
+            border:1px solid #dce3ec;
+            color-scheme:light;">
 
             <h3>Create New File</h3>
 
@@ -4864,9 +4868,10 @@ if (darkModeToggle) {
     ).forEach(element => {
 
     // Keep Highlighted folders in normal appearance
-    if (
+   if (
     element.closest("#highlightedCollectionsList") ||
-    element.closest(".book-remark-card")
+    element.closest(".book-remark-card") ||
+    element.closest(".file-form")
 ) {
     return;
 }
