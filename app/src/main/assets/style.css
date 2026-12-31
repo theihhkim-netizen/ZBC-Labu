@@ -142,6 +142,10 @@ footer {
     touch-action: none;
 }
 
+body.dark-mode .image-viewer {
+    background: #17212e;
+}
+
 
 
 
@@ -160,6 +164,15 @@ footer {
     transform: translate(-50%, -50%);
     transform-origin: center center;
 }
+
+
+body.dark-mode .zoom-picture {
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+
+
 
 .highlight-overlay {
     position: absolute;

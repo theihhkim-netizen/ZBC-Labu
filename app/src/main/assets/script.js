@@ -1944,7 +1944,7 @@ async function zoomImage(src, searchWord = "") {
              ">
         </div>
 
-        <img class="zoom-picture" src="${src}" alt="Page image">
+      <img class="zoom-picture dark-page-image" src="${src}" alt="Page image">
 
         <svg class="highlight-overlay"
              xmlns="http://www.w3.org/2000/svg">
