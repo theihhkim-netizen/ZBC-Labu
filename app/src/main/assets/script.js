@@ -4864,10 +4864,12 @@ if (darkModeToggle) {
     ).forEach(element => {
 
     // Keep Highlighted folders in normal appearance
-    if (element.closest("#highlightedCollectionsList")) {
-        return;
-    }
-
+    if (
+    element.closest("#highlightedCollectionsList") ||
+    element.closest(".book-remark-card")
+) {
+    return;
+}
     element.style.background =
         enabled ? "#263648" : "";
 
@@ -4876,17 +4878,7 @@ if (darkModeToggle) {
 
 });
 
-    document.querySelectorAll(
-        ".book-remark-card .collection-item-pages, .book-remark-more summary, .book-remark-more button"
-    ).forEach(element => {
-
-        element.style.background =
-            enabled ? "#263648" : "";
-
-        element.style.color =
-            enabled ? "#ffffff" : "";
-
-    });
+    
 
     localStorage.setItem(
         "ZBC_DARK_MODE",
