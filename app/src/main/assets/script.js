@@ -235,8 +235,10 @@ function choosePageStar(pageNumber) {
     // CREATE POPUP CARD
     const card = document.createElement("div");
 
-    card.style.background = "#ffffff";
-    card.style.color = "#172b46";
+    const darkMode = document.body.classList.contains("dark-mode");
+
+card.style.background = darkMode ? "#263648" : "#ffffff";
+card.style.color = darkMode ? "#ffffff" : "#172b46";
     card.style.width = "100%";
     card.style.maxWidth = "340px";
     card.style.maxHeight = "85vh";
@@ -284,8 +286,8 @@ function choosePageStar(pageNumber) {
                 ? "2px solid " + hex
                 : "1px solid #dddddd";
         button.style.borderRadius = "9px";
-        button.style.background = "#f0f3f8";
-        button.style.color = "#172b46";
+        button.style.background = darkMode ? "#17212e" : "#f0f3f8";
+button.style.color = darkMode ? "#ffffff" : "#172b46";
         button.style.fontSize = "15px";
         button.style.cursor = "pointer";
         button.style.boxSizing = "border-box";
