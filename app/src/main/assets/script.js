@@ -650,14 +650,26 @@ bookRemarkButton.style.width = "93px";
         button.style.padding = "8px";
 
         const groupHeading = document.createElement("strong");
+        
+       groupHeading.className = "highlighted-group-heading";
+        
 
         groupHeading.textContent = "★ " + colour;
         groupHeading.style.color = hex;
+        
+       groupHeading.style.setProperty("color", hex, "important");
+        
 
         const count = document.createElement("span");
+        
+       count.className = "highlighted-group-count";
+        
 
         count.textContent = savedPages.length + " pages";
         count.style.float = "right";
+        
+        count.style.setProperty("color", "#666", "important");
+        
 
         button.appendChild(groupHeading);
         button.appendChild(count);
@@ -668,6 +680,15 @@ bookRemarkButton.style.width = "93px";
 
         group.appendChild(button);
         list.appendChild(group);
+        
+        
+       console.log("Highlighted colour check:", {
+    colour: hex,
+    starColour: groupHeading.style.color,
+    countColour: count.style.color
+});
+        
+        
 
     });
 }
@@ -4850,16 +4871,21 @@ if (darkModeToggle) {
         enabled ? "#ffffff" : "#172b46";
 
     document.querySelectorAll(
-        ".result, .stat, .side-nav, .side-nav *"
+        ".result, .stat, .side-nav, .side-nav *:not(.highlighted-group-heading):not(.highlighted-group-count)"
     ).forEach(element => {
 
-        element.style.background =
-            enabled ? "#263648" : "";
+    // Keep Highlighted folders in normal appearance
+    if (element.closest("#highlightedCollectionsList")) {
+        return;
+    }
 
-        element.style.color =
-            enabled ? "#ffffff" : "";
+    element.style.background =
+        enabled ? "#263648" : "";
 
-    });
+    element.style.color =
+        enabled ? "#ffffff" : "";
+
+});
 
     document.querySelectorAll(
         ".book-remark-card .collection-item-pages, .book-remark-more summary, .book-remark-more button"
@@ -4879,17 +4905,6 @@ if (darkModeToggle) {
     );
 };
 
-document.querySelectorAll(
-    ".book-remark-card .collection-item-pages, .book-remark-more summary, .book-remark-more button"
-).forEach(element => {
-
-    element.style.background =
-        enabled ? "#263648" : "";
-
-    element.style.color =
-        enabled ? "#ffffff" : "";
-
-});
 
     applyDarkMode(darkModeToggle.checked);
 

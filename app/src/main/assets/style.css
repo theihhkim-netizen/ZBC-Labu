@@ -1020,34 +1020,24 @@ body.book-popup-lock {
     }
 }
 
+
+
+
+
 #globalBack {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 11px;
-
-    background: rgba(255,255,255,0.12);
+    border: none;
+    background: transparent;
     color: white;
-
-    font-size: 25px;
-    line-height: 1;
-    padding: 0;
-
+    font-size: 30px;
+    font-weight: 400;
+    padding: 0 8px 0 0;
     cursor: pointer;
-    transition: 0.2s ease;
 }
 
 #globalBack:active {
-    transform: scale(0.92);
-    background: rgba(255,255,255,0.25);
+    opacity: 0.6;
 }
 
 #globalBack[hidden] {
     display: none;
-}
+
