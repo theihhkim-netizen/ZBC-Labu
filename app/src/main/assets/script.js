@@ -2741,35 +2741,26 @@ if (openMainSearch) {
 
 /* CREATE FILE - EACH SECTION HAS ITS OWN BUTTON */
 
+    
 function createFileForSection(section, listId) {
 
     const list = document.getElementById(listId);
-
     if (!list) return;
 
     const isBookRemark = section === "Book Remark";
 
     const colourInput = isBookRemark
         ? `<div class="colour-picker-row">
-
                 <label for="newFileColor" class="colour-picker-button">
                     🎨 Colour
                 </label>
-
                 <div class="colour-picker-control"
                      id="colourPickerDisplay">
-
-                    <input
-                        type="color"
-                        id="newFileColor"
-                        value="#51ff8e"
-                    >
-
+                    <input type="color"
+                           id="newFileColor"
+                           value="#51ff8e">
                 </div>
-
             </div>
-
-
             <div class="colour-picker-divider"></div>`
         : `<select id="newFileColor">
                 <option value="#2878c8">Blue</option>
@@ -2781,51 +2772,118 @@ function createFileForSection(section, listId) {
                 <option value="#df65a6">Pink</option>
             </select>`;
 
-    list.innerHTML = `
-        <div class="file-form"
-     style="background:#f0f3f8 !important;
-            color:#172b46 !important;
-            border:1px solid #dce3ec;
-            color-scheme:light;">
+    const darkMode = document.body.classList.contains("dark-mode");
 
-            <h3>Create New File</h3>
+    // REMOVE OLD POPUP IF IT EXISTS
+    document.getElementById("createFileModalOverlay")?.remove();
 
-            <input
-                type="text"
-                id="newFileName"
-                placeholder="Enter file name"
-            >
+    // CREATE POPUP ON THE WHOLE PHONE SCREEN
+    document.body.insertAdjacentHTML("beforeend", `
+        <div id="createFileModalOverlay"
+             style="
+                position:fixed;
+                inset:0;
+                width:100%;
+                height:100%;
+                background:rgba(0,0,0,0.65);
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                padding:20px;
+                box-sizing:border-box;
+                z-index:100000;
+                overflow-y:auto;
+             ">
 
-            ${colourInput}
+            <div class="file-form"
+                 style="
+                    width:100%;
+                    max-width:420px;
+                    max-height:90vh;
+                    overflow-y:auto;
+                    box-sizing:border-box;
+                    background:${darkMode ? "#263648" : "#f0f3f8"} !important;
+                    color:${darkMode ? "#ffffff" : "#172b46"} !important;
+                    border:2px solid ${darkMode ? "#7189a3" : "#dce3ec"};
+                    border-radius:16px;
+                    padding:20px;
+                    color-scheme:${darkMode ? "dark" : "light"};
+                 ">
 
-            ${isBookRemark ? `
-                <div id="folderPreview"
-                     class="collection-item"
-                     style="border-left:5px solid #2878c8;
-                            background:#2878c818;">
+                <h3 style="color:${darkMode ? "#ffffff" : "#172b46"};">
+                    Create New File
+                </h3>
 
-                    <div class="collection-item-title">
-                        <span id="previewFolderName">New Folder</span>
+                <input
+                    type="text"
+                    id="newFileName"
+                    placeholder="Enter file name"
+                >
+
+                ${colourInput}
+
+                ${isBookRemark ? `
+                    <div id="folderPreview"
+                         class="collection-item"
+                         style="border-left:5px solid #2878c8;
+                                background:#2878c818;">
+
+                        <div class="collection-item-title">
+                            <span id="previewFolderName">New Folder</span>
+                        </div>
+
+                        <div class="collection-item-pages">
+                            Pages: No pages yet
+                        </div>
+
                     </div>
+                ` : ""}
 
-                    <div class="collection-item-pages">
-                        Pages: No pages yet
-                    </div>
+               <div style="
+    display:flex !important;
+    flex-direction:row !important;
+    gap:12px !important;
+    width:100% !important;
+    margin-top:20px;
+">
 
-                </div>
-            ` : ""}
+    <button type="button" id="saveNewFile"
+        style="
+            flex:1 !important;
+            width:50% !important;
+            height:48px !important;
+            background:#2878c8 !important;
+            color:white !important;
+            border:none !important;
+            border-radius:12px !important;
+            font-size:15px !important;
+            font-weight:bold !important;
+        ">
+        ✓ Save File
+    </button>
 
-            <button type="button" id="saveNewFile">
-                Save File
-            </button>
+    <button type="button" id="cancelNewFile"
+        style="
+            flex:1 !important;
+            width:50% !important;
+            height:48px !important;
+            background:#52677d !important;
+            color:white !important;
+            border:none !important;
+            border-radius:12px !important;
+            font-size:15px !important;
+            font-weight:bold !important;
+        ">
+        ✕ Cancel
+    </button>
 
-            <button type="button" id="cancelNewFile">
-                Cancel
-            </button>
+</div>
 
+            </div>
         </div>
-    `;
+    `);
 
+    const overlay = document.getElementById("createFileModalOverlay");
     const nameInput = document.getElementById("newFileName");
     const colorInput = document.getElementById("newFileColor");
 
@@ -2839,13 +2897,11 @@ function createFileForSection(section, listId) {
 
             const color = colorInput.value;
 
-            // Update colour picker display
             colourDisplay.style.backgroundColor = color;
-
-            // Update folder preview
-            preview.style.borderLeft = "5px solid " + color;
-            preview.style.backgroundColor = color + "18";
-
+            preview.style.border = "2px solid " + color;
+preview.style.borderLeftWidth = "7px";
+preview.style.backgroundColor = color + "18";
+preview.style.borderRadius = "10px";
             previewName.style.color = color;
 
             previewName.textContent =
@@ -2890,18 +2946,19 @@ function createFileForSection(section, listId) {
 
             saveCollections();
 
+            overlay.remove();
             renderSectionFiles(section, listId);
         });
 
     document.getElementById("cancelNewFile")
         .addEventListener("click", function () {
 
+            overlay.remove();
             renderSectionFiles(section, listId);
-
         });
+
+    nameInput.focus();
 }
-
-
 
 
 
@@ -3003,8 +3060,12 @@ function renderSectionFiles(section, listId) {
             ? "collection-item book-remark-card"
             : "collection-item";
 
-        item.style.borderLeftColor =
-            file.color || "#2878c8";
+        item.style.border =
+    "2px solid " + (file.color || "#2878c8");
+
+item.style.borderLeftWidth = "6px";
+
+item.style.borderRadius = "12px";
 
         if (section === "Book Remark") {
 
@@ -3054,13 +3115,15 @@ function renderSectionFiles(section, listId) {
 
                     <details class="book-remark-more">
 
-                        <summary>⋯ More options</summary>
+    <summary>
+        ⋯ More options
+    </summary>
 
-                        <button type="button" data-action="delete">
-                            Delete Folder
-                        </button>
+    <button type="button" data-action="delete">
+        Delete Folder
+    </button>
 
-                    </details>
+</details>
 
                 </div>
             `;
@@ -3152,6 +3215,27 @@ function renderSectionFiles(section, listId) {
 
             });
         }
+        
+        
+        
+        
+       // APPLY DARK MODE TO MORE OPTIONS
+if (
+    section === "Book Remark" &&
+    document.body.classList.contains("dark-mode")
+) {
+    item.querySelectorAll(
+        ".book-remark-more, .book-remark-more summary, .book-remark-more button"
+    ).forEach(element => {
+        element.style.setProperty(
+            "color",
+            "#ffffff",
+            "important"
+        );
+    });
+}
+        
+        
 
         list.appendChild(item);
 
@@ -4890,6 +4974,10 @@ if (darkModeToggle) {
 });
 
     
+    
+    
+    
+    
 
     localStorage.setItem(
         "ZBC_DARK_MODE",
@@ -4908,6 +4996,9 @@ if (darkModeToggle) {
 }
 
 
+
+
+
 /* TEXT APPEARANCE SETTINGS */
 
 const fontSizeControl =
@@ -4916,53 +5007,217 @@ const fontSizeControl =
 const fontStyleControl =
     document.getElementById("fontStyleControl");
 
+const container =
+    document.querySelector(".container");
 
-/* FONT SIZE */
 
-if (fontSizeControl) {
+/* 30 FONT STYLES */
 
-    fontSizeControl.value =
-        localStorage.getItem("ZBC_FONT_SIZE") || "16px";
+const fontStyles = [
+    "Arial",
+    "Roboto",
+    "Noto Sans",
+    "Open Sans",
+    "Lato",
+    "Verdana",
+    "Tahoma",
+    "Trebuchet MS",
+    "Calibri",
+    "Segoe UI",
+    "Georgia",
+    "Times New Roman",
+    "Garamond",
+    "Palatino Linotype",
+    "Cambria",
+    "Book Antiqua",
+    "Merriweather",
+    "Libre Baskerville",
+    "Lora",
+    "Crimson Text",
+    "Poppins",
+    "Montserrat",
+    "Nunito",
+    "Ubuntu",
+    "Source Sans 3",
+    "Inter",
+    "Raleway",
+    "Quicksand",
+    "Courier New",
+    "Roboto Slab"
+];
 
-    document.querySelector(".container").style.fontSize =
-        fontSizeControl.value;
 
-    fontSizeControl.addEventListener("change", function () {
+/* POPUP ELEMENTS */
 
-        document.querySelector(".container").style.fontSize =
-            this.value;
+const fontSizePopup =
+    document.getElementById("fontSizePopup");
+
+const fontStylePopup =
+    document.getElementById("fontStylePopup");
+
+const fontSizeSlider =
+    document.getElementById("fontSizeSlider");
+
+const fontSizeNumber =
+    document.getElementById("fontSizeNumber");
+
+const fontStyleList =
+    document.getElementById("fontStyleList");
+
+
+/* LOAD SAVED SETTINGS */
+
+let savedSize =
+    localStorage.getItem("ZBC_FONT_SIZE") || "16px";
+
+let savedStyle =
+    localStorage.getItem("ZBC_FONT_STYLE") || "Roboto";
+
+if (container) {
+    container.style.fontSize = savedSize;
+    container.style.fontFamily = savedStyle;
+}
+
+
+/* OPEN TEXT SIZE POPUP */
+
+document.getElementById("openFontSize")
+    .addEventListener("click", function () {
+
+        const size = parseInt(savedSize) || 16;
+
+        fontSizeSlider.value = size;
+        fontSizeNumber.value = size;
+
+        fontSizePopup.hidden = false;
+    });
+
+
+/* SYNC SIZE SLIDER AND NUMBER */
+
+fontSizeSlider.addEventListener("input", function () {
+    fontSizeNumber.value = this.value;
+});
+
+fontSizeNumber.addEventListener("input", function () {
+
+    if (this.value !== "") {
+        const size = Math.max(
+            8,
+            Math.min(50, Number(this.value))
+        );
+
+        fontSizeSlider.value = size;
+    }
+});
+
+
+/* APPLY TEXT SIZE */
+
+document.getElementById("applyFontSize")
+    .addEventListener("click", function () {
+
+        let size = Number(fontSizeNumber.value);
+
+        if (!Number.isFinite(size)) {
+            size = 16;
+        }
+
+        size = Math.max(8, Math.min(50, size));
+
+        savedSize = size + "px";
+
+        if (container) {
+            container.style.fontSize = savedSize;
+        }
 
         localStorage.setItem(
             "ZBC_FONT_SIZE",
-            this.value
+            savedSize
         );
+
+        fontSizePopup.hidden = true;
+    });
+
+
+/* CLOSE TEXT SIZE POPUP */
+
+document.getElementById("closeFontSize")
+    .addEventListener("click", function () {
+        fontSizePopup.hidden = true;
+    });
+
+
+/* CREATE FONT STYLE LIST */
+
+function renderFontStyles() {
+
+    fontStyleList.innerHTML = "";
+
+    fontStyles.forEach(function (font) {
+
+        const option = document.createElement("div");
+
+        option.className = "font-style-option";
+
+        option.textContent = font;
+option.style.textAlign = "center";
+
+        option.style.fontFamily = font;
+
+        if (font === savedStyle) {
+            option.classList.add("selected");
+        }
+
+        option.addEventListener("click", function () {
+
+            savedStyle = font;
+
+            renderFontStyles();
+        });
+
+        fontStyleList.appendChild(option);
 
     });
 }
 
 
-/* FONT STYLE */
+/* OPEN FONT STYLE POPUP */
 
-if (fontStyleControl) {
+document.getElementById("openFontStyle")
+    .addEventListener("click", function () {
 
-    fontStyleControl.value =
-        localStorage.getItem("ZBC_FONT_STYLE") || "Arial";
+        renderFontStyles();
 
-    document.querySelector(".container").style.fontFamily =
-        fontStyleControl.value;
+        fontStylePopup.hidden = false;
+    });
 
-    fontStyleControl.addEventListener("change", function () {
 
-        document.querySelector(".container").style.fontFamily =
-            this.value;
+/* APPLY FONT STYLE */
+
+document.getElementById("applyFontStyle")
+    .addEventListener("click", function () {
+
+        if (container) {
+            container.style.fontFamily = savedStyle;
+        }
 
         localStorage.setItem(
             "ZBC_FONT_STYLE",
-            this.value
+            savedStyle
         );
 
+        fontStylePopup.hidden = true;
     });
-}
+
+
+/* CLOSE FONT STYLE POPUP */
+
+document.getElementById("closeFontStyle")
+    .addEventListener("click", function () {
+        fontStylePopup.hidden = true;
+    });
+
 
 
 /* HTML ESCAPE */

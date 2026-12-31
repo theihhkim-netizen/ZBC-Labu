@@ -1,12 +1,19 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tedim Search App</title>
+
     <link rel="stylesheet" href="./style.css">
+
+    <!-- LUCIDE ICON LIBRARY -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
 </head>
+
 
 <body>
 
@@ -183,42 +190,82 @@
 
         </div>
 
-        <!-- TEXT APPEARANCE SECTION -->
-        <div id="textAppearancePanel" class="section-panel" hidden>
+        
+<!-- TEXT APPEARANCE SECTION -->
+<div id="textAppearancePanel" class="section-panel" hidden>
 
-            <h4>Text Appearance</h4>
+    <h4>Text Appearance</h4>
 
-            <label for="fontSizeControl">
-                Text Size
-            </label>
+    <button type="button" id="openFontSize">
+        Text Size
+    </button>
 
-            <select id="fontSizeControl">
+    <button type="button" id="openFontStyle">
+        Font Style
+    </button>
 
-                <option value="14px">Small</option>
-                <option value="16px" selected>Normal</option>
-                <option value="18px">Large</option>
-                <option value="22px">Extra Large</option>
-                <option value="26px">Very Large</option>
+</div>
 
-            </select>
 
-            <label for="fontStyleControl">
-                Font Style
-            </label>
+<!-- TEXT SIZE POPUP -->
+<div id="fontSizePopup" class="appearance-popup" hidden>
 
-            <select id="fontStyleControl">
+    <div class="appearance-popup-content">
 
-                <option value="Arial, sans-serif">Arial</option>
-                <option value="Georgia, serif">Georgia</option>
-                <option value="Verdana, sans-serif">Verdana</option>
+        <h3>Choose Text Size</h3>
 
-                <option value="Times New Roman, serif">
-                    Times New Roman
-                </option>
+        <input
+            type="range"
+            id="fontSizeSlider"
+            min="8"
+            max="50"
+            value="16"
+        >
 
-            </select>
-
+        <div>
+            <input
+                type="number"
+                id="fontSizeNumber"
+                min="8"
+                max="50"
+                value="16"
+            >
+            <span>px</span>
         </div>
+
+        <button type="button" id="applyFontSize">
+            Apply
+        </button>
+
+        <button type="button" id="closeFontSize">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- FONT STYLE POPUP -->
+<div id="fontStylePopup" class="appearance-popup" hidden>
+
+    <div class="appearance-popup-content">
+
+        <h3>Choose Font Style</h3>
+
+        <div id="fontStyleList"></div>
+
+        <button type="button" id="applyFontStyle">
+            Apply
+        </button>
+
+        <button type="button" id="closeFontStyle">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
 
         <!-- ABOUT SECTION -->
         <div id="aboutPanel" class="section-panel" hidden>
@@ -280,6 +327,11 @@
 
 <!-- MAIN JAVASCRIPT -->
 <script src="./script.js"></script>
+
+<!-- DISPLAY LUCIDE ICONS -->
+<script>
+    lucide.createIcons();
+</script>
 
 </body>
 </html>

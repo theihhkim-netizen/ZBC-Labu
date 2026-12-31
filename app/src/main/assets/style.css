@@ -395,6 +395,13 @@ body.dark-mode .search-box {
     margin-bottom: 15px;
 }
 
+body.dark-mode #createCollection {
+    background: #365675 !important;
+    color: #ffffff !important;
+    border: 2px solid #8daac5 !important;
+}
+
+
 /* COLLECTION GROUPS */
 
 .collection-group {
@@ -1053,4 +1060,243 @@ body.book-popup-lock {
 
 #globalBack[hidden] {
     display: none;
+}
 
+.file-form-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+}
+
+.file-form-buttons button {
+    flex: 1 !important;
+    width: 50% !important;
+    height: 48px !important;
+    padding: 10px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    color: white !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+}
+
+.file-form-buttons #saveNewFile {
+    background: #2878c8 !important;
+}
+
+.file-form-buttons #cancelNewFile {
+    background: #52677d !important;
+}
+
+#saveNewFile {
+    background: #2878c8;
+}
+
+#cancelNewFile {
+    background: #52677d;
+}
+
+body.dark-mode .collection-item.book-remark-card .book-remark-more summary {
+    color: white !important;
+}
+
+body.dark-mode .collection-item.book-remark-card .book-remark-more button {
+    color: white !important;
+}
+
+
+
+/* TEXT APPEARANCE POPUPS */
+
+.appearance-popup[hidden] {
+    display: none !important;
+}
+
+.appearance-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+}
+
+.appearance-popup-content {
+    width: 100%;
+    max-width: 400px;
+    max-height: 85vh;
+    overflow: hidden;
+
+    background: #ffffff;
+    color: #172b46;
+
+    border-radius: 16px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.appearance-popup-content h3 {
+    margin: 0;
+    text-align: center;
+}
+
+#fontSizeSlider {
+    width: 100%;
+}
+
+#fontSizeNumber {
+    width: 85px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+#fontStyleList {
+    max-height: 45vh;
+    overflow-y: auto;
+    border: 1px solid #d0d7e2;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.font-style-option {
+    padding: 13px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    border: 1px solid #d0d7e2;
+    cursor: pointer;
+}
+
+.font-style-option.selected {
+    background: #e2efff;
+    border: 2px solid #2878c8;
+    color: #174d91;
+}
+
+.appearance-popup-content button {
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #2878c8;
+    color: white;
+}
+
+/* DARK MODE */
+
+body.dark-mode .appearance-popup-content {
+    background: #263648;
+    color: #ffffff;
+}
+
+body.dark-mode #fontStyleList {
+    border-color: #52677d;
+}
+
+body.dark-mode .font-style-option {
+    background: #17212e;
+    color: #ffffff;
+    border-color: #52677d;
+}
+
+body.dark-mode .font-style-option.selected {
+    background: #365675;
+    border: 2px solid #66aaff;
+    color: #ffffff;
+}
+
+body.dark-mode #fontSizeNumber {
+    background: #17212e;
+    color: #ffffff;
+    border: 1px solid #8daac5;
+}
+
+
+
+/* TEXT APPEARANCE BUTTON DESIGN */
+
+#openFontSize,
+#openFontStyle {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: 2px solid #2878c8;
+    border-radius: 12px;
+    background: #e8f2ff;
+    color: #174d91;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* POPUP BOX */
+
+.appearance-popup-content {
+    border: 2px solid #2878c8;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+/* FONT OPTIONS */
+
+.font-style-option {
+    background: #f0f5fc;
+    color: #172b46;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* DARK MODE BUTTONS */
+
+body.dark-mode #openFontSize,
+body.dark-mode #openFontStyle {
+    background: #263f59;
+    color: #ffffff;
+    border-color: #66aaff;
+}
+
+/* DARK MODE POPUP */
+
+body.dark-mode .appearance-popup-content {
+    background: #263648;
+    color: #ffffff;
+    border-color: #66aaff;
+}
+
+
+/* DARK MODE TEXT APPEARANCE POPUP */
+
+body.dark-mode .appearance-popup-content {
+    background: #304b68 !important;
+    color: #ffffff !important;
+    border: 3px solid #66aaff !important;
+}
+
+/* APPLY BUTTON */
+body.dark-mode #applyFontSize,
+body.dark-mode #applyFontStyle {
+    background: #299b68 !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* CANCEL BUTTON */
+body.dark-mode #closeFontSize,
+body.dark-mode #closeFontStyle {
+    background: #52677d !important;
+    color: white !important;
+    border: none !important;
+}
