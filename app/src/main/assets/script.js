@@ -422,17 +422,6 @@ function renderHighlightedGroups(selectedColour = null) {
 
         const hex = starColours[selectedColour];
 
-        // BACK BUTTON
-        const backButton = document.createElement("button");
-        backButton.type = "button";
-        backButton.textContent = "← Back to Highlighted";
-
-        backButton.addEventListener("click", function () {
-            renderHighlightedGroups();
-        });
-
-        list.appendChild(backButton);
-
         // COLOUR TITLE
         const heading = document.createElement("h3");
         heading.textContent = "★ " + selectedColour;
