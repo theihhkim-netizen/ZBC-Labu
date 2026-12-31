@@ -1582,6 +1582,10 @@ if (resultsPageDirection === "next" ||
 
     // CREATE PAGE NUMBER ROW
     if (totalPages > 1) {
+        
+        
+        
+       const darkMode = document.body.classList.contains("dark-mode");
 
         const pagination = document.createElement("div");
         
@@ -1624,8 +1628,8 @@ if (resultsPageDirection === "next" ||
             height:38px;
             border:none;
             border-radius:9px;
-            background:#e5e7eb;
-            color:#333;
+            background:${darkMode ? "#263648" : "#e5e7eb"};
+color:${darkMode ? "#ffffff" : "#333"};
             font-size:22px;
             cursor:pointer;
         `;
@@ -1661,11 +1665,11 @@ if (resultsPageDirection === "next" ||
                 font-weight:bold;
                 cursor:pointer;
                 background:${i === currentResultsPage
-                    ? "#2563eb"
-                    : "#e5e7eb"};
-                color:${i === currentResultsPage
-                    ? "#ffffff"
-                    : "#333333"};
+    ? "#2563eb"
+    : darkMode ? "#263648" : "#e5e7eb"};
+color:${darkMode || i === currentResultsPage
+    ? "#ffffff"
+    : "#333333"};
             `;
 
             numberButton.addEventListener("click", function() {
@@ -1693,8 +1697,8 @@ if (resultsPageDirection === "next" ||
             height:38px;
             border:none;
             border-radius:9px;
-            background:#e5e7eb;
-            color:#333;
+            background:${darkMode ? "#263648" : "#e5e7eb"};
+color:${darkMode ? "#ffffff" : "#333"};
             font-size:22px;
             cursor:pointer;
         `;
