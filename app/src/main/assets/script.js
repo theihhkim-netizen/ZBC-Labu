@@ -3919,60 +3919,59 @@ noteHeading.addEventListener("click", function() {
     const oldNoteView = document.getElementById("fullNoteView");
     if (oldNoteView) oldNoteView.remove();
 
-    const noteView = document.createElement("div");
-    noteView.id = "fullNoteView";
-
-    noteView.style.cssText = `
-        position:fixed;
-        inset:0;
-        width:100%;
-        height:100dvh;
-        background:#f1f5f9;
-        color:#172b46;
-        z-index:1000000;
-        overflow-y:auto;
-    `;
-
-    const noteHeader = document.createElement("div");
-
-    noteHeader.style.cssText = `
-        display:flex;
-        align-items:center;
-        padding:15px;
-        background:#24558b;
-        color:white;
-        gap:12px;
-       position:relative;
-       
-      z-index:1000003;
-       
-        
-    `;
-
-    const closeButton = document.createElement("button");
-    closeButton.textContent = "←";
-    closeButton.style.cssText = `
-        background:transparent;
-        color:white;
-        border:none;
-        font-size:25px;
-    `;
-
-    closeButton.onclick = function() {
-        noteView.remove();
-    };
-
-    const heading = document.createElement("strong");
-    heading.textContent = note.title;
-    heading.style.flex = "1";
-
-    noteHeader.appendChild(closeButton);
-    noteHeader.appendChild(heading);
     
-    // THREE-DOT MENU
+const noteView = document.createElement("div");
+noteView.id = "fullNoteView";
+
+noteView.style.cssText = `
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100dvh;
+    background:#f1f5f9;
+    color:#172b46;
+    z-index:1000000;
+    overflow-y:auto;
+    padding-bottom:65px;
+`;
+
+const noteHeader = document.createElement("div");
+
+noteHeader.style.cssText = `
+    display:flex;
+    align-items:center;
+    padding:15px;
+    background:#24558b;
+    color:white;
+    gap:12px;
+    position:relative;
+    z-index:1000003;
+`;
+
+const closeButton = document.createElement("button");
+closeButton.textContent = "←";
+
+closeButton.style.cssText = `
+    background:transparent;
+    color:white;
+    border:none;
+    font-size:25px;
+`;
+
+closeButton.onclick = function() {
+    noteView.remove();
+};
+
+const heading = document.createElement("strong");
+heading.textContent = note.title;
+heading.style.flex = "1";
+
+noteHeader.appendChild(closeButton);
+noteHeader.appendChild(heading);
+
+// THREE-DOT MENU
 
 const menuButton = document.createElement("button");
-
 menuButton.textContent = "⋮";
 
 menuButton.style.cssText = `
@@ -3992,26 +3991,25 @@ const menuPopup = document.createElement("div");
 menuPopup.style.cssText = `
     display:none;
     position:absolute;
-top:55px;
+    top:55px;
     right:12px;
     width:150px;
     background:white;
     color:#172b46;
     border-radius:10px;
     box-shadow:0 3px 12px rgba(0,0,0,0.2);
-    z-index:1000002;
+    z-index:1000005;
     overflow:hidden;
 `;
 
-menuButton.addEventListener("click", function() {
+menuButton.onclick = function() {
     menuPopup.style.display =
         menuPopup.style.display === "none" ? "block" : "none";
-});
+};
 
 noteHeader.appendChild(menuPopup);
 
-
-// MENU OPTION BUTTONS
+// MENU OPTIONS
 
 function createNoteMenuOption(label, callback) {
 
@@ -4030,31 +4028,83 @@ function createNoteMenuOption(label, callback) {
         border-bottom:1px solid #e2e8f0;
         text-align:left;
         font-size:14px;
-        cursor:pointer;
-        position:relative;
-        z-index:1000005;
-        pointer-events:auto;
     `;
 
-        button.onclick = function() {
+    button.onclick = function() {
+        menuPopup.style.display = "none";
+        callback();
+    };
 
-    alert("Pressed: " + label);
-
-    menuPopup.style.display = "none";
-
-    callback();
-};
     menuPopup.appendChild(button);
 }
 
+// NOTE CONTENT
 
+const noteBody = document.createElement("div");
+
+noteBody.style.cssText = `
+    padding:20px 20px 100px;
+    font-size:16px;
+    line-height:1.8;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    min-height:70vh;
+    
+       user-select:text;
+    -webkit-user-select:text;
+    -webkit-touch-callout:default;
+`;
+
+if (note.contentHtml) {
+    noteBody.innerHTML = note.contentHtml;
+} else {
+    noteBody.textContent = note.content || "";
+}
+
+// REMEMBER SELECTED WORD
+
+let savedNoteRange = null;
+
+document.addEventListener("selectionchange", function() {
+
+    const selection = window.getSelection();
+
+    if (!selection || selection.rangeCount === 0) return;
+
+    const range = selection.getRangeAt(0);
+
+    if (
+        !selection.isCollapsed &&
+        noteBody.contains(range.commonAncestorContainer)
+    ) {
+        savedNoteRange = range.cloneRange();
+    }
+});
+
+function restoreNoteSelection() {
+
+    if (!savedNoteRange) return false;
+
+    const selection = window.getSelection();
+
+    selection.removeAllRanges();
+    selection.addRange(savedNoteRange);
+
+    return true;
+}
 
 // SAVE OPTION
 
-    createNoteMenuOption("💾 Save", function() {
+createNoteMenuOption("💾 Save", function() {
 
     note.title = heading.textContent.trim();
     note.content = noteBody.innerText.trim();
+    note.contentHtml = noteBody.innerHTML;
+    
+    
+    note.textAlign = currentHorizontalAlign;
+note.verticalAlign = currentVerticalAlign;
+    
 
     saveCollections();
 
@@ -4064,19 +4114,14 @@ function createNoteMenuOption(label, callback) {
     heading.style.outline = "none";
     noteBody.style.outline = "none";
 
-    renderNotes(); // Refresh note titles in the folder
+    renderNotes();
 
     alert("Note saved successfully!");
 });
 
-
-
-
     // EDIT OPTION
 
 createNoteMenuOption("✏️ Edit", function() {
-
-    menuPopup.style.display = "none";
 
     heading.contentEditable = "true";
     noteBody.contentEditable = "true";
@@ -4084,29 +4129,521 @@ createNoteMenuOption("✏️ Edit", function() {
     heading.style.outline = "none";
     noteBody.style.outline = "none";
 
-    heading.focus();
-
+    noteBody.focus();
 });
-
-
-
     
-    const noteBody = document.createElement("div");
-    noteBody.style.cssText = `
-        padding:20px;
-        font-size:16px;
-        line-height:1.8;
-        white-space:pre-wrap;
+// =================================
+// BOTTOM FORMATTING TOOLBAR
+// =================================
+
+const toolbar = document.createElement("div");
+
+toolbar.style.cssText = `
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    gap:3px;
+    padding:8px 5px;
+    background:#e9edf3;
+    border-top:1px solid #cbd5e1;
+    z-index:1000004;
+    box-sizing:border-box;
+`;
+
+function makeToolButton(label, action) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = label;
+
+    button.style.cssText = `
+        flex:1;
+        min-width:0;
+        height:38px;
+        background:white;
+        color:#172b46;
+        border:1px solid #d5dce5;
+        border-radius:7px;
+        font-size:17px;
+        font-weight:bold;
+        padding:0;
     `;
 
-    noteBody.textContent = note.content;
+    button.addEventListener("pointerdown", function(e) {
+        e.preventDefault();
+    });
 
-    noteView.appendChild(noteHeader);
-    noteView.appendChild(noteBody);
+    button.onclick = action;
 
-    document.body.appendChild(noteView);
+    toolbar.appendChild(button);
+
+    return button;
+}
+
+// FORMAT BUTTONS
+
+makeToolButton("B", function() {
+    document.execCommand("bold");
 });
-        
+
+makeToolButton("I", function() {
+    document.execCommand("italic");
+});
+
+makeToolButton("U", function() {
+    document.execCommand("underline");
+});
+
+makeToolButton("S", function() {
+    document.execCommand("strikeThrough");
+});
+
+// =================================
+// SELECTION PANELS
+// =================================
+
+const formatPanel = document.createElement("div");
+
+formatPanel.style.cssText = `
+    display:none;
+    position:fixed;
+    bottom:58px;
+    left:8px;
+    right:8px;
+    padding:13px;
+    background:white;
+    border:1px solid #dce3ed;
+    border-radius:12px;
+    box-shadow:0 3px 15px rgba(0,0,0,0.18);
+    z-index:1000006;
+    box-sizing:border-box;
+`;
+
+noteView.appendChild(formatPanel);
+
+function closeFormatPanel() {
+    formatPanel.style.display = "none";
+}
+
+function showColorPanel(title, colors, command) {
+
+    formatPanel.innerHTML = "";
+    formatPanel.style.display = "block";
+
+    const panelTitle = document.createElement("div");
+    panelTitle.textContent = title;
+
+    panelTitle.style.cssText = `
+        font-weight:bold;
+        margin-bottom:12px;
+        color:#172b46;
+    `;
+
+    formatPanel.appendChild(panelTitle);
+
+    const colorRow = document.createElement("div");
+
+    colorRow.style.cssText = `
+        display:flex;
+        justify-content:space-between;
+        gap:8px;
+    `;
+
+    colors.forEach(function(color) {
+
+        const colorButton = document.createElement("button");
+
+        colorButton.type = "button";
+
+        colorButton.style.cssText = `
+            width:32px;
+            height:32px;
+            border-radius:50%;
+            border:1px solid #cbd5e1;
+            background:${color};
+        `;
+
+        colorButton.addEventListener("pointerdown", function(e) {
+            e.preventDefault();
+        });
+
+        colorButton.onclick = function() {
+
+            document.execCommand(command, false, color);
+
+            closeFormatPanel();
+        };
+
+        colorRow.appendChild(colorButton);
+    });
+
+    formatPanel.appendChild(colorRow);
+}
+
+// HIGHLIGHT BUTTON
+
+makeToolButton("🖍", function() {
+
+    if (formatPanel.style.display === "block") {
+        closeFormatPanel();
+        return;
+    }
+
+    showColorPanel(
+        "Highlight colour",
+        [
+            "#fff176",
+            "#ffb6c1",
+            "#a5d6a7",
+            "#90caf9",
+            "#ce93d8",
+            "#ffcc80"
+        ],
+        "hiliteColor"
+    );
+});
+
+// TEXT COLOUR BUTTON
+
+makeToolButton("🎨", function() {
+
+    if (formatPanel.style.display === "block") {
+        closeFormatPanel();
+        return;
+    }
+
+    showColorPanel(
+        "Text colour",
+        [
+            "#172b46",
+            "#df4545",
+            "#2878c8",
+            "#299b68",
+            "#8756c5",
+            "#e67e22"
+        ],
+        "foreColor"
+    );
+});
+
+    // FONT SIZE BUTTON
+
+makeToolButton("18", function() {
+
+    formatPanel.innerHTML = "";
+    formatPanel.style.display = "block";
+
+    const sizeTitle = document.createElement("div");
+    sizeTitle.textContent = "Font size";
+
+    sizeTitle.style.cssText = `
+        font-weight:bold;
+        margin-bottom:10px;
+        color:#172b46;
+    `;
+
+    const sizeInput = document.createElement("input");
+
+    sizeInput.type = "number";
+    sizeInput.value = "25";
+    sizeInput.min = "8";
+    sizeInput.max = "60";
+
+    sizeInput.style.cssText = `
+        width:100%;
+        padding:10px;
+        border:1px solid #cbd5e1;
+        border-radius:7px;
+        font-size:17px;
+        box-sizing:border-box;
+    `;
+
+    const applyButton = document.createElement("button");
+
+    applyButton.textContent = "Apply";
+
+    applyButton.style.cssText = `
+        width:100%;
+        padding:10px;
+        margin-top:10px;
+        background:#24558b;
+        color:white;
+        border:none;
+        border-radius:7px;
+        font-weight:bold;
+    `;
+
+    applyButton.addEventListener("pointerdown", function(e) {
+        e.preventDefault();
+    });
+
+    applyButton.onclick = function() {
+
+        const size = Number(sizeInput.value);
+
+        if (!Number.isFinite(size) || size < 8 || size > 60) {
+            alert("Please enter a size from 8 to 60.");
+            return;
+        }
+
+        if (!restoreNoteSelection()) {
+            alert("Please select a word first.");
+            return;
+        }
+
+        const selection = window.getSelection();
+
+        if (selection.isCollapsed) {
+            alert("Please select a word first.");
+            return;
+        }
+
+        const range = selection.getRangeAt(0);
+
+        if (!noteBody.contains(range.commonAncestorContainer)) {
+            alert("Please select a word in your note.");
+            return;
+        }
+
+        const span = document.createElement("span");
+
+        span.style.fontSize = size + "px";
+
+        span.appendChild(range.extractContents());
+
+        range.insertNode(span);
+
+        const newRange = document.createRange();
+
+        newRange.selectNodeContents(span);
+
+        selection.removeAllRanges();
+        selection.addRange(newRange);
+
+        savedNoteRange = newRange.cloneRange();
+
+        closeFormatPanel();
+    };
+
+    formatPanel.appendChild(sizeTitle);
+    formatPanel.appendChild(sizeInput);
+    formatPanel.appendChild(applyButton);
+});
+
+
+// COMPUTER-STYLE ALIGNMENT ICONS
+
+function setAlignmentIcon(button, type, position) {
+
+    let lines = "";
+
+    if (type === "horizontal") {
+
+        const settings = {
+            left: [2, 2, 2],
+            center: [5, 2, 5],
+            right: [8, 2, 8]
+        };
+
+        settings[position].forEach(function(x, i) {
+            lines += `<line x1="${x}" y1="${5 + i * 5}"
+                x2="${x + 14}" y2="${5 + i * 5}"/>`;
+        });
+
+    } else {
+
+        const settings = {
+            top: [2, 5, 8],
+            middle: [7, 10, 13],
+            bottom: [12, 15, 18]
+        };
+
+        settings[position].forEach(function(y) {
+            lines += `<line x1="3" y1="${y}" x2="21" y2="${y}"/>`;
+        });
+    }
+
+    button.innerHTML = `
+        <svg width="23" height="23" viewBox="0 0 24 22"
+             fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round">
+            ${lines}
+        </svg>
+    `;
+}
+
+
+// HORIZONTAL ALIGNMENT BUTTON
+
+let currentHorizontalAlign = note.textAlign || "left";
+
+const horizontalButton = makeToolButton("", function() {
+
+    formatPanel.innerHTML = "";
+
+    const rect = horizontalButton.getBoundingClientRect();
+
+    formatPanel.style.position = "fixed";
+    formatPanel.style.width = "50px";
+    formatPanel.style.height = "auto";
+    formatPanel.style.left =
+        (rect.left + rect.width / 2 - 25) + "px";
+    formatPanel.style.bottom =
+        (window.innerHeight - rect.top + 5) + "px";
+    formatPanel.style.display = "flex";
+    formatPanel.style.flexDirection = "column";
+    formatPanel.style.gap = "5px";
+    formatPanel.style.padding = "5px";
+    formatPanel.style.boxSizing = "border-box";
+
+    const options = ["left", "center", "right"];
+
+    options.forEach(function(position) {
+
+        const optionButton = document.createElement("button");
+
+        optionButton.type = "button";
+
+        setAlignmentIcon(
+            optionButton,
+            "horizontal",
+            position
+        );
+
+        optionButton.style.cssText = `
+            width:40px;
+            height:38px;
+            background:${position === currentHorizontalAlign
+                ? "#dbeafe" : "white"};
+            color:#172b46;
+            border:1px solid #cbd5e1;
+            border-radius:6px;
+        `;
+
+        optionButton.onclick = function() {
+
+            currentHorizontalAlign = position;
+            note.textAlign = position;
+
+            noteBody.style.textAlign = position;
+
+            setAlignmentIcon(
+                horizontalButton,
+                "horizontal",
+                position
+            );
+
+            closeFormatPanel();
+        };
+
+        formatPanel.appendChild(optionButton);
+    });
+
+});
+
+setAlignmentIcon(
+    horizontalButton,
+    "horizontal",
+    currentHorizontalAlign
+);
+
+
+// VERTICAL ALIGNMENT BUTTON
+
+let currentVerticalAlign = note.verticalAlign || "top";
+
+const verticalButton = makeToolButton("", function() {
+
+    formatPanel.innerHTML = "";
+
+    const rect = verticalButton.getBoundingClientRect();
+
+    formatPanel.style.position = "fixed";
+    formatPanel.style.width = "50px";
+    formatPanel.style.height = "auto";
+    formatPanel.style.left =
+        (rect.left + rect.width / 2 - 25) + "px";
+    formatPanel.style.bottom =
+        (window.innerHeight - rect.top + 5) + "px";
+    formatPanel.style.display = "flex";
+    formatPanel.style.flexDirection = "column";
+    formatPanel.style.gap = "5px";
+    formatPanel.style.padding = "5px";
+    formatPanel.style.boxSizing = "border-box";
+
+    const options = ["top", "middle", "bottom"];
+
+    options.forEach(function(position) {
+
+        const optionButton = document.createElement("button");
+
+        optionButton.type = "button";
+
+        setAlignmentIcon(
+            optionButton,
+            "vertical",
+            position
+        );
+
+        optionButton.style.cssText = `
+            width:40px;
+            height:38px;
+            background:${position === currentVerticalAlign
+                ? "#dbeafe" : "white"};
+            color:#172b46;
+            border:1px solid #cbd5e1;
+            border-radius:6px;
+        `;
+
+        optionButton.onclick = function() {
+
+            currentVerticalAlign = position;
+            note.verticalAlign = position;
+
+            noteBody.style.display = "flex";
+            noteBody.style.flexDirection = "column";
+
+            noteBody.style.justifyContent =
+                position === "top" ? "flex-start" :
+                position === "middle" ? "center" :
+                "flex-end";
+
+            setAlignmentIcon(
+                verticalButton,
+                "vertical",
+                position
+            );
+
+            closeFormatPanel();
+        };
+
+        formatPanel.appendChild(optionButton);
+    });
+
+});
+
+setAlignmentIcon(
+    verticalButton,
+    "vertical",
+    currentVerticalAlign
+);
+
+
+
+// ADD ELEMENTS
+
+noteView.appendChild(noteHeader);
+noteView.appendChild(noteBody);
+noteView.appendChild(toolbar);
+
+document.body.appendChild(noteView);
+});
+
 
         card.appendChild(noteHeading);
         notesList.appendChild(card);
