@@ -3771,7 +3771,482 @@ function showSelectDialog(title, message, options, onConfirm) {
     // =================================
 
     if (action === "view") {
+        
+        
+        
+        
+       // =================================
+// NOTED NOTEBOOK
+// =================================
 
+if (section === "Noted") {
+
+    if (!Array.isArray(file.notes)) {
+        file.notes = [];
+    }
+
+    const oldNotebook = document.getElementById("notebookFullScreen");
+    if (oldNotebook) oldNotebook.remove();
+
+    const notebook = document.createElement("div");
+    notebook.id = "notebookFullScreen";
+
+    notebook.style.cssText = `
+        position:fixed;
+        inset:0;
+        width:100%;
+        height:100dvh;
+        background:#f1f5f9;
+        color:#172b46;
+        z-index:999990;
+        overflow-y:auto;
+        box-sizing:border-box;
+    `;
+    
+    
+    
+    
+   // NOTEBOOK HEADER
+
+const header = document.createElement("div");
+
+header.style.cssText = `
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px;
+    background:#24558b;
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:10;
+`;
+
+const backButton = document.createElement("button");
+backButton.textContent = "←";
+backButton.style.cssText = `
+    background:transparent;
+    color:white;
+    border:none;
+    font-size:25px;
+`;
+
+backButton.addEventListener("click", function() {
+    notebook.remove();
+    renderSectionFiles(section, listId);
+});
+
+const title = document.createElement("strong");
+title.textContent = file.name;
+title.style.cssText = `
+    flex:1;
+    font-size:17px;
+`;
+
+header.appendChild(backButton);
+header.appendChild(title);
+
+notebook.appendChild(header);
+
+// NEW NOTE BUTTON
+
+const newNoteButton = document.createElement("button");
+
+newNoteButton.textContent = "＋ New Note";
+
+newNoteButton.style.cssText = `
+    width:calc(100% - 28px);
+    margin:14px;
+    padding:13px;
+    background:#238b57;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:bold;
+`;
+
+notebook.appendChild(newNoteButton);
+    
+    
+   // SAVED NOTES LIST
+
+const notesList = document.createElement("div");
+
+notesList.id = "notesList";
+
+notesList.style.cssText = `
+    padding:14px;
+`;
+
+notebook.appendChild(notesList);
+
+function renderNotes() {
+
+    notesList.innerHTML = "";
+
+    if (file.notes.length === 0) {
+        notesList.textContent = "No notes yet. Create your first note.";
+        return;
+    }
+
+    file.notes.forEach(note => {
+
+        const card = document.createElement("div");
+
+        card.style.cssText = `
+            padding:15px;
+            margin-bottom:12px;
+            background:white;
+            border:1px solid #dce3ed;
+            border-radius:10px;
+        `;
+
+        const noteHeading = document.createElement("strong");
+        noteHeading.textContent = note.title;
+        
+        
+       noteHeading.style.cssText = `
+    display:block;
+    width:100%;
+    font-size:16px;
+    color:#24558b;
+    cursor:pointer;
+`;
+
+noteHeading.addEventListener("click", function() {
+
+    const oldNoteView = document.getElementById("fullNoteView");
+    if (oldNoteView) oldNoteView.remove();
+
+    const noteView = document.createElement("div");
+    noteView.id = "fullNoteView";
+
+    noteView.style.cssText = `
+        position:fixed;
+        inset:0;
+        width:100%;
+        height:100dvh;
+        background:#f1f5f9;
+        color:#172b46;
+        z-index:1000000;
+        overflow-y:auto;
+    `;
+
+    const noteHeader = document.createElement("div");
+
+    noteHeader.style.cssText = `
+        display:flex;
+        align-items:center;
+        padding:15px;
+        background:#24558b;
+        color:white;
+        gap:12px;
+       position:relative;
+       
+      z-index:1000003;
+       
+        
+    `;
+
+    const closeButton = document.createElement("button");
+    closeButton.textContent = "←";
+    closeButton.style.cssText = `
+        background:transparent;
+        color:white;
+        border:none;
+        font-size:25px;
+    `;
+
+    closeButton.onclick = function() {
+        noteView.remove();
+    };
+
+    const heading = document.createElement("strong");
+    heading.textContent = note.title;
+    heading.style.flex = "1";
+
+    noteHeader.appendChild(closeButton);
+    noteHeader.appendChild(heading);
+    
+    // THREE-DOT MENU
+
+const menuButton = document.createElement("button");
+
+menuButton.textContent = "⋮";
+
+menuButton.style.cssText = `
+    background:transparent;
+    color:white;
+    border:none;
+    font-size:27px;
+    padding:0 8px;
+`;
+
+noteHeader.appendChild(menuButton);
+
+// MENU POPUP
+
+const menuPopup = document.createElement("div");
+
+menuPopup.style.cssText = `
+    display:none;
+    position:absolute;
+top:55px;
+    right:12px;
+    width:150px;
+    background:white;
+    color:#172b46;
+    border-radius:10px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.2);
+    z-index:1000002;
+    overflow:hidden;
+`;
+
+menuButton.addEventListener("click", function() {
+    menuPopup.style.display =
+        menuPopup.style.display === "none" ? "block" : "none";
+});
+
+noteHeader.appendChild(menuPopup);
+
+
+// MENU OPTION BUTTONS
+
+function createNoteMenuOption(label, callback) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = label;
+
+    button.style.cssText = `
+        display:block;
+        width:100%;
+        padding:13px;
+        background:white;
+        color:#172b46;
+        border:none;
+        border-bottom:1px solid #e2e8f0;
+        text-align:left;
+        font-size:14px;
+        cursor:pointer;
+        position:relative;
+        z-index:1000005;
+        pointer-events:auto;
+    `;
+
+        button.onclick = function() {
+
+    alert("Pressed: " + label);
+
+    menuPopup.style.display = "none";
+
+    callback();
+};
+    menuPopup.appendChild(button);
+}
+
+
+
+// SAVE OPTION
+
+    createNoteMenuOption("💾 Save", function() {
+
+    note.title = heading.textContent.trim();
+    note.content = noteBody.innerText.trim();
+
+    saveCollections();
+
+    heading.contentEditable = "false";
+    noteBody.contentEditable = "false";
+
+    heading.style.outline = "none";
+    noteBody.style.outline = "none";
+
+    renderNotes(); // Refresh note titles in the folder
+
+    alert("Note saved successfully!");
+});
+
+
+
+
+    // EDIT OPTION
+
+createNoteMenuOption("✏️ Edit", function() {
+
+    menuPopup.style.display = "none";
+
+    heading.contentEditable = "true";
+    noteBody.contentEditable = "true";
+
+    heading.style.outline = "none";
+    noteBody.style.outline = "none";
+
+    heading.focus();
+
+});
+
+
+
+    
+    const noteBody = document.createElement("div");
+    noteBody.style.cssText = `
+        padding:20px;
+        font-size:16px;
+        line-height:1.8;
+        white-space:pre-wrap;
+    `;
+
+    noteBody.textContent = note.content;
+
+    noteView.appendChild(noteHeader);
+    noteView.appendChild(noteBody);
+
+    document.body.appendChild(noteView);
+});
+        
+
+        card.appendChild(noteHeading);
+        notesList.appendChild(card);
+    });
+}
+
+renderNotes();
+    
+    
+    
+    // NOTE EDITOR
+
+newNoteButton.addEventListener("click", function() {
+
+    const oldEditor = document.getElementById("noteEditor");
+    if (oldEditor) oldEditor.remove();
+
+    const editor = document.createElement("div");
+    editor.id = "noteEditor";
+
+    editor.style.cssText = `
+        margin:14px;
+        padding:15px;
+        background:white;
+        border:1px solid #dce3ed;
+        border-radius:12px;
+    `;
+
+    const noteTitle = document.createElement("input");
+    noteTitle.placeholder = "Enter note title";
+
+    noteTitle.style.cssText = `
+        width:100%;
+        padding:12px;
+        margin-bottom:12px;
+        box-sizing:border-box;
+        border:1px solid #cbd5e1;
+        border-radius:8px;
+        font-size:16px;
+    `;
+
+    const noteContent = document.createElement("textarea");
+    noteContent.placeholder = "Write your Bible study notes here...";
+
+    noteContent.style.cssText = `
+        width:100%;
+        min-height:250px;
+        padding:12px;
+        box-sizing:border-box;
+        border:1px solid #cbd5e1;
+        border-radius:8px;
+        font-size:16px;
+        line-height:1.7;
+        resize:vertical;
+    `;
+
+    editor.appendChild(noteTitle);
+    editor.appendChild(noteContent);
+    
+    
+   // SAVE NOTE BUTTON
+
+const saveNoteButton = document.createElement("button");
+
+saveNoteButton.textContent = "Save Note";
+
+saveNoteButton.style.cssText = `
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    background:#238b57;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:bold;
+`;
+
+saveNoteButton.addEventListener("click", function() {
+
+    const titleText = noteTitle.value.trim();
+    const contentText = noteContent.value.trim();
+
+    if (!titleText || !contentText) {
+        alert("Please enter a title and note.");
+        return;
+    }
+
+    const editingId = editor.dataset.editingNoteId;
+
+if (editingId) {
+
+    const existingNote = file.notes.find(item =>
+        String(item.id) === editingId
+    );
+
+    if (existingNote) {
+        existingNote.title = titleText;
+        existingNote.content = contentText;
+    }
+
+} else {
+
+    file.notes.push({
+        id: Date.now().toString(),
+        title: titleText,
+        content: contentText,
+        createdAt: Date.now()
+    });
+}
+
+saveCollections();
+
+editor.remove();
+
+renderNotes();
+
+alert(editingId
+    ? "Note updated successfully!"
+    : "Note saved successfully!"
+);
+});
+
+editor.appendChild(saveNoteButton);
+
+    notebook.appendChild(editor);
+
+    noteTitle.focus();
+});
+    
+
+    document.body.appendChild(notebook);
+
+    saveCollections();
+
+    return;
+}
+        
+        
+       
         const oldScreen = document.getElementById("bookRemarkFullScreen");
         if (oldScreen) oldScreen.remove();
 
