@@ -4043,23 +4043,48 @@ function createNoteMenuOption(label, callback) {
 const noteBody = document.createElement("div");
 
 noteBody.style.cssText = `
-    padding:20px 20px 100px;
+    padding:20px 15px 100px;
+    box-sizing:border-box;
+
     font-size:16px;
-    line-height:1.8;
+    line-height:40px;
+
+    color:#172b46;
+    background-color:#fffdf5;
+
+    background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 30px,
+    #a9c9e8 31px,
+    transparent 32px,
+    transparent 40px
+    
+   background-position: 0 8px;
+);
+
     white-space:pre-wrap;
     overflow-wrap:anywhere;
     min-height:70vh;
-    
-       user-select:text;
+
+    user-select:text;
     -webkit-user-select:text;
     -webkit-touch-callout:default;
 `;
+
+
 
 if (note.contentHtml) {
     noteBody.innerHTML = note.contentHtml;
 } else {
     noteBody.textContent = note.content || "";
 }
+
+// VIEW MODE - LOCK NOTE TEXT
+
+heading.contentEditable = "false";
+noteBody.contentEditable = "false";
+
 
 // REMEMBER SELECTED WORD
 
@@ -4110,6 +4135,10 @@ note.verticalAlign = currentVerticalAlign;
 
     heading.contentEditable = "false";
     noteBody.contentEditable = "false";
+    
+    
+   isNoteEditing = false;
+    
 
     heading.style.outline = "none";
     noteBody.style.outline = "none";
@@ -4119,9 +4148,13 @@ note.verticalAlign = currentVerticalAlign;
     alert("Note saved successfully!");
 });
 
-    // EDIT OPTION
+
+let isNoteEditing = false;
+        // EDIT OPTION
 
 createNoteMenuOption("✏️ Edit", function() {
+
+    isNoteEditing = true;
 
     heading.contentEditable = "true";
     noteBody.contentEditable = "true";
@@ -4230,28 +4263,30 @@ function closeFormatPanel() {
     formatPanel.style.display = "none";
 }
 
-function showColorPanel(title, colors, command) {
+
+function showColorPanel(title, colors, command, anchorButton) {
 
     formatPanel.innerHTML = "";
-    formatPanel.style.display = "block";
 
-    const panelTitle = document.createElement("div");
-    panelTitle.textContent = title;
+    const rect = anchorButton.getBoundingClientRect();
 
-    panelTitle.style.cssText = `
-        font-weight:bold;
-        margin-bottom:12px;
-        color:#172b46;
-    `;
-
-    formatPanel.appendChild(panelTitle);
-
-    const colorRow = document.createElement("div");
-
-    colorRow.style.cssText = `
+    formatPanel.style.cssText = `
         display:flex;
-        justify-content:space-between;
-        gap:8px;
+        position:fixed;
+        flex-direction:column;
+        align-items:center;
+        gap:6px;
+        width:48px;
+        height:auto;
+        padding:6px;
+        box-sizing:border-box;
+        left:${rect.left + rect.width / 2 - 24}px;
+        bottom:${window.innerHeight - rect.top + 5}px;
+        background:white;
+        border:1px solid #cbd5e1;
+        border-radius:9px;
+        box-shadow:0 3px 12px rgba(0,0,0,0.2);
+        z-index:1000005;
     `;
 
     colors.forEach(function(color) {
@@ -4263,9 +4298,11 @@ function showColorPanel(title, colors, command) {
         colorButton.style.cssText = `
             width:32px;
             height:32px;
+            min-width:32px;
             border-radius:50%;
             border:1px solid #cbd5e1;
             background:${color};
+            padding:0;
         `;
 
         colorButton.addEventListener("pointerdown", function(e) {
@@ -4274,20 +4311,62 @@ function showColorPanel(title, colors, command) {
 
         colorButton.onclick = function() {
 
-            document.execCommand(command, false, color);
+    restoreNoteSelection();
 
-            closeFormatPanel();
-        };
+    document.execCommand(command, false, color);
 
-        colorRow.appendChild(colorButton);
+    
+    closeFormatPanel();
+};
+
+        formatPanel.appendChild(colorButton);
     });
 
-    formatPanel.appendChild(colorRow);
+    // NONE / DEFAULT BUTTON
+
+    const clearButton = document.createElement("button");
+
+    clearButton.type = "button";
+    clearButton.textContent = "✕";
+
+    clearButton.style.cssText = `
+        width:32px;
+        height:32px;
+        border:1px solid #cbd5e1;
+        border-radius:50%;
+        background:white;
+        color:#64748b;
+        font-size:18px;
+    `;
+
+    clearButton.addEventListener("pointerdown", function(e) {
+        e.preventDefault();
+    });
+
+    clearButton.onclick = function() {
+
+        restoreNoteSelection();
+
+        if (command === "hiliteColor") {
+            document.execCommand("hiliteColor", false, "transparent");
+        } else {
+            document.execCommand("foreColor", false, "#172b46");
+        }
+
+        closeFormatPanel();
+    };
+
+    formatPanel.appendChild(clearButton);
 }
+
+
+
+
+
 
 // HIGHLIGHT BUTTON
 
-makeToolButton("🖍", function() {
+const highlightButton = makeToolButton("🖍", function() {
 
     if (formatPanel.style.display === "block") {
         closeFormatPanel();
@@ -4295,22 +4374,23 @@ makeToolButton("🖍", function() {
     }
 
     showColorPanel(
-        "Highlight colour",
-        [
-            "#fff176",
-            "#ffb6c1",
-            "#a5d6a7",
-            "#90caf9",
-            "#ce93d8",
-            "#ffcc80"
-        ],
-        "hiliteColor"
-    );
+    "",
+    [
+        "#fff176",
+        "#ffb6c1",
+        "#a5d6a7",
+        "#90caf9",
+        "#ce93d8",
+        "#ffcc80"
+    ],
+    "hiliteColor",
+    highlightButton
+);
 });
 
 // TEXT COLOUR BUTTON
 
-makeToolButton("🎨", function() {
+const textColorButton = makeToolButton("🎨", function() {
 
     if (formatPanel.style.display === "block") {
         closeFormatPanel();
@@ -4318,17 +4398,18 @@ makeToolButton("🎨", function() {
     }
 
     showColorPanel(
-        "Text colour",
-        [
-            "#172b46",
-            "#df4545",
-            "#2878c8",
-            "#299b68",
-            "#8756c5",
-            "#e67e22"
-        ],
-        "foreColor"
-    );
+    "",
+    [
+        "#172b46",
+        "#df4545",
+        "#2878c8",
+        "#299b68",
+        "#8756c5",
+        "#e67e22"
+    ],
+    "foreColor",
+    textColorButton
+);
 });
 
     // FONT SIZE BUTTON
@@ -4336,7 +4417,27 @@ makeToolButton("🎨", function() {
 makeToolButton("18", function() {
 
     formatPanel.innerHTML = "";
-    formatPanel.style.display = "block";
+
+const rect = anchorButton.getBoundingClientRect();
+
+formatPanel.style.cssText = `
+    display:flex;
+    position:fixed;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    width:48px;
+    height:auto;
+    padding:6px;
+    box-sizing:border-box;
+    left:${rect.left + rect.width / 2 - 24}px;
+    bottom:${window.innerHeight - rect.top + 5}px;
+    background:white;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.2);
+    z-index:1000005;
+`;
 
     const sizeTitle = document.createElement("div");
     sizeTitle.textContent = "Font size";
@@ -4527,19 +4628,56 @@ const horizontalButton = makeToolButton("", function() {
 
         optionButton.onclick = function() {
 
-            currentHorizontalAlign = position;
-            note.textAlign = position;
+    if (!isNoteEditing) {
+        closeFormatPanel();
+        return;
+    }
 
-            noteBody.style.textAlign = position;
+    if (!restoreNoteSelection()) {
+        closeFormatPanel();
+        return;
+    }
 
-            setAlignmentIcon(
-                horizontalButton,
-                "horizontal",
-                position
-            );
+    const range = savedNoteRange;
 
-            closeFormatPanel();
-        };
+    // FIND ALL SELECTED PARAGRAPHS
+    const paragraphs = Array.from(
+        noteBody.querySelectorAll("p, div, li, blockquote")
+    );
+
+    const selectedParagraphs = paragraphs.filter(function(paragraph) {
+
+        if (!range.intersectsNode(paragraph)) {
+            return false;
+        }
+
+        // Avoid changing parent containers
+        return !paragraph.querySelector(
+            "p, div, li, blockquote"
+        );
+    });
+
+    if (selectedParagraphs.length === 0) {
+        alert("No paragraph selected.");
+        closeFormatPanel();
+        return;
+    }
+
+    // APPLY ALIGNMENT TO ALL SELECTED PARAGRAPHS
+    selectedParagraphs.forEach(function(paragraph) {
+        paragraph.style.textAlign = position;
+    });
+
+    currentHorizontalAlign = position;
+
+    setAlignmentIcon(
+        horizontalButton,
+        "horizontal",
+        position
+    );
+
+    closeFormatPanel();
+};
 
         formatPanel.appendChild(optionButton);
     });
@@ -4602,16 +4740,62 @@ const verticalButton = makeToolButton("", function() {
 
         optionButton.onclick = function() {
 
-            currentVerticalAlign = position;
-            note.verticalAlign = position;
+            // ONLY WORK IN EDIT MODE
+if (!isNoteEditing) {
+    closeFormatPanel();
+    return;
+}
 
-            noteBody.style.display = "flex";
-            noteBody.style.flexDirection = "column";
+// RESTORE SELECTED TEXT
+if (!restoreNoteSelection()) {
+    closeFormatPanel();
+    return;
+}
 
-            noteBody.style.justifyContent =
-                position === "top" ? "flex-start" :
-                position === "middle" ? "center" :
-                "flex-end";
+// FIND SELECTED PARAGRAPH
+let node = savedNoteRange.startContainer;
+
+if (node.nodeType === 3) {
+    node = node.parentElement;
+}
+
+let paragraph = null;
+
+while (node && node !== noteBody) {
+
+    if (["P", "DIV", "LI", "BLOCKQUOTE"].includes(node.tagName)) {
+        paragraph = node;
+        break;
+    }
+
+    node = node.parentElement;
+}
+
+if (!paragraph) {
+    alert("Please select text inside a paragraph.");
+    closeFormatPanel();
+    return;
+}
+
+// APPLY VERTICAL ALIGNMENT
+paragraph.style.position = "relative";
+
+paragraph.style.top =
+    position === "top" ? "-4px" :
+    position === "middle" ? "0px" :
+    "4px";
+
+paragraph.dataset.verticalAlign = position;
+
+currentVerticalAlign = position;
+
+setAlignmentIcon(
+    verticalButton,
+    "vertical",
+    position
+);
+
+closeFormatPanel();
 
             setAlignmentIcon(
                 verticalButton,
