@@ -4749,20 +4749,26 @@ const horizontalButton = makeToolButton("", function() {
 
     // FIND ALL SELECTED PARAGRAPHS
     const paragraphs = Array.from(
-        noteBody.querySelectorAll("p, div, li, blockquote")
-    );
+    noteBody.querySelectorAll("p, div, li, blockquote")
+);
+
+// Include the note body itself if it contains direct text
+paragraphs.push(noteBody);
 
     const selectedParagraphs = paragraphs.filter(function(paragraph) {
 
-        if (!range.intersectsNode(paragraph)) {
-            return false;
-        }
+    if (!range.intersectsNode(paragraph)) {
+        return false;
+    }
 
-        // Avoid changing parent containers
-        return !paragraph.querySelector(
-            "p, div, li, blockquote"
-        );
-    });
+    if (paragraph === noteBody) {
+        return true;
+    }
+
+    return !paragraph.querySelector(
+        "p, div, li, blockquote"
+    );
+});
 
     if (selectedParagraphs.length === 0) {
         alert("No paragraph selected.");
