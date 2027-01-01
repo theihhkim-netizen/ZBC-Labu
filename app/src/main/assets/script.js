@@ -3944,7 +3944,8 @@ noteHeader.style.cssText = `
     background:#24558b;
     color:white;
     gap:12px;
-    position:relative;
+    position:sticky;
+top:0;;
     z-index:1000003;
 `;
 
@@ -4412,57 +4413,156 @@ const textColorButton = makeToolButton("🎨", function() {
 );
 });
 
-    // FONT SIZE BUTTON
+    
+// FONT SIZE BUTTON
 
-makeToolButton("18", function() {
+const fontSizeButton = makeToolButton("18", function() {
 
     formatPanel.innerHTML = "";
 
-const rect = anchorButton.getBoundingClientRect();
+    if (!restoreNoteSelection()) {
+        alert("Please select a word first.");
+        closeFormatPanel();
+        return;
+    }
 
-formatPanel.style.cssText = `
-    display:flex;
-    position:fixed;
-    flex-direction:column;
-    align-items:center;
-    gap:6px;
-    width:48px;
-    height:auto;
-    padding:6px;
-    box-sizing:border-box;
-    left:${rect.left + rect.width / 2 - 24}px;
-    bottom:${window.innerHeight - rect.top + 5}px;
-    background:white;
-    border:1px solid #cbd5e1;
-    border-radius:9px;
-    box-shadow:0 3px 12px rgba(0,0,0,0.2);
-    z-index:1000005;
-`;
+    const selection = window.getSelection();
 
-    const sizeTitle = document.createElement("div");
-    sizeTitle.textContent = "Font size";
+    if (selection.isCollapsed) {
+        alert("Please select a word first.");
+        closeFormatPanel();
+        return;
+    }
 
-    sizeTitle.style.cssText = `
-        font-weight:bold;
-        margin-bottom:10px;
-        color:#172b46;
+    const range = selection.getRangeAt(0);
+
+    if (!noteBody.contains(range.commonAncestorContainer)) {
+        closeFormatPanel();
+        return;
+    }
+
+    // CREATE LIVE PREVIEW
+
+    const previewSpan = document.createElement("span");
+
+    previewSpan.appendChild(range.extractContents());
+    range.insertNode(previewSpan);
+
+    const previewRange = document.createRange();
+    previewRange.selectNodeContents(previewSpan);
+
+    selection.removeAllRanges();
+    selection.addRange(previewRange);
+
+    savedNoteRange = previewRange.cloneRange();
+
+    // POPUP POSITION
+
+    const rect = fontSizeButton.getBoundingClientRect();
+
+    formatPanel.style.cssText = `
+        display:flex;
+        position:fixed;
+        flex-direction:column;
+        align-items:stretch;
+        gap:6px;
+        width:110px;
+        max-height:280px;
+        padding:7px;
+        box-sizing:border-box;
+        left:${rect.left + rect.width / 2 - 55}px;
+        bottom:${window.innerHeight - rect.top + 5}px;
+        background:white;
+        border:1px solid #cbd5e1;
+        border-radius:9px;
+        box-shadow:0 3px 12px rgba(0,0,0,0.2);
+        z-index:1000005;
+        overflow:hidden;
     `;
+
+    // SCROLLABLE SIZE LIST
+
+    const sizeList = document.createElement("div");
+
+    sizeList.style.cssText = `
+        display:flex;
+        flex-direction:column;
+        gap:4px;
+        max-height:150px;
+        overflow-y:auto;
+        width:100%;
+    `;
+
+    function previewSize(size) {
+        previewSpan.style.fontSize = size + "px";
+    }
+
+    [8,10,12,14,16,18,20,22,24,26,28,30,32,36,40,44,48,52,56,60]
+    .forEach(function(size) {
+
+        const sizeButton = document.createElement("button");
+
+        sizeButton.type = "button";
+        sizeButton.textContent = size;
+
+        sizeButton.style.cssText = `
+            width:100%;
+            min-height:32px;
+            background:white;
+            color:#172b46;
+            border:1px solid #d5dce5;
+            border-radius:6px;
+            font-size:16px;
+        `;
+
+        sizeButton.addEventListener("pointerdown", function(e) {
+            e.preventDefault();
+        });
+
+        sizeButton.onclick = function() {
+            previewSize(size);
+        };
+
+        sizeList.appendChild(sizeButton);
+    });
+
+    formatPanel.appendChild(sizeList);
+
+    // CUSTOM SIZE
 
     const sizeInput = document.createElement("input");
 
     sizeInput.type = "number";
-    sizeInput.value = "25";
+    sizeInput.placeholder = "Custom size";
     sizeInput.min = "8";
     sizeInput.max = "60";
 
     sizeInput.style.cssText = `
         width:100%;
-        padding:10px;
+        padding:9px;
         border:1px solid #cbd5e1;
         border-radius:7px;
-        font-size:17px;
+        font-size:16px;
         box-sizing:border-box;
     `;
+
+    sizeInput.addEventListener("input", function() {
+
+        const size = Number(sizeInput.value);
+
+        if (
+            sizeInput.value !== "" &&
+            Number.isFinite(size) &&
+            size >= 8 &&
+            size <= 60
+        ) {
+            previewSize(size);
+        }
+    });
+
+    formatPanel.appendChild(sizeInput);
+
+    // APPLY BUTTON
 
     const applyButton = document.createElement("button");
 
@@ -4470,8 +4570,7 @@ formatPanel.style.cssText = `
 
     applyButton.style.cssText = `
         width:100%;
-        padding:10px;
-        margin-top:10px;
+        padding:9px;
         background:#24558b;
         color:white;
         border:none;
@@ -4485,55 +4584,63 @@ formatPanel.style.cssText = `
 
     applyButton.onclick = function() {
 
-        const size = Number(sizeInput.value);
+        if (sizeInput.value !== "") {
 
-        if (!Number.isFinite(size) || size < 8 || size > 60) {
-            alert("Please enter a size from 8 to 60.");
-            return;
+            const size = Number(sizeInput.value);
+
+            if (!Number.isFinite(size) || size < 8 || size > 60) {
+                alert("Please enter a size from 8 to 60.");
+                return;
+            }
+
+            previewSize(size);
         }
-
-        if (!restoreNoteSelection()) {
-            alert("Please select a word first.");
-            return;
-        }
-
-        const selection = window.getSelection();
-
-        if (selection.isCollapsed) {
-            alert("Please select a word first.");
-            return;
-        }
-
-        const range = selection.getRangeAt(0);
-
-        if (!noteBody.contains(range.commonAncestorContainer)) {
-            alert("Please select a word in your note.");
-            return;
-        }
-
-        const span = document.createElement("span");
-
-        span.style.fontSize = size + "px";
-
-        span.appendChild(range.extractContents());
-
-        range.insertNode(span);
-
-        const newRange = document.createRange();
-
-        newRange.selectNodeContents(span);
-
-        selection.removeAllRanges();
-        selection.addRange(newRange);
-
-        savedNoteRange = newRange.cloneRange();
 
         closeFormatPanel();
     };
 
-    formatPanel.appendChild(sizeTitle);
-    formatPanel.appendChild(sizeInput);
     formatPanel.appendChild(applyButton);
+
+    // CANCEL BUTTON
+
+    const cancelButton = document.createElement("button");
+
+    cancelButton.textContent = "Cancel";
+
+    cancelButton.style.cssText = `
+        width:100%;
+        padding:9px;
+        background:white;
+        color:#172b46;
+        border:1px solid #cbd5e1;
+        border-radius:7px;
+        font-weight:bold;
+    `;
+
+    cancelButton.addEventListener("pointerdown", function(e) {
+        e.preventDefault();
+    });
+
+    cancelButton.onclick = function() {
+
+        const parent = previewSpan.parentNode;
+
+        if (parent) {
+
+            while (previewSpan.firstChild) {
+                parent.insertBefore(previewSpan.firstChild, previewSpan);
+            }
+
+            parent.removeChild(previewSpan);
+        }
+
+        savedNoteRange = null;
+
+        closeFormatPanel();
+    };
+
+    formatPanel.appendChild(cancelButton);
+
 });
 
 
