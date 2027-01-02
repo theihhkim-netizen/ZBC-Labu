@@ -4185,10 +4185,13 @@ toolbar.style.cssText = `
     background:#e9edf3;
     border-top:1px solid #cbd5e1;
     z-index:1000004;
+    
+   pointer-events:auto;
+    
     box-sizing:border-box;
 `;
 
-function makeToolButton(label, action) {
+    function makeToolButton(label, action) {
 
     const button = document.createElement("button");
 
@@ -4199,6 +4202,7 @@ function makeToolButton(label, action) {
         flex:1;
         min-width:0;
         height:38px;
+        position:relative;
         background:white;
         color:#172b46;
         border:1px solid #d5dce5;
@@ -4208,9 +4212,16 @@ function makeToolButton(label, action) {
         padding:0;
     `;
 
-    button.addEventListener("pointerdown", function(e) {
-        e.preventDefault();
-    });
+    if (label === "🔗") {
+    button.id = "numberLinkButton";
+
+    button.style.background = "yellow";
+
+    button.addEventListener("pointerdown", function(event) {
+    event.preventDefault();
+    alert("LINK PRESSED");
+});
+}
 
     button.onclick = action;
 
@@ -4219,10 +4230,17 @@ function makeToolButton(label, action) {
     return button;
 }
 
+
 // FORMAT BUTTONS
 
 makeToolButton("B", function() {
     document.execCommand("bold");
+});
+
+// NUMBER LINK BUTTON
+
+makeToolButton("🔗", function() {
+    alert("LINK BUTTON WORKS");
 });
 
 makeToolButton("I", function() {
@@ -4236,6 +4254,12 @@ makeToolButton("U", function() {
 makeToolButton("S", function() {
     document.execCommand("strikeThrough");
 });
+
+
+toolbar.addEventListener("click", function(event) {
+    alert("TOOLBAR: " + event.target.textContent);
+});
+
 
 // =================================
 // SELECTION PANELS
@@ -4254,7 +4278,7 @@ formatPanel.style.cssText = `
     border:1px solid #dce3ed;
     border-radius:12px;
     box-shadow:0 3px 15px rgba(0,0,0,0.18);
-    z-index:1000006;
+    z-index:1000003;
     box-sizing:border-box;
 `;
 
@@ -6321,38 +6345,55 @@ const container =
 
 
 /* 30 FONT STYLES */
-
-const fontStyles = [
+    const fontStyles = [
     "Arial",
-    "Roboto",
-    "Noto Sans",
-    "Open Sans",
-    "Lato",
-    "Verdana",
-    "Tahoma",
-    "Trebuchet MS",
-    "Calibri",
-    "Segoe UI",
-    "Georgia",
-    "Times New Roman",
-    "Garamond",
-    "Palatino Linotype",
-    "Cambria",
-    "Book Antiqua",
-    "Merriweather",
-    "Libre Baskerville",
-    "Lora",
-    "Crimson Text",
-    "Poppins",
-    "Montserrat",
-    "Nunito",
-    "Ubuntu",
-    "Source Sans 3",
-    "Inter",
-    "Raleway",
-    "Quicksand",
-    "Courier New",
-    "Roboto Slab"
+"Arial Black",
+"Calibri",
+"Cambria",
+"Courier New",
+"Comic Sans MS",
+"Fang Song",
+"Gabriola",
+"Georgia",
+"Jost",
+"Kai Ti",
+"Mongolian Baiti",
+"MV Boli",
+"Segoe Print",
+"Segoe Script",
+"Symbol",
+"Times New Roman",
+"Segoe UI Emoji",
+"Outfit",
+"NSimSun",
+"Noto Serif SC Medium",
+"MingLiU-ExtB",
+"Roboto",
+"Open Sans",
+"Lato",
+"Montserrat",
+"Poppins",
+"Merriweather",
+"Playfair Display",
+"Ubuntu",
+"Oswald",
+"Raleway",
+"Nunito",
+"Quicksand",
+"Source Sans 3",
+"Libre Baskerville",
+"Lora",
+"Crimson Text",
+"Roboto Slab",
+"Pacifico",
+"Kalam",
+"Caveat",
+"Noto Sans",
+"Open Sans",
+    
+
+
+
 ];
 
 
@@ -6380,7 +6421,7 @@ let savedSize =
     localStorage.getItem("ZBC_FONT_SIZE") || "16px";
 
 let savedStyle =
-    localStorage.getItem("ZBC_FONT_STYLE") || "Roboto";
+    localStorage.getItem("ZBC_FONT_STYLE") || "Noto Sans";
 
 if (container) {
     container.style.fontSize = savedSize;
